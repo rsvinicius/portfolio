@@ -1,0 +1,110 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Length 2342 >>
+stream
+BT
+/F1 18 Tf
+50 740 Td
+(VINICIUS RODRIGUES SILVA) Tj
+/F1 10 Tf
+0 -16 Td
+(Software Engineer | Backend) Tj
+/F2 9 Tf
+0 -14 Td
+(Sao Paulo, Brazil | Open to remote opportunities | vrodrigues.code@gmail.com | linkedin.com/in/rsvinicius) Tj
+0 -16 Td
+/F1 11 Tf
+(PROFESSIONAL SUMMARY) Tj
+/F2 9 Tf
+0 -13 Td
+(Software Engineer specializing in JVM architectures, B2B billing and reporting pipelines,) Tj
+0 -11 Td
+(and high-throughput backend services handling over 500M req/mo across microservices.) Tj
+0 -16 Td
+/F1 11 Tf
+(CORE SCALE & METRICS) Tj
+/F2 9 Tf
+0 -13 Td
+(* Monthly Requests: +500M monthly requests across microservices (Alelo Brasil)) Tj
+0 -11 Td
+(* B2B Billing & Reports: Financial reconciliation and file streaming pipelines (Trustly)) Tj
+0 -11 Td
+(* System Availability: 99.99% SLA in high-volume transaction processing and payment card backends) Tj
+0 -16 Td
+/F1 11 Tf
+(EXPERIENCE) Tj
+0 -14 Td
+/F1 10 Tf
+(Software Engineer | Trustly) Tj
+/F2 8 Tf
+0 -11 Td
+(2025 - Present | Global Pay-by-Bank & Open Banking Leader) Tj
+/F2 9 Tf
+0 -12 Td
+(- Engineered core B2B billing and merchant invoicing pipelines ensuring strict accounting accuracy.) Tj
+0 -11 Td
+(- Architected Spring Batch and Quartz scheduler engines for transaction extraction and reconciliation.) Tj
+0 -11 Td
+(- Implemented low-memory file streaming (AWS S3, Lambda, SFTP) for high-volume enterprise reports.) Tj
+0 -14 Td
+/F1 10 Tf
+(Software Engineer | Alelo Brasil) Tj
+/F2 8 Tf
+0 -11 Td
+(2021 - 2025 | Corporate Benefits, Expenses & Payments) Tj
+/F2 9 Tf
+0 -12 Td
+(- Scaled core transaction processing to +500M monthly requests serving 10M+ cardholders across 150k clients.) Tj
+0 -11 Td
+(- Built and maintained resilient Java/Kotlin microservices with Kafka, Redis, and PostgreSQL.) Tj
+0 -11 Td
+(- Implemented OAuth2/JWT security and led database migrations with zero downtime.) Tj
+0 -16 Td
+/F1 11 Tf
+(OPEN SOURCE CONTRIBUTIONS) Tj
+/F2 9 Tf
+0 -13 Td
+(* MockK v1.14.0: Fixed concurrent state leak in confirmVerified across asynchronous test suites.) Tj
+0 -11 Td
+(* dotme CLI: Autonomous declarative configuration management and atomic symlink synchronization in Go.) Tj
+0 -16 Td
+/F1 11 Tf
+(EDUCATION) Tj
+/F2 9 Tf
+0 -13 Td
+(* MBA in Software Engineering (Concluded) | Universidade de Sao Paulo (USP/Esalq)) Tj
+0 -11 Td
+(* Bachelor of Science in Electrical Engineering | UNESP) Tj
+ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000257 00000 n 
+0000000332 00000 n 
+0000000402 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+2796
+%%EOF
