@@ -58,10 +58,11 @@ const translations = {
         trustlyCompany: "Trustly",
         trustlySector: "• Global Pay-by-Bank & Open Banking Leader",
         trustlyPeriod: "Jan 2026 – Present",
-        trustlyDesc: "Engineering mission-critical B2B billing engines and mass financial reporting systems, processing high-volume transaction records and automated settlement pipelines.",
-        trustlyBullet1: "Engineered and maintained B2B merchant billing and financial settlement pipelines processing multi-billion-dollar transaction volume (<strong class=\"font-mono font-bold text-[#0F172A] dark:text-[#F9FAFB]\">+$100B</strong>), ensuring financial data integrity through automated reconciliation and robust batch execution.",
+        trustlyDesc: "Engineering mission-critical Java B2B billing engines and mass financial reporting systems, processing high-volume transaction records and automated settlement pipelines.",
+        trustlyBullet1: "Engineered and maintained core <strong class=\"font-mono font-bold text-[#0F172A] dark:text-[#F9FAFB]\">Java</strong> B2B merchant billing and financial settlement pipelines processing multi-billion-dollar transaction volume (<strong class=\"font-mono font-bold text-[#0F172A] dark:text-[#F9FAFB]\">+$100B</strong>), ensuring financial data integrity through automated reconciliation and robust batch execution.",
         trustlyBullet2: "Designed mass reports and reconciliation pipelines using <strong class=\"font-mono font-bold text-[#0F172A] dark:text-[#F9FAFB]\">Spring Batch</strong> and <strong class=\"font-mono font-bold text-[#0F172A] dark:text-[#F9FAFB]\">Quartz Scheduler</strong>, extracting and consolidating millions of daily transaction records.",
         trustlyBullet3: "Engineered low-memory file streaming mechanisms for massive report payloads (PDF, ZIP, CSV), integrating <strong class=\"font-mono font-bold text-[#0F172A] dark:text-[#F9FAFB]\">AWS S3</strong>, <strong class=\"font-mono font-bold text-[#0F172A] dark:text-[#F9FAFB]\">AWS Lambda</strong>, and automated secure delivery via <strong class=\"font-mono font-bold text-[#0F172A] dark:text-[#F9FAFB]\">SFTP</strong> to partner financial institutions.",
+        trustlyBullet4: "Served as onboarding buddy and technical mentor for new hires, facilitating technical ramp-up across backoffice systems.",
 
         // Alelo Consolidated Experience
         aleloRole: "Software Engineer Progression (Intern to Mid-Level)",
@@ -73,12 +74,12 @@ const translations = {
         aleloBullet2: "Architected decoupled asynchronous microservices utilizing <strong class=\"font-mono font-bold text-[#0F172A] dark:text-[#F9FAFB]\">ActiveMQ</strong> and <strong class=\"font-mono font-bold text-[#0F172A] dark:text-[#F9FAFB]\">Spring Batch</strong>, refactoring high-latency synchronous calls to eliminate throughput bottlenecks during peak retail shopping hours.",
         aleloBullet3: "Engineered secure authentication and authorization flows (OAuth2, JWT, RBAC), ensuring transactional integrity and zero-trust identity verification across client endpoints.",
         aleloBullet4: "Conducted zero-downtime database schema refactoring and data migrations on high-volume relational and NoSQL databases (<strong class=\"font-mono font-bold text-[#0F172A] dark:text-[#F9FAFB]\">Oracle</strong>, MongoDB) across tables with hundreds of millions of records.",
-        aleloBullet5: "Led technical code reviews, fostered clean architecture standards, and mentored junior engineers, substantially increasing automated unit and integration test coverage.",
+        aleloBullet5: "Led technical code reviews, fostered clean architecture standards, and drove rigorous automated unit and integration test coverage across payments microservices.",
 
         // Legacy experience compatibility mappings
         developer: "Software Engineer",
         developerCompany: "Trustly • Jan 2026 - Present",
-        developerDesc: "Architecting mission-critical B2B billing engines and mass financial reporting systems processing +$100B volume, ensuring financial data integrity through automated reconciliation.",
+        developerDesc: "Architecting mission-critical Java B2B billing engines and mass financial reporting systems processing +$100B volume, ensuring financial data integrity through automated reconciliation.",
         juniorDeveloper: "Software Engineer Progression (Intern to Mid-Level)",
         juniorCompany: "Alelo Brasil • 2021 - Jan 2026",
         juniorDesc: "Consolidated ~5-year engineering progression driving core payments, benefits card processing, and distributed architecture across 150k enterprise clients.",
@@ -275,10 +276,11 @@ const translations = {
         trustlyCompany: "Trustly",
         trustlySector: "• Líder Global em Pay-by-Bank & Open Banking",
         trustlyPeriod: "Jan 2026 – Presente",
-        trustlyDesc: "Desenvolvimento de sistemas de faturamento B2B de missão crítica e relatórios financeiros em larga escala, processando volumes multibilionários e pipelines automatizados de liquidação.",
-        trustlyBullet1: "Engenharia e sustentação de pipelines de faturamento B2B e liquidação financeira processando volume multibilionário (<strong class=\"font-mono font-bold text-[#0F172A] dark:text-[#F9FAFB]\">+$100B</strong>), garantindo a integridade dos dados contábeis por meio de conciliação automatizada e processamento batch resiliente.",
+        trustlyDesc: "Desenvolvimento de sistemas de faturamento B2B de missão crítica em Java e relatórios financeiros em larga escala, processando volumes multibilionários e pipelines automatizados de liquidação.",
+        trustlyBullet1: "Engenharia e sustentação de pipelines de faturamento B2B e liquidação financeira em <strong class=\"font-mono font-bold text-[#0F172A] dark:text-[#F9FAFB]\">Java</strong> processando volume multibilionário (<strong class=\"font-mono font-bold text-[#0F172A] dark:text-[#F9FAFB]\">+$100B</strong>), garantindo a integridade dos dados contábeis por meio de conciliação automatizada e processamento batch resiliente.",
         trustlyBullet2: "Arquitetura de pipelines batch em larga escala com <strong class=\"font-mono font-bold text-[#0F172A] dark:text-[#F9FAFB]\">Spring Batch</strong> e <strong class=\"font-mono font-bold text-[#0F172A] dark:text-[#F9FAFB]\">Quartz Scheduler</strong> para extração, consolidação e conciliação contábil de milhões de registros transacionais diários.",
         trustlyBullet3: "Implementação de streaming de arquivos com baixo consumo de memória para relatórios pesados (PDF, ZIP, CSV), integrando <strong class=\"font-mono font-bold text-[#0F172A] dark:text-[#F9FAFB]\">AWS S3</strong>, <strong class=\"font-mono font-bold text-[#0F172A] dark:text-[#F9FAFB]\">AWS Lambda</strong> e despacho seguro automatizado via <strong class=\"font-mono font-bold text-[#0F172A] dark:text-[#F9FAFB]\">SFTP</strong> para bancos parceiros.",
+        trustlyBullet4: "Atuação como buddy no onboarding e mentoria técnica de novos engenheiros (new hires), acelerando o ramp-up nos sistemas de backoffice.",
 
         // Alelo Consolidated Experience
         aleloRole: "Trajetória em Engenharia de Software (Estágio a Pleno)",
@@ -290,12 +292,12 @@ const translations = {
         aleloBullet2: "Concepção de microsserviços desacoplados com mensageria assíncrona (<strong class=\"font-mono font-bold text-[#0F172A] dark:text-[#F9FAFB]\">ActiveMQ</strong>) e processamento em lote com <strong class=\"font-mono font-bold text-[#0F172A] dark:text-[#F9FAFB]\">Spring Batch</strong>, refatorando chamadas síncronas para eliminar gargalos de throughput nos horários de pico comercial.",
         aleloBullet3: "Implementação de fluxos de autenticação e autorização robustos (OAuth2, JWT, RBAC), garantindo estrita integridade transacional contra fraudes de identidade.",
         aleloBullet4: "Refatoração e migração de esquemas sem indisponibilidade em bancos relacionais e não-relacionais (<strong class=\"font-mono font-bold text-[#0F172A] dark:text-[#F9FAFB]\">Oracle</strong>, MongoDB) em tabelas com centenas de milhões de registros.",
-        aleloBullet5: "Liderança técnica em code reviews, disseminação de Clean Architecture e mentoria de desenvolvedores juniores, elevando expressivamente a cobertura de testes automatizados.",
+        aleloBullet5: "Liderança técnica em code reviews, disseminação de Clean Architecture e elevação expressiva da cobertura de testes unitários e de integração automatizados.",
 
         // Legacy experience compatibility mappings
         developer: "Engenheiro de Software",
         developerCompany: "Trustly • Jan 2026 - Presente",
-        developerDesc: "Desenvolvimento de sistemas de faturamento B2B de missão crítica e relatórios financeiros processando volumes de +$100B, garantindo a integridade dos dados contábeis por meio de conciliação automatizada.",
+        developerDesc: "Desenvolvimento de sistemas de faturamento B2B de missão crítica em Java e relatórios financeiros processando volumes de +$100B, garantindo a integridade dos dados contábeis por meio de conciliação automatizada.",
         juniorDeveloper: "Trajetória em Engenharia de Software (Estágio a Pleno)",
         juniorCompany: "Alelo Brasil • 2021 - Jan 2026",
         juniorDesc: "~5 anos de trajetória consolidada sustentando microsserviços de alta escala, processamento transacional de cartões e contas digitais.",
