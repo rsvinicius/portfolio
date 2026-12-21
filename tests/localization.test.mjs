@@ -275,21 +275,21 @@ function createLocalizationHarness(initialLocalStorage = {}) {
     addElement('nav-proj', 'a', { 'data-i18n': 'projects', href: '#projects' }, 'Projects');
 
     // Hero section elements
-    addElement('hero-role', 'h2', { 'data-i18n': 'heroRole' }, 'Software Engineer • Backend');
-    addElement('hero-beacon', 'span', { 'data-i18n': 'availabilityBeacon' }, 'Open to remote opportunities');
+    addElement('hero-role', 'h2', { 'data-i18n': 'heroRole' }, 'Backend Engineer • Java/Kotlin & Spring');
+    addElement('hero-beacon', 'span', { 'data-i18n': 'availabilityBeacon' }, 'Open to international remote roles');
     addElement('hero-cv', 'span', { 'data-i18n': 'downloadCv' }, 'Download ATS CV (PDF)');
 
     // Experience elements with HTML markup
     addElement('trustly-bullet-1', 'span', { 'data-i18n': 'trustlyBullet1' },
-        'Engineered and maintained B2B merchant billing and financial settlement pipelines processing multi-billion-dollar transaction volume (<strong class="font-mono font-bold text-[#0F172A] dark:text-[#F9FAFB]">+$100B</strong>), ensuring financial data integrity through automated reconciliation and robust batch execution.'
+        'Took technical ownership of <strong class="font-mono font-bold text-[#0F172A] dark:text-[#F9FAFB]">Java</strong> billing (<strong class="font-mono font-bold text-[#0F172A] dark:text-[#F9FAFB]">Spring Batch</strong>, <strong class="font-mono font-bold text-[#0F172A] dark:text-[#F9FAFB]">Quartz</strong>), extending and shipping a settlement and reconciliation reporting pipeline with retries and on-demand generation, enabling new merchants to adopt a new settlement model.'
     );
 
     // Unified Project showcase cards elements
-    addElement('antifraud-role', 'span', { 'data-i18n': 'antifraudRole' }, 'PoC');
+    addElement('antifraud-role', 'span', { 'data-i18n': 'antifraudRole' }, 'PoC / Personal Project');
     addElement('antifraud-cat', 'span', { 'data-i18n': 'antifraudCategory' }, 'Backend Security');
     addElement('antifraud-title', 'h3', { 'data-i18n': 'antifraudTitle' }, 'Antifraud System');
 
-    addElement('mockk-role', 'span', { 'data-i18n': 'mockkRole' }, 'Contributor');
+    addElement('mockk-role', 'span', { 'data-i18n': 'mockkRole' }, 'Open-Source Contribution');
     addElement('mockk-cat', 'span', { 'data-i18n': 'mockkCategory' }, 'Testing Library');
     addElement('mockk-title', 'h3', { 'data-i18n': 'mockkTitle' }, 'MockK');
 
@@ -398,7 +398,7 @@ test('Cold Load: initializes to English by default when no preference in localSt
 
     assert.equal(harness.documentMock.documentElement.lang, 'en', 'Cold load lang must be "en"');
     assert.equal(harness.elementsById['nav-exp'].textContent, 'Experience');
-    assert.equal(harness.elementsById['hero-role'].textContent, 'Software Engineer • Backend');
+    assert.equal(harness.elementsById['hero-role'].textContent, 'Backend Engineer • Java/Kotlin & Spring');
     assert.equal(harness.elementsById['language-toggle'].textContent, 'PT');
     assert.equal(harness.elementsById['language-toggle'].getAttribute('aria-label'), 'Switch language to Portuguese');
     assert.equal(harness.elementsById['mobile-language-toggle'].textContent, 'PT');
@@ -435,13 +435,13 @@ test('Language Toggle to PT updates DOM in <50ms without page reload', () => {
 
     // Verify DOM updates in-place
     assert.equal(harness.elementsById['nav-exp'].textContent, 'Experiência');
-    assert.equal(harness.elementsById['hero-role'].textContent, 'Engenheiro de Software • Backend');
-    assert.equal(harness.elementsById['hero-beacon'].textContent, 'Disponível para oportunidades remotas');
+    assert.equal(harness.elementsById['hero-role'].textContent, 'Engenheiro Backend • Java/Kotlin & Spring');
+    assert.equal(harness.elementsById['hero-beacon'].textContent, 'Disponível para vagas remotas internacionais');
     assert.equal(harness.elementsById['hero-cv'].textContent, 'Baixar CV ATS (PDF)');
     assert.equal(harness.elementsById['mockk-cat'].textContent, 'Biblioteca de Testes');
     assert.equal(harness.elementsById['dotme-cat'].textContent, 'Ferramenta CLI');
     assert.equal(harness.elementsById['antifraud-cat'].textContent, 'Segurança Backend');
-    assert.equal(harness.elementsById['antifraud-role'].textContent, 'PoC');
+    assert.equal(harness.elementsById['antifraud-role'].textContent, 'PoC / Projeto Pessoal');
 
     // Verify both desktop and mobile buttons switch indicator to EN
     assert.equal(harness.elementsById['language-toggle'].textContent, 'EN');
@@ -528,7 +528,7 @@ test('Language Toggle from PT back to EN reverts all copy cleanly', () => {
     assert.equal(harness.documentMock.documentElement.lang, 'en');
     assert.equal(harness.store.language, 'en');
     assert.equal(harness.elementsById['nav-exp'].textContent, 'Experience');
-    assert.equal(harness.elementsById['hero-role'].textContent, 'Software Engineer • Backend');
+    assert.equal(harness.elementsById['hero-role'].textContent, 'Backend Engineer • Java/Kotlin & Spring');
     assert.equal(harness.elementsById['language-toggle'].textContent, 'PT');
     assert.equal(harness.elementsById['language-toggle'].getAttribute('aria-label'), 'Switch language to Portuguese');
     assert.equal(harness.elementsById['mobile-language-toggle'].textContent, 'PT');
@@ -546,10 +546,10 @@ test('Unified showcase cards localize cleanly between EN and PT', () => {
     harness.fns.initializeLanguageToggle(translations);
 
     // Initial state is EN
-    assert.equal(harness.elementsById['antifraud-role'].textContent, 'PoC');
+    assert.equal(harness.elementsById['antifraud-role'].textContent, 'PoC / Personal Project');
     assert.equal(harness.elementsById['antifraud-cat'].textContent, 'Backend Security');
     assert.equal(harness.elementsById['antifraud-title'].textContent, 'Antifraud System');
-    assert.equal(harness.elementsById['mockk-role'].textContent, 'Contributor');
+    assert.equal(harness.elementsById['mockk-role'].textContent, 'Open-Source Contribution');
     assert.equal(harness.elementsById['mockk-title'].textContent, 'MockK');
     assert.equal(harness.elementsById['dotme-role'].textContent, 'Creator & Maintainer');
     assert.equal(harness.elementsById['dotme-title'].textContent, 'dotme');
@@ -557,10 +557,10 @@ test('Unified showcase cards localize cleanly between EN and PT', () => {
     // Switch to PT
     harness.elementsById['language-toggle'].dispatchEvent('click');
     assert.equal(harness.documentMock.documentElement.lang, 'pt');
-    assert.equal(harness.elementsById['antifraud-role'].textContent, 'PoC');
+    assert.equal(harness.elementsById['antifraud-role'].textContent, 'PoC / Projeto Pessoal');
     assert.equal(harness.elementsById['antifraud-cat'].textContent, 'Segurança Backend');
     assert.equal(harness.elementsById['antifraud-title'].textContent, 'Sistema Antifraude');
-    assert.equal(harness.elementsById['mockk-role'].textContent, 'Contribuidor');
+    assert.equal(harness.elementsById['mockk-role'].textContent, 'Contribuição Open Source');
     assert.equal(harness.elementsById['mockk-title'].textContent, 'MockK');
     assert.equal(harness.elementsById['dotme-role'].textContent, 'Criador & Mantenedor');
     assert.equal(harness.elementsById['dotme-title'].textContent, 'dotme');
@@ -568,7 +568,7 @@ test('Unified showcase cards localize cleanly between EN and PT', () => {
     // Switch back to EN
     harness.elementsById['language-toggle'].dispatchEvent('click');
     assert.equal(harness.documentMock.documentElement.lang, 'en');
-    assert.equal(harness.elementsById['antifraud-role'].textContent, 'PoC');
+    assert.equal(harness.elementsById['antifraud-role'].textContent, 'PoC / Personal Project');
     assert.equal(harness.elementsById['antifraud-cat'].textContent, 'Backend Security');
     assert.equal(harness.elementsById['antifraud-title'].textContent, 'Antifraud System');
     assert.equal(harness.elementsById['mockk-title'].textContent, 'MockK');
@@ -584,11 +584,11 @@ test('HTML strings update via innerHTML preserving strong tags, plain text via t
 
     const trustlyElem = harness.elementsById['trustly-bullet-1'];
     assert.ok(
-        trustlyElem.innerHTML.includes('<strong class="font-mono font-bold text-[#0F172A] dark:text-[#F9FAFB]">+$100B</strong>'),
+        trustlyElem.innerHTML.includes('<strong class="font-mono font-bold text-[#0F172A] dark:text-[#F9FAFB]">Spring Batch</strong>'),
         'HTML markup must be preserved via innerHTML when string contains HTML tags'
     );
     assert.ok(
-        trustlyElem.innerHTML.includes('Engenharia e sustentação de pipelines de faturamento B2B'),
+        trustlyElem.innerHTML.includes('Assumi o ownership técnico de billing'),
         'Portuguese text must be rendered inside HTML-preserving node'
     );
 });
@@ -652,6 +652,177 @@ test('projects.html contains required production data-i18n attributes for all 3 
             translations.en[key] && translations.pt[key],
             `Key "${key}" must exist in both translations.en and translations.pt`
         );
+    }
+});
+
+// ---------------------------------------------------------------------------
+// 6. Positioning, Metadata, Asset Integrity & Accessibility Quick-Win Tests
+// ---------------------------------------------------------------------------
+
+test('local asset links in index.html and active components resolve to existing files', () => {
+    const htmlFiles = [
+        'index.html',
+        'components/header.html',
+        'components/hero.html',
+        'components/experience.html',
+        'components/projects.html',
+        'components/skills.html',
+        'components/education.html',
+        'components/contact.html',
+        'components/footer.html'
+    ];
+
+    const localRefs = [];
+    for (const relPath of htmlFiles) {
+        const content = fs.readFileSync(path.join(projectRoot, relPath), 'utf-8');
+        for (const match of content.matchAll(/(?:href|src)=["'](assets\/[^"']+|js\/[^"']+)["']/g)) {
+            localRefs.push({ ref: match[1], file: relPath });
+        }
+    }
+
+    assert.ok(localRefs.length > 0, 'Must discover local asset references');
+    for (const { ref, file } of localRefs) {
+        assert.ok(
+            fs.existsSync(path.join(projectRoot, ref)),
+            `Broken local reference "${ref}" in ${file}`
+        );
+    }
+    assert.ok(fs.existsSync(path.join(projectRoot, 'assets/Vinicius_Silva_CV_PT.pdf')), 'PT CV PDF must exist');
+    assert.ok(fs.existsSync(path.join(projectRoot, 'assets/profile-photo.jpg')), 'Profile photo OG image must exist');
+});
+
+test('domain metadata uses official GitHub Pages URL and omits viniciussilva.dev', () => {
+    const indexHtml = fs.readFileSync(path.join(projectRoot, 'index.html'), 'utf-8');
+    assert.ok(indexHtml.includes('rel="canonical" href="https://rsvinicius.github.io/portfolio/"'));
+    assert.ok(indexHtml.includes('property="og:url" content="https://rsvinicius.github.io/portfolio/"'));
+    assert.ok(indexHtml.includes('property="og:image" content="https://rsvinicius.github.io/portfolio/assets/profile-photo.jpg"'));
+    assert.ok(indexHtml.includes('name="twitter:image" content="https://rsvinicius.github.io/portfolio/assets/profile-photo.jpg"'));
+    assert.ok(!indexHtml.includes('viniciussilva.dev'), 'index.html must not reference viniciussilva.dev');
+    assert.ok(!fs.existsSync(path.join(projectRoot, 'CNAME')), 'CNAME must not exist');
+});
+
+test('approved positioning excludes 100B, payments framing, sandbox, and RAG/MCP highlights', () => {
+    const allTexts = [
+        ...Object.values(translations.en),
+        ...Object.values(translations.pt),
+        fs.readFileSync(path.join(projectRoot, 'index.html'), 'utf-8'),
+        fs.readFileSync(path.join(projectRoot, 'components/hero.html'), 'utf-8'),
+        fs.readFileSync(path.join(projectRoot, 'components/experience.html'), 'utf-8'),
+        fs.readFileSync(path.join(projectRoot, 'components/projects.html'), 'utf-8'),
+        fs.readFileSync(path.join(projectRoot, 'components/skills.html'), 'utf-8')
+    ].join('\n');
+
+    assert.ok(!/100B/i.test(allTexts), 'Must not reference 100B scale');
+    assert.ok(!/\bsandbox\b/i.test(allTexts), 'Must not reference non-existent sandbox');
+    assert.ok(!/\bpayments?\b|\bpagamentos?\b|pay-by-bank/i.test(allTexts), 'Must not frame experience as payments');
+    assert.ok(!/\bRAG\b|\bMCP\b|Retrieval-Augmented|Model Context Protocol/i.test(allTexts), 'Must not highlight RAG or MCP');
+});
+
+test('accessibility landmarks, skip link, and reduced-motion scroll behavior work as expected', () => {
+    const indexHtml = fs.readFileSync(path.join(projectRoot, 'index.html'), 'utf-8');
+    const headerHtml = fs.readFileSync(path.join(projectRoot, 'components/header.html'), 'utf-8');
+    const footerHtml = fs.readFileSync(path.join(projectRoot, 'components/footer.html'), 'utf-8');
+
+    assert.ok(indexHtml.includes('<main id="main-content"'), 'index.html must contain <main> landmark');
+    assert.ok(indexHtml.includes('href="#main-content"'), 'index.html must contain skip-to-content link');
+    assert.ok(indexHtml.includes('scroll-behavior: auto !important'), 'CSS must disable smooth scrolling under reduced motion');
+    assert.ok(headerHtml.includes('aria-expanded="false"'), 'mobile menu button must declare aria-expanded');
+    assert.ok(footerHtml.includes('data-i18n-aria-label="backToTopAria"'), 'back-to-top button must have accessible name');
+    assert.ok(footerHtml.includes('data-i18n-aria-label="footerGithubAria"'), 'footer icon links must have accessible names');
+
+    // Test runtime getScrollBehavior under reduced-motion and normal preferences
+    const scriptContent = fs.readFileSync(path.join(projectRoot, 'js/script.js'), 'utf-8');
+    const makeRunner = (reducedMotion) => {
+        const win = {
+            matchMedia: () => ({ matches: reducedMotion })
+        };
+        const doc = { addEventListener: () => {} };
+        return new Function('window', 'document', `${scriptContent}; return { getScrollBehavior };`)(win, doc);
+    };
+
+    assert.equal(makeRunner(true).getScrollBehavior(), 'auto');
+    assert.equal(makeRunner(false).getScrollBehavior(), 'smooth');
+});
+
+test('component fetch failure renders visible alert fallback without blocking initialization', async () => {
+    const scriptContent = fs.readFileSync(path.join(projectRoot, 'js/script.js'), 'utf-8');
+    const containers = {};
+    const containerIds = [
+        'header-container',
+        'hero-container',
+        'experience-container',
+        'projects-container',
+        'skills-container',
+        'education-container',
+        'contact-container',
+        'footer-container'
+    ];
+    for (const id of containerIds) {
+        containers[id] = new MockDOMNode('div', id);
+    }
+
+    const mobileBtn = new MockDOMNode('button', 'mobile-menu-button');
+    mobileBtn.setAttribute('aria-expanded', 'false');
+    const mobileMenu = new MockDOMNode('nav', 'mobile-menu');
+    mobileMenu.classList.add('hidden');
+    containers['mobile-menu-button'] = mobileBtn;
+    containers['mobile-menu'] = mobileMenu;
+
+    const doc = {
+        documentElement: new MockDOMNode('html'),
+        getElementById: (id) => containers[id] || null,
+        addEventListener: () => {},
+        querySelector: () => null,
+        querySelectorAll: () => []
+    };
+    const win = {
+        addEventListener: () => {},
+        matchMedia: () => ({ matches: false }),
+        location: { reload: () => {} }
+    };
+    const mockFetch = async (componentPath) => {
+        if (componentPath === 'components/projects.html') {
+            return { ok: false, status: 500, text: async () => '' };
+        }
+        return { ok: true, status: 200, text: async () => `<section data-src="${componentPath}"></section>` };
+    };
+    const origError = console.error;
+    console.error = () => {};
+    try {
+        const runner = new Function(
+            'window', 'document', 'localStorage', 'fetch',
+            `${scriptContent}; return { loadComponent };`
+        );
+        const { loadComponent } = runner(win, doc, { getItem: () => null, setItem: () => {} }, mockFetch);
+
+        await Promise.all([
+            loadComponent('header-container', 'components/header.html'),
+            loadComponent('hero-container', 'components/hero.html'),
+            loadComponent('experience-container', 'components/experience.html'),
+            loadComponent('projects-container', 'components/projects.html'),
+            loadComponent('skills-container', 'components/skills.html'),
+            loadComponent('education-container', 'components/education.html'),
+            loadComponent('contact-container', 'components/contact.html'),
+            loadComponent('footer-container', 'components/footer.html')
+        ]);
+
+        assert.ok(containers['projects-container'].innerHTML.includes('role="alert"'), 'Failed component must render visible role="alert" fallback');
+        assert.ok(containers['projects-container'].innerHTML.includes('data-component-fallback="projects-container"'));
+        assert.equal(win._postLoadInitialized, true, 'Post-load initialization must still run when one component fails');
+
+        // Also verify mobile menu button aria-expanded updates on click
+        assert.equal(mobileBtn.getAttribute('aria-expanded'), 'false');
+        mobileBtn.dispatchEvent('click');
+        assert.equal(mobileBtn.getAttribute('aria-expanded'), 'true');
+        assert.equal(mobileMenu.classList.contains('hidden'), false);
+        mobileBtn.dispatchEvent('click');
+        assert.equal(mobileBtn.getAttribute('aria-expanded'), 'false');
+        assert.equal(mobileMenu.classList.contains('hidden'), true);
+
+        // Flush pending dynamic import rejection inside mock sandbox before restoring console.error
+        await new Promise((resolve) => setTimeout(resolve, 10));
+    } finally {
+        console.error = origError;
     }
 });
 

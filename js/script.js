@@ -1,3 +1,15 @@
+// Ordered list of mounted component containers in index.html
+const allComponents = [
+    'header-container',
+    'hero-container',
+    'experience-container',
+    'projects-container',
+    'skills-container',
+    'education-container',
+    'contact-container',
+    'footer-container'
+];
+
 // Component loading functionality
 document.addEventListener('DOMContentLoaded', function() {
     // Load all components
@@ -11,9 +23,51 @@ document.addEventListener('DOMContentLoaded', function() {
     loadComponent('footer-container', 'components/footer.html');
 });
 
+// Render visible fallback notice when a component fails to load
+function renderComponentFallback(container, containerId) {
+    if (!container) return;
+    container.innerHTML = `
+        <div role="alert" class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-[1200px] my-6" data-component-fallback="${containerId}">
+            <div class="rounded-lg border border-amber-500/40 bg-amber-50 dark:bg-[#111827] px-5 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <p class="text-sm text-[#0F172A] dark:text-[#F9FAFB]" data-i18n="componentLoadError">
+                    Unable to load this section right now. You can reload the page or continue browsing the rest of the portfolio.
+                </p>
+                <button type="button" onclick="window.location.reload()" class="shrink-0 inline-flex items-center justify-center px-3.5 py-2 rounded-md text-xs font-mono font-semibold bg-[#2563EB] hover:bg-[#1D4ED8] text-white transition-colors focus:outline-none focus:ring-2 focus:ring-[#60A5FA]" data-i18n="reloadPage">
+                    Reload page
+                </button>
+            </div>
+        </div>
+    `;
+}
+
+// Track settled components so a single fetch failure never blocks page initialization
+function markComponentSettled(containerId, succeeded) {
+    if (!window.loadedComponents) {
+        window.loadedComponents = new Set();
+    }
+    if (!window.failedComponents) {
+        window.failedComponents = new Set();
+    }
+    if (!window.settledComponents) {
+        window.settledComponents = new Set();
+    }
+
+    if (succeeded) {
+        window.loadedComponents.add(containerId);
+    } else {
+        window.failedComponents.add(containerId);
+    }
+    window.settledComponents.add(containerId);
+
+    if (!window._postLoadInitialized && allComponents.every(component => window.settledComponents.has(component))) {
+        window._postLoadInitialized = true;
+        initializePostLoadFunctionality();
+    }
+}
+
 // Function to load components
 function loadComponent(containerId, componentPath) {
-    fetch(componentPath)
+    return fetch(componentPath)
         .then(response => {
             if (!response.ok) {
                 throw new Error(`Failed to load component: ${componentPath}`);
@@ -21,39 +75,34 @@ function loadComponent(containerId, componentPath) {
             return response.text();
         })
         .then(html => {
-            document.getElementById(containerId).innerHTML = html;
-            
-            // Track loaded components
-            if (!window.loadedComponents) {
-                window.loadedComponents = new Set();
+            const container = document.getElementById(containerId);
+            if (container) {
+                container.innerHTML = html;
             }
-            window.loadedComponents.add(containerId);
-
-            // Check if all components are loaded
-            const allComponents = [
-                'header-container',
-                'hero-container',
-                'experience-container',
-                'projects-container',
-                'skills-container',
-                'education-container',
-                'contact-container',
-                'footer-container'
-            ];
-
-            if (allComponents.every(component => window.loadedComponents.has(component))) {
-                initializePostLoadFunctionality();
-            }
+            markComponentSettled(containerId, true);
         })
-        .catch(error => console.error('Error loading component:', error));
+        .catch(error => {
+            console.error('Error loading component:', error);
+            const container = document.getElementById(containerId);
+            renderComponentFallback(container, containerId);
+            markComponentSettled(containerId, false);
+        });
 }
 
-// Initialize functionality after all components are loaded
+// Respect user reduced-motion preference for programmatic scrolling
+function getScrollBehavior() {
+    const prefersReducedMotion = typeof window.matchMedia === 'function'
+        && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    return prefersReducedMotion ? 'auto' : 'smooth';
+}
+
+// Initialize functionality after all components have settled
 function initializePostLoadFunctionality() {
     // Import translations module
     import('./translations.js')
         .then(translationsModule => {
             const translations = translationsModule.default;
+            window._activeTranslations = translations;
             initializeLanguageToggle(translations);
         })
         .catch(error => {
@@ -94,18 +143,47 @@ function initializePostLoadFunctionality() {
 
     const mobileMenuButton = document.getElementById('mobile-menu-button');
     const mobileMenu = document.getElementById('mobile-menu');
+
+    function setMobileMenuState(isOpen) {
+        if (!mobileMenuButton || !mobileMenu) return;
+        if (isOpen) {
+            mobileMenu.classList.remove('hidden');
+        } else {
+            mobileMenu.classList.add('hidden');
+        }
+        mobileMenuButton.setAttribute('aria-expanded', String(isOpen));
+        const lang = document.documentElement.lang || 'en';
+        const dict = window._activeTranslations && window._activeTranslations[lang];
+        const ariaKey = isOpen ? 'closeMobileMenuAria' : 'openMobileMenuAria';
+        const fallbackAria = isOpen ? 'Close navigation menu' : 'Open navigation menu';
+        mobileMenuButton.setAttribute('data-i18n-aria-label', ariaKey);
+        mobileMenuButton.setAttribute('aria-label', (dict && dict[ariaKey]) ? dict[ariaKey] : fallbackAria);
+    }
     
     if (mobileMenuButton && mobileMenu) {
+        mobileMenuButton.setAttribute('aria-expanded', String(!mobileMenu.classList.contains('hidden')));
         mobileMenuButton.addEventListener('click', function() {
-            mobileMenu.classList.toggle('hidden');
+            const willOpen = mobileMenu.classList.contains('hidden');
+            setMobileMenuState(willOpen);
+        });
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape' && !mobileMenu.classList.contains('hidden')) {
+                setMobileMenuState(false);
+                if (typeof mobileMenuButton.focus === 'function') {
+                    mobileMenuButton.focus();
+                }
+            }
         });
     }
     
     // Close mobile menu when clicking a link
-    const mobileMenuLinks = mobileMenu ? mobileMenu.querySelectorAll('a') : [];
+    const mobileMenuLinks = (mobileMenu && typeof mobileMenu.querySelectorAll === 'function')
+        ? mobileMenu.querySelectorAll('a')
+        : [];
     mobileMenuLinks.forEach(link => {
         link.addEventListener('click', function() {
-            mobileMenu.classList.add('hidden');
+            setMobileMenuState(false);
         });
     });
 
@@ -126,24 +204,26 @@ function initializePostLoadFunctionality() {
         backToTopButton.addEventListener('click', function() {
             window.scrollTo({
                 top: 0,
-                behavior: 'smooth'
+                behavior: getScrollBehavior()
             });
         });
     }
 
-    // Smooth scroll for all anchor links
+    // Smooth scroll for all anchor links (respecting prefers-reduced-motion)
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function(e) {
             const href = this.getAttribute('href');
             
             if (href && href !== '#') {
-                e.preventDefault();
-                
                 const targetElement = document.querySelector(href);
                 if (targetElement) {
+                    e.preventDefault();
                     targetElement.scrollIntoView({
-                        behavior: 'smooth'
+                        behavior: getScrollBehavior()
                     });
+                    if (href === '#main-content' && typeof targetElement.focus === 'function') {
+                        targetElement.focus({ preventScroll: true });
+                    }
                 }
             }
         });
@@ -155,6 +235,7 @@ function initializePostLoadFunctionality() {
 
 // Language toggle functionality
 function initializeLanguageToggle(translations) {
+    window._activeTranslations = translations;
     let savedLanguage = 'en';
     try {
         const rawLang = localStorage.getItem('language') || localStorage.getItem('lang') || 'en';
@@ -248,7 +329,7 @@ function updateLanguage(lang, translations) {
 function updateMailtoLinks(lang, translations) {
     const langDict = (translations && translations[lang]) ? translations[lang] : {};
     const defaultSubject = "Software Engineering Opportunity - Vinicius Rodrigues Silva";
-    const defaultBody = "Hi Vinicius,\r\n\r\nI reviewed your portfolio and would like to discuss a Software Engineer role at...";
+    const defaultBody = "Hi Vinicius,\r\n\r\nI reviewed your portfolio and would like to discuss a Backend Engineer role at...";
     
     const subjectText = langDict.contactEmailSubject || defaultSubject;
     const bodyText = (langDict.contactEmailBody || defaultBody).replace(/\r?\n/g, '\r\n');
@@ -379,3 +460,5 @@ window.updateLanguage = updateLanguage;
 window.updateMailtoLinks = updateMailtoLinks;
 window.updateCvLinks = updateCvLinks;
 window.updateToggleText = updateToggleText;
+window.loadComponent = loadComponent;
+window.getScrollBehavior = getScrollBehavior;

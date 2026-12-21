@@ -43,6 +43,7 @@ jspm_packages/
 # Build directories
 /dist
 /build
+/_site
 
 # repomix-output-*
 repomix-output.xml
