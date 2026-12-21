@@ -4,35 +4,65 @@
         <!-- Section Header -->
         <div class="mb-10">
             <div class="flex items-center gap-2 mb-2">
-                <span class="text-xs font-mono font-semibold uppercase tracking-wider text-[#2563EB] dark:text-[#3B82F6]" data-i18n="experienceSectionIndex">01. EXPERIENCE</span>
+                <span class="text-xs font-mono font-semibold uppercase tracking-wider text-[#2563EB] dark:text-[#60A5FA]" data-i18n="experienceSectionIndex">01. EXPERIENCE</span>
             </div>
-            <h2 class="text-3xl lg:text-4xl font-bold tracking-tight text-[#0F172A] dark:text-[#F9FAFB]" data-i18n="workExperience">Career Narrative & Enterprise Impact</h2>
+            <h2 class="text-3xl lg:text-4xl font-bold tracking-tight text-[#0F172A] dark:text-[#F9FAFB]" data-i18n="workExperience">Backend Engineering Experience</h2>
             <p class="text-base text-[#475569] dark:text-[#9CA3AF] mt-2 max-w-2xl" data-i18n="experienceSubtitle">
-                High-throughput JVM architectures, financial settlement pipelines, and large-scale distributed systems.
+                Ownership of billing and reconciliation pipelines, partner gateways, and core B2C financial platforms built for reliability.
             </p>
         </div>
 
-        <!-- Metric Stat Cards (Enterprise Impact Banner) -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-6 mb-12">
-            <div class="bg-white dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#1F2937] hover:border-[#CBD5E1] dark:hover:border-[#374151] rounded-lg p-6 transition-colors shadow-sm">
-                <div class="text-[11px] font-mono uppercase tracking-wider text-[#64748B] dark:text-[#6B7280]" data-i18n="metric1Label">B2C Scale Throughput</div>
-                <div class="font-mono text-3xl lg:text-4xl font-bold tracking-tight text-[#0F172A] dark:text-[#F9FAFB] mb-1" data-i18n="metric1Num">+500M</div>
-                <div class="text-sm text-[#475569] dark:text-[#9CA3AF]" data-i18n="metric1Sub">Monthly requests at <strong class="text-[#0F172A] dark:text-[#F9FAFB] font-semibold">Alelo</strong> scale across 10M+ users</div>
+        <!-- Featured Billing & Reporting Case Study -->
+        <article id="billing-case" class="bg-white dark:bg-[#111827] border border-[#2563EB]/30 dark:border-[#60A5FA]/30 rounded-lg p-6 lg:p-8 mb-10 shadow-sm transition-colors">
+            <div class="mb-6 pb-4 border-b border-[#E2E8F0] dark:border-[#1F2937]">
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono font-semibold bg-[rgba(37,99,235,0.1)] dark:bg-[rgba(59,130,246,0.15)] border border-[#2563EB]/30 dark:border-[#60A5FA]/30 text-[#2563EB] dark:text-[#60A5FA] mb-3" data-i18n="billingCaseBadge">
+                    Featured Case Study • Trustly
+                </span>
+                <h3 class="text-xl lg:text-2xl font-bold text-[#0F172A] dark:text-[#F9FAFB] mb-2" data-i18n="billingCaseTitle">Billing Ownership &amp; Settlement Reporting Pipeline</h3>
+                <p class="text-sm sm:text-base text-[#475569] dark:text-[#9CA3AF] max-w-3xl leading-relaxed" data-i18n="billingCaseIntro">
+                    Taking technical ownership of Java billing and extending a settlement and reconciliation reporting pipeline to production so new merchants could adopt a new settlement model.
+                </p>
             </div>
-            <div class="bg-white dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#1F2937] hover:border-[#CBD5E1] dark:hover:border-[#374151] rounded-lg p-6 transition-colors shadow-sm">
-                <div class="text-[11px] font-mono uppercase tracking-wider text-[#64748B] dark:text-[#6B7280]" data-i18n="metric2Label">B2B Financial Volume</div>
-                <div class="font-mono text-3xl lg:text-4xl font-bold tracking-tight text-[#0F172A] dark:text-[#F9FAFB] mb-1" data-i18n="metric2Num">+$100B</div>
-                <div class="text-sm text-[#475569] dark:text-[#9CA3AF]" data-i18n="metric2Sub">Annual settlement volume processed at <strong class="text-[#0F172A] dark:text-[#F9FAFB] font-semibold">Trustly</strong></div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-6 mb-6">
+                <div class="rounded-md bg-[#F8FAFC] dark:bg-[#0B0F19] border border-[#E2E8F0] dark:border-[#1F2937] p-4">
+                    <h4 class="text-xs font-mono font-semibold uppercase tracking-wider text-[#2563EB] dark:text-[#60A5FA] mb-1.5" data-i18n="billingCaseProblemTitle">Problem</h4>
+                    <p class="text-sm text-[#475569] dark:text-[#9CA3AF] leading-relaxed" data-i18n="billingCaseProblemDesc">
+                        Onboarding merchants onto a new settlement model required dependable settlement and reconciliation reports, tighter billing controls, and less reliance on single-person operational knowledge.
+                    </p>
+                </div>
+                <div class="rounded-md bg-[#F8FAFC] dark:bg-[#0B0F19] border border-[#E2E8F0] dark:border-[#1F2937] p-4">
+                    <h4 class="text-xs font-mono font-semibold uppercase tracking-wider text-[#2563EB] dark:text-[#60A5FA] mb-1.5" data-i18n="billingCaseDecisionTitle">Decision &amp; Production Delivery</h4>
+                    <p class="text-sm text-[#475569] dark:text-[#9CA3AF] leading-relaxed" data-i18n="billingCaseDecisionDesc">
+                        Assumed technical ownership of billing (Java, Spring Batch, Quartz), extending the reporting workflow and taking it to production with repeatable execution and clear domain documentation.
+                    </p>
+                </div>
+                <div class="rounded-md bg-[#F8FAFC] dark:bg-[#0B0F19] border border-[#E2E8F0] dark:border-[#1F2937] p-4">
+                    <h4 class="text-xs font-mono font-semibold uppercase tracking-wider text-[#2563EB] dark:text-[#60A5FA] mb-1.5" data-i18n="billingCaseReliabilityTitle">Reliability &amp; Cross-Team Integration</h4>
+                    <p class="text-sm text-[#475569] dark:text-[#9CA3AF] leading-relaxed" data-i18n="billingCaseReliabilityDesc">
+                        Implemented safe retries, on-demand report generation, and low-memory streaming (PDF, ZIP, CSV), integrating with other teams' AWS S3, Lambda, and SFTP delivery infrastructure.
+                    </p>
+                </div>
+                <div class="rounded-md bg-[#F8FAFC] dark:bg-[#0B0F19] border border-[#E2E8F0] dark:border-[#1F2937] p-4">
+                    <h4 class="text-xs font-mono font-semibold uppercase tracking-wider text-[#047857] dark:text-[#10B981] mb-1.5" data-i18n="billingCaseOutcomeTitle">Adoption &amp; Controls</h4>
+                    <p class="text-sm text-[#475569] dark:text-[#9CA3AF] leading-relaxed" data-i18n="billingCaseOutcomeDesc">
+                        Enabled new merchants to adopt the new settlement model. Separately, shipped a billing control protecting tens of thousands of dollars/month in contracted revenue and fixed a discount calculation bug eliminating tens of thousands of dollars/month in incorrect charges.
+                    </p>
+                </div>
             </div>
-            <div class="bg-white dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#1F2937] hover:border-[#CBD5E1] dark:hover:border-[#374151] rounded-lg p-6 transition-colors shadow-sm">
-                <div class="text-[11px] font-mono uppercase tracking-wider text-[#64748B] dark:text-[#6B7280]" data-i18n="metric3Label">Production Availability</div>
-                <div class="font-mono text-3xl lg:text-4xl font-bold tracking-tight text-[#0F172A] dark:text-[#F9FAFB] mb-1" data-i18n="metric3Num">99.99%</div>
-                <div class="text-sm text-[#475569] dark:text-[#9CA3AF]" data-i18n="metric3Sub">Sustained during month-end payday traffic spikes at <strong class="text-[#0F172A] dark:text-[#F9FAFB] font-semibold">Alelo</strong></div>
+
+            <div class="flex flex-wrap gap-2 pt-4 border-t border-[#E2E8F0] dark:border-[#1F2937]">
+                <span class="px-2.5 py-1 text-xs font-mono rounded-md bg-[#F1F5F9] dark:bg-[#1F2937] text-[#475569] dark:text-[#9CA3AF] border border-[#E2E8F0] dark:border-[#374151]">Java</span>
+                <span class="px-2.5 py-1 text-xs font-mono rounded-md bg-[#F1F5F9] dark:bg-[#1F2937] text-[#475569] dark:text-[#9CA3AF] border border-[#E2E8F0] dark:border-[#374151]">Spring Batch</span>
+                <span class="px-2.5 py-1 text-xs font-mono rounded-md bg-[#F1F5F9] dark:bg-[#1F2937] text-[#475569] dark:text-[#9CA3AF] border border-[#E2E8F0] dark:border-[#374151]">Quartz Scheduler</span>
+                <span class="px-2.5 py-1 text-xs font-mono rounded-md bg-[#F1F5F9] dark:bg-[#1F2937] text-[#475569] dark:text-[#9CA3AF] border border-[#E2E8F0] dark:border-[#374151]">Safe Retries &amp; On-Demand Generation</span>
+                <span class="px-2.5 py-1 text-xs font-mono rounded-md bg-[#F1F5F9] dark:bg-[#1F2937] text-[#475569] dark:text-[#9CA3AF] border border-[#E2E8F0] dark:border-[#374151]">Low-Memory Streaming (PDF/ZIP/CSV)</span>
+                <span class="px-2.5 py-1 text-xs font-mono rounded-md bg-[#F1F5F9] dark:bg-[#1F2937] text-[#475569] dark:text-[#9CA3AF] border border-[#E2E8F0] dark:border-[#374151]">AWS S3 / Lambda / SFTP (Integration)</span>
             </div>
-        </div>
+        </article>
 
         <div class="space-y-8">
-            <!-- Trustly Experience Card (2025 – Present) -->
+            <!-- Trustly Experience Card (2026 – Present) -->
             <div class="bg-white dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#1F2937] hover:border-[#CBD5E1] dark:hover:border-[#374151] rounded-lg p-6 lg:p-8 transition-colors shadow-sm">
                 <!-- Card Header -->
                 <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-4 pb-4 border-b border-[#E2E8F0] dark:border-[#1F2937]">
@@ -41,11 +71,11 @@
                             <h3 class="text-xl font-bold text-[#0F172A] dark:text-[#F9FAFB]" data-i18n="trustlyRole">Software Engineer</h3>
                         </div>
                         <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
-                            <a href="https://www.trustly.com/" target="_blank" rel="noopener noreferrer" class="font-mono font-semibold text-[#2563EB] dark:text-[#3B82F6] hover:underline inline-flex items-center gap-1.5" aria-label="Trustly (opens in new tab)">
+                            <a href="https://www.trustly.com/" target="_blank" rel="noopener noreferrer" class="font-mono font-semibold text-[#2563EB] dark:text-[#60A5FA] hover:underline inline-flex items-center gap-1.5" aria-label="Trustly (opens in new tab)">
                                 <span data-i18n="trustlyCompany">Trustly</span>
                                 <i class="fas fa-external-link-alt text-xs" aria-hidden="true"></i>
                             </a>
-                            <span class="text-[#64748B] dark:text-[#6B7280]" data-i18n="trustlySector">• Global Pay-by-Bank & Open Banking Leader</span>
+                            <span class="text-[#64748B] dark:text-[#9CA3AF]" data-i18n="trustlySector">• Billing, Reporting &amp; B2C Consumer Platforms</span>
                         </div>
                     </div>
                     <div class="shrink-0">
@@ -57,39 +87,38 @@
 
                 <!-- Role Summary -->
                 <p class="text-sm sm:text-base text-[#475569] dark:text-[#9CA3AF] leading-relaxed mb-6" data-i18n="trustlyDesc">
-                    Engineering mission-critical B2B billing engines and mass financial reporting systems, processing high-volume transaction records and automated settlement pipelines.
+                    Java backend engineer owning merchant billing and settlement/reconciliation reporting, while building B2C Consumer Portal and partner-facing Consumer Gateway services.
                 </p>
 
-                <!-- Quantitative Achievements -->
+                <!-- Key Achievements -->
                 <ul class="space-y-3.5 mb-6 text-sm sm:text-base text-[#475569] dark:text-[#9CA3AF] leading-relaxed">
                     <li class="flex items-start gap-3">
-                        <i class="fas fa-check-circle text-[#2563EB] dark:text-[#3B82F6] mt-1 text-sm shrink-0" aria-hidden="true"></i>
-                        <span data-i18n="trustlyBullet1">Engineered and maintained B2B merchant billing and financial settlement pipelines processing multi-billion-dollar transaction volume (<strong class="font-mono font-bold text-[#0F172A] dark:text-[#F9FAFB]">+$100B</strong>), ensuring financial data integrity through automated reconciliation and robust batch execution.</span>
+                        <i class="fas fa-check-circle text-[#2563EB] dark:text-[#60A5FA] mt-1 text-sm shrink-0" aria-hidden="true"></i>
+                        <span data-i18n="trustlyBullet1">Took technical ownership of <strong class="font-mono font-bold text-[#0F172A] dark:text-[#F9FAFB]">Java</strong> billing (<strong class="font-mono font-bold text-[#0F172A] dark:text-[#F9FAFB]">Spring Batch</strong>, <strong class="font-mono font-bold text-[#0F172A] dark:text-[#F9FAFB]">Quartz</strong>), extending and shipping a settlement and reconciliation reporting pipeline with retries and on-demand generation, enabling new merchants to adopt a new settlement model.</span>
                     </li>
                     <li class="flex items-start gap-3">
-                        <i class="fas fa-check-circle text-[#2563EB] dark:text-[#3B82F6] mt-1 text-sm shrink-0" aria-hidden="true"></i>
-                        <span data-i18n="trustlyBullet2">Designed mass reports and reconciliation pipelines using <strong class="font-mono font-bold text-[#0F172A] dark:text-[#F9FAFB]">Spring Batch</strong> and <strong class="font-mono font-bold text-[#0F172A] dark:text-[#F9FAFB]">Quartz Scheduler</strong>, extracting and consolidating millions of daily transaction records.</span>
+                        <i class="fas fa-check-circle text-[#2563EB] dark:text-[#60A5FA] mt-1 text-sm shrink-0" aria-hidden="true"></i>
+                        <span data-i18n="trustlyBullet2">Implemented a billing control protecting <strong class="font-mono font-bold text-[#0F172A] dark:text-[#F9FAFB]">tens of thousands of dollars/month</strong> in contracted revenue, and fixed a discount calculation bug eliminating <strong class="font-mono font-bold text-[#0F172A] dark:text-[#F9FAFB]">tens of thousands of dollars/month</strong> in incorrect charges.</span>
                     </li>
                     <li class="flex items-start gap-3">
-                        <i class="fas fa-check-circle text-[#2563EB] dark:text-[#3B82F6] mt-1 text-sm shrink-0" aria-hidden="true"></i>
-                        <span data-i18n="trustlyBullet3">Engineered low-memory file streaming mechanisms for massive report payloads (PDF, ZIP, CSV), integrating <strong class="font-mono font-bold text-[#0F172A] dark:text-[#F9FAFB]">AWS S3</strong>, <strong class="font-mono font-bold text-[#0F172A] dark:text-[#F9FAFB]">AWS Lambda</strong>, and automated secure delivery via <strong class="font-mono font-bold text-[#0F172A] dark:text-[#F9FAFB]">SFTP</strong> to partner financial institutions.</span>
+                        <i class="fas fa-check-circle text-[#2563EB] dark:text-[#60A5FA] mt-1 text-sm shrink-0" aria-hidden="true"></i>
+                        <span data-i18n="trustlyBullet3">Developed Java services for <strong class="font-mono font-bold text-[#0F172A] dark:text-[#F9FAFB]">Backoffice</strong>, <strong class="font-mono font-bold text-[#0F172A] dark:text-[#F9FAFB]">B2C Consumer Portal</strong>, and <strong class="font-mono font-bold text-[#0F172A] dark:text-[#F9FAFB]">Consumer Gateway</strong> (APIs for external chatbots and partners), integrating low-memory streaming (PDF, ZIP, CSV) with other teams' <strong class="font-mono font-bold text-[#0F172A] dark:text-[#F9FAFB]">AWS S3</strong>, <strong class="font-mono font-bold text-[#0F172A] dark:text-[#F9FAFB]">Lambda</strong>, and <strong class="font-mono font-bold text-[#0F172A] dark:text-[#F9FAFB]">SFTP</strong> delivery.</span>
                     </li>
                     <li class="flex items-start gap-3">
-                        <i class="fas fa-check-circle text-[#2563EB] dark:text-[#3B82F6] mt-1 text-sm shrink-0" aria-hidden="true"></i>
-                        <span data-i18n="trustlyBullet4">Acted as an onboarding buddy and technical mentor for new hires, facilitating technical ramp-up across backoffice systems.</span>
+                        <i class="fas fa-check-circle text-[#2563EB] dark:text-[#60A5FA] mt-1 text-sm shrink-0" aria-hidden="true"></i>
+                        <span data-i18n="trustlyBullet4">Mentored new engineers through their first independent deliveries and shared billing domain context to reduce single-person dependency.</span>
                     </li>
                 </ul>
 
-                <!-- Tech Stack Chips -->
+                <!-- Tech Stack Chips (Java stack only — no Kotlin claimed at Trustly) -->
                 <div class="flex flex-wrap gap-2 pt-4 border-t border-[#E2E8F0] dark:border-[#1F2937]">
                     <span class="px-2.5 py-1 text-xs font-mono rounded-md bg-[#F1F5F9] dark:bg-[#1F2937] text-[#475569] dark:text-[#9CA3AF] border border-[#E2E8F0] dark:border-[#374151]">Java</span>
-                    <span class="px-2.5 py-1 text-xs font-mono rounded-md bg-[#F1F5F9] dark:bg-[#1F2937] text-[#475569] dark:text-[#9CA3AF] border border-[#E2E8F0] dark:border-[#374151]">Spring Boot</span>
+                    <span class="px-2.5 py-1 text-xs font-mono rounded-md bg-[#F1F5F9] dark:bg-[#1F2937] text-[#475569] dark:text-[#9CA3AF] border border-[#E2E8F0] dark:border-[#374151]">Spring</span>
                     <span class="px-2.5 py-1 text-xs font-mono rounded-md bg-[#F1F5F9] dark:bg-[#1F2937] text-[#475569] dark:text-[#9CA3AF] border border-[#E2E8F0] dark:border-[#374151]">Spring Batch</span>
-                    <span class="px-2.5 py-1 text-xs font-mono rounded-md bg-[#F1F5F9] dark:bg-[#1F2937] text-[#475569] dark:text-[#9CA3AF] border border-[#E2E8F0] dark:border-[#374151]">PostgreSQL</span>
-                    <span class="px-2.5 py-1 text-xs font-mono rounded-md bg-[#F1F5F9] dark:bg-[#1F2937] text-[#475569] dark:text-[#9CA3AF] border border-[#E2E8F0] dark:border-[#374151]">AWS S3</span>
-                    <span class="px-2.5 py-1 text-xs font-mono rounded-md bg-[#F1F5F9] dark:bg-[#1F2937] text-[#475569] dark:text-[#9CA3AF] border border-[#E2E8F0] dark:border-[#374151]">AWS Lambda</span>
-                    <span class="px-2.5 py-1 text-xs font-mono rounded-md bg-[#F1F5F9] dark:bg-[#1F2937] text-[#475569] dark:text-[#9CA3AF] border border-[#E2E8F0] dark:border-[#374151]">SFTP</span>
                     <span class="px-2.5 py-1 text-xs font-mono rounded-md bg-[#F1F5F9] dark:bg-[#1F2937] text-[#475569] dark:text-[#9CA3AF] border border-[#E2E8F0] dark:border-[#374151]">Quartz</span>
+                    <span class="px-2.5 py-1 text-xs font-mono rounded-md bg-[#F1F5F9] dark:bg-[#1F2937] text-[#475569] dark:text-[#9CA3AF] border border-[#E2E8F0] dark:border-[#374151]">PostgreSQL</span>
+                    <span class="px-2.5 py-1 text-xs font-mono rounded-md bg-[#F1F5F9] dark:bg-[#1F2937] text-[#475569] dark:text-[#9CA3AF] border border-[#E2E8F0] dark:border-[#374151]">AWS S3 / Lambda (Integration)</span>
+                    <span class="px-2.5 py-1 text-xs font-mono rounded-md bg-[#F1F5F9] dark:bg-[#1F2937] text-[#475569] dark:text-[#9CA3AF] border border-[#E2E8F0] dark:border-[#374151]">SFTP</span>
                 </div>
             </div>
 
@@ -102,11 +131,11 @@
                             <h3 class="text-xl font-bold text-[#0F172A] dark:text-[#F9FAFB]" data-i18n="aleloRole">Software Engineer Progression (Intern to Mid-Level)</h3>
                         </div>
                         <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
-                            <a href="https://www.alelo.com.br/" target="_blank" rel="noopener noreferrer" class="font-mono font-semibold text-[#2563EB] dark:text-[#3B82F6] hover:underline inline-flex items-center gap-1.5" aria-label="Alelo Brasil (opens in new tab)">
+                            <a href="https://www.alelo.com.br/" target="_blank" rel="noopener noreferrer" class="font-mono font-semibold text-[#2563EB] dark:text-[#60A5FA] hover:underline inline-flex items-center gap-1.5" aria-label="Alelo Brasil (opens in new tab)">
                                 <span data-i18n="aleloCompany">Alelo Brasil</span>
                                 <i class="fas fa-external-link-alt text-xs" aria-hidden="true"></i>
                             </a>
-                            <span class="text-[#64748B] dark:text-[#6B7280]" data-i18n="aleloSector">• Corporate Benefits & Payments (Bradesco & Banco do Brasil)</span>
+                            <span class="text-[#64748B] dark:text-[#9CA3AF]" data-i18n="aleloSector">• B2C Corporate Benefits &amp; Card Management (Bradesco &amp; Banco do Brasil)</span>
                         </div>
                     </div>
                     <div class="shrink-0">
@@ -119,45 +148,45 @@
                 <!-- Career Promotion Progression Sub-timeline -->
                 <div class="flex flex-wrap gap-2 mb-5 font-mono text-xs">
                     <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#F1F5F9] dark:bg-[#1F2937] text-[#0F172A] dark:text-[#F9FAFB] border border-[#E2E8F0] dark:border-[#374151]">
-                        <span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span>
-                        <strong>Software Engineer (Pleno):</strong> Mar 2025 – Jan 2026
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#10B981]" aria-hidden="true"></span>
+                        <span data-i18n="aleloRoleMid"><strong>Software Engineer:</strong> Mar 2025 – Jan 2026</span>
                     </span>
                     <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#F1F5F9] dark:bg-[#1F2937] text-[#0F172A] dark:text-[#F9FAFB] border border-[#E2E8F0] dark:border-[#374151]">
-                        <span class="w-1.5 h-1.5 rounded-full bg-[#3B82F6]"></span>
-                        <strong>Junior Software Engineer:</strong> Nov 2022 – Mar 2025
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#60A5FA]" aria-hidden="true"></span>
+                        <span data-i18n="aleloRoleJunior"><strong>Junior Software Engineer:</strong> Nov 2022 – Mar 2025</span>
                     </span>
                     <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#F1F5F9] dark:bg-[#1F2937] text-[#0F172A] dark:text-[#F9FAFB] border border-[#E2E8F0] dark:border-[#374151]">
-                        <span class="w-1.5 h-1.5 rounded-full bg-[#6B7280]"></span>
-                        <strong>Software Engineering Intern:</strong> May 2021 – Nov 2022
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#9CA3AF]" aria-hidden="true"></span>
+                        <span data-i18n="aleloRoleIntern"><strong>Software Engineering Intern:</strong> May 2021 – Nov 2022</span>
                     </span>
                 </div>
 
                 <!-- Role Summary -->
                 <p class="text-sm sm:text-base text-[#475569] dark:text-[#9CA3AF] leading-relaxed mb-6" data-i18n="aleloDesc">
-                    4+ year engineering progression driving core payments, benefits card processing, and distributed architecture across 150k enterprise clients.
+                    4+ year progression evolving core B2C card management microservices for the Meu Alelo app (card listing, statements, invoices, balance transfers, lock/unlock), serving millions of users.
                 </p>
 
-                <!-- Quantitative Achievements -->
+                <!-- Achievements -->
                 <ul class="space-y-3.5 mb-6 text-sm sm:text-base text-[#475569] dark:text-[#9CA3AF] leading-relaxed">
                     <li class="flex items-start gap-3">
-                        <i class="fas fa-check-circle text-[#2563EB] dark:text-[#3B82F6] mt-1 text-sm shrink-0" aria-hidden="true"></i>
-                        <span data-i18n="aleloBullet1">Scaled core card transaction processing and benefits microservices in Java/Kotlin (Spring Boot), implementing circuit breakers, distributed caching (Redis), and connection pooling to sustain <strong class="font-mono font-bold text-[#0F172A] dark:text-[#F9FAFB]">99.99% availability</strong> during month-end payday traffic spikes (<strong class="font-mono font-bold text-[#0F172A] dark:text-[#F9FAFB]">+500M req/mo</strong> across 10M+ users).</span>
+                        <i class="fas fa-check-circle text-[#2563EB] dark:text-[#60A5FA] mt-1 text-sm shrink-0" aria-hidden="true"></i>
+                        <span data-i18n="aleloBullet1">Engineered core B2C card management microservices for <strong class="font-mono font-bold text-[#0F172A] dark:text-[#F9FAFB]">Meu Alelo</strong> in <strong class="font-mono font-bold text-[#0F172A] dark:text-[#F9FAFB]">Java/Kotlin (Spring Boot)</strong>, applying Redis caching, circuit breakers, and connection pooling to sustain <strong class="font-mono font-bold text-[#0F172A] dark:text-[#F9FAFB]">99.99% availability</strong> during payday peaks (500M+ monthly requests across millions of users).</span>
                     </li>
                     <li class="flex items-start gap-3">
-                        <i class="fas fa-check-circle text-[#2563EB] dark:text-[#3B82F6] mt-1 text-sm shrink-0" aria-hidden="true"></i>
-                        <span data-i18n="aleloBullet2">Architected decoupled asynchronous microservices utilizing <strong class="font-mono font-bold text-[#0F172A] dark:text-[#F9FAFB]">ActiveMQ</strong> and <strong class="font-mono font-bold text-[#0F172A] dark:text-[#F9FAFB]">Spring Batch</strong>, refactoring high-latency synchronous calls to eliminate throughput bottlenecks during peak retail shopping hours.</span>
+                        <i class="fas fa-check-circle text-[#2563EB] dark:text-[#60A5FA] mt-1 text-sm shrink-0" aria-hidden="true"></i>
+                        <span data-i18n="aleloBullet2">Decoupled synchronous bottlenecks into asynchronous workflows using <strong class="font-mono font-bold text-[#0F172A] dark:text-[#F9FAFB]">ActiveMQ</strong> and <strong class="font-mono font-bold text-[#0F172A] dark:text-[#F9FAFB]">Spring Batch</strong> to reduce latency spikes during peak retail and payday traffic.</span>
                     </li>
                     <li class="flex items-start gap-3">
-                        <i class="fas fa-check-circle text-[#2563EB] dark:text-[#3B82F6] mt-1 text-sm shrink-0" aria-hidden="true"></i>
-                        <span data-i18n="aleloBullet3">Engineered secure authentication and authorization flows (OAuth2, JWT, RBAC), ensuring transactional integrity and zero-trust identity verification across client endpoints.</span>
+                        <i class="fas fa-check-circle text-[#2563EB] dark:text-[#60A5FA] mt-1 text-sm shrink-0" aria-hidden="true"></i>
+                        <span data-i18n="aleloBullet3">Implemented authentication and authorization flows (<strong class="font-mono font-bold text-[#0F172A] dark:text-[#F9FAFB]">OAuth2, JWT, RBAC</strong>) and operated containerized REST APIs on <strong class="font-mono font-bold text-[#0F172A] dark:text-[#F9FAFB]">OpenShift (OCP4)</strong> with Azure DevOps CI/CD.</span>
                     </li>
                     <li class="flex items-start gap-3">
-                        <i class="fas fa-check-circle text-[#2563EB] dark:text-[#3B82F6] mt-1 text-sm shrink-0" aria-hidden="true"></i>
-                        <span data-i18n="aleloBullet4">Conducted zero-downtime database schema refactoring and data migrations on high-volume relational and NoSQL databases (<strong class="font-mono font-bold text-[#0F172A] dark:text-[#F9FAFB]">Oracle</strong>, MongoDB) across tables with hundreds of millions of records.</span>
+                        <i class="fas fa-check-circle text-[#2563EB] dark:text-[#60A5FA] mt-1 text-sm shrink-0" aria-hidden="true"></i>
+                        <span data-i18n="aleloBullet4">Executed zero-downtime schema refactorings on high-volume <strong class="font-mono font-bold text-[#0F172A] dark:text-[#F9FAFB]">Oracle</strong> and <strong class="font-mono font-bold text-[#0F172A] dark:text-[#F9FAFB]">MongoDB</strong> databases while monitoring service health with Datadog, Kibana, and Dynatrace.</span>
                     </li>
                     <li class="flex items-start gap-3">
-                        <i class="fas fa-check-circle text-[#2563EB] dark:text-[#3B82F6] mt-1 text-sm shrink-0" aria-hidden="true"></i>
-                        <span data-i18n="aleloBullet5">Led technical code reviews, fostered clean architecture standards, and mentored junior engineers, substantially increasing automated unit and integration test coverage.</span>
+                        <i class="fas fa-check-circle text-[#2563EB] dark:text-[#60A5FA] mt-1 text-sm shrink-0" aria-hidden="true"></i>
+                        <span data-i18n="aleloBullet5">Led technical code reviews, improved legacy maintainability and test coverage, and upheld code quality standards with <strong class="font-mono font-bold text-[#0F172A] dark:text-[#F9FAFB]">Detekt, Spotless, SonarQube, and Veracode</strong>.</span>
                     </li>
                 </ul>
 
@@ -169,9 +198,10 @@
                     <span class="px-2.5 py-1 text-xs font-mono rounded-md bg-[#F1F5F9] dark:bg-[#1F2937] text-[#475569] dark:text-[#9CA3AF] border border-[#E2E8F0] dark:border-[#374151]">ActiveMQ</span>
                     <span class="px-2.5 py-1 text-xs font-mono rounded-md bg-[#F1F5F9] dark:bg-[#1F2937] text-[#475569] dark:text-[#9CA3AF] border border-[#E2E8F0] dark:border-[#374151]">Redis</span>
                     <span class="px-2.5 py-1 text-xs font-mono rounded-md bg-[#F1F5F9] dark:bg-[#1F2937] text-[#475569] dark:text-[#9CA3AF] border border-[#E2E8F0] dark:border-[#374151]">Oracle</span>
+                    <span class="px-2.5 py-1 text-xs font-mono rounded-md bg-[#F1F5F9] dark:bg-[#1F2937] text-[#475569] dark:text-[#9CA3AF] border border-[#E2E8F0] dark:border-[#374151]">MongoDB</span>
                     <span class="px-2.5 py-1 text-xs font-mono rounded-md bg-[#F1F5F9] dark:bg-[#1F2937] text-[#475569] dark:text-[#9CA3AF] border border-[#E2E8F0] dark:border-[#374151]">OpenShift (OCP4)</span>
                     <span class="px-2.5 py-1 text-xs font-mono rounded-md bg-[#F1F5F9] dark:bg-[#1F2937] text-[#475569] dark:text-[#9CA3AF] border border-[#E2E8F0] dark:border-[#374151]">Azure DevOps</span>
-                    <span class="px-2.5 py-1 text-xs font-mono rounded-md bg-[#F1F5F9] dark:bg-[#1F2937] text-[#475569] dark:text-[#9CA3AF] border border-[#E2E8F0] dark:border-[#374151]">Datadog / Dynatrace</span>
+                    <span class="px-2.5 py-1 text-xs font-mono rounded-md bg-[#F1F5F9] dark:bg-[#1F2937] text-[#475569] dark:text-[#9CA3AF] border border-[#E2E8F0] dark:border-[#374151]">Datadog / Dynatrace / Kibana</span>
                 </div>
             </div>
         </div>
