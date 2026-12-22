@@ -80,7 +80,7 @@ const translations = {
         aleloStackLabel: 'Stack:',
 
         // 02. Writing (Home preview + Writing Index + Post template)
-        writingIndex: '02 · Writing',
+        writingIndex: '05 · Writing',
         writingTitle: 'Writing',
         writingHomeLead: 'Technical notes on system design and agent engineering.',
         writingAllLink: 'All writing',
@@ -97,7 +97,7 @@ const translations = {
         writingFooterNote: 'Questions or feedback on this write-up?',
 
         // 03. Projects
-        projectsIndex: '03 · Projects & Open Source',
+        projectsIndex: '02 · Projects & Open Source',
         projectsTitle: 'Projects & Open Source',
         projectsLead: 'Upstream open-source work, CLI tooling, and focused backend engineering projects.',
         mockkBadge: 'Open-Source Contribution',
@@ -127,7 +127,7 @@ const translations = {
         projectsAllGithub: 'View all repositories on GitHub',
 
         // 04. Stack
-        stackIndex: '04 · Stack',
+        stackIndex: '03 · Stack',
         stackTitle: 'Technical Stack',
         stackLead: 'Grouped by production role, without repetition.',
         stackGroup1: 'Languages',
@@ -146,7 +146,7 @@ const translations = {
         stackItems7: 'Portuguese (Native), English (Intermediate–Advanced)',
 
         // 05. Education (Compact)
-        educationIndex: '05 · Education',
+        educationIndex: '04 · Education',
         educationTitle: 'Education',
         eduMbaDegree: 'MBA in Software Engineering',
         eduMbaSchool: 'University of São Paulo (USP / Esalq)',
@@ -250,7 +250,7 @@ const translations = {
         aleloStackLabel: 'Stack:',
 
         // 02. Writing (Home preview + Writing Index + Post template)
-        writingIndex: '02 · Writing',
+        writingIndex: '05 · Writing',
         writingTitle: 'Writing',
         writingHomeLead: 'Notas técnicas sobre system design e agent engineering.',
         writingAllLink: 'Ver todos os textos',
@@ -267,7 +267,7 @@ const translations = {
         writingFooterNote: 'Dúvidas ou comentários sobre este texto?',
 
         // 03. Projects
-        projectsIndex: '03 · Projetos & Open Source',
+        projectsIndex: '02 · Projetos & Open Source',
         projectsTitle: 'Projetos & Open Source',
         projectsLead: 'Contribuição open source, ferramentas CLI e projetos backend focados.',
         mockkBadge: 'Contribuição Open Source',
@@ -297,7 +297,7 @@ const translations = {
         projectsAllGithub: 'Ver todos os repositórios no GitHub',
 
         // 04. Stack
-        stackIndex: '04 · Stack',
+        stackIndex: '03 · Stack',
         stackTitle: 'Stack Técnica',
         stackLead: 'Agrupada por papel em produção, sem duplicações.',
         stackGroup1: 'Linguagens',
@@ -316,7 +316,7 @@ const translations = {
         stackItems7: 'Português (Nativo), Inglês (Intermediário–Avançado)',
 
         // 05. Education (Compact)
-        educationIndex: '05 · Formação',
+        educationIndex: '04 · Formação',
         educationTitle: 'Formação',
         eduMbaDegree: 'MBA em Engenharia de Software',
         eduMbaSchool: 'Universidade de São Paulo (USP / Esalq)',

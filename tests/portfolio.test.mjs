@@ -6,6 +6,7 @@ import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { buildSite, loadWritingEntries, SITE_URL } from '../scripts/build.mjs';
 import { parseFrontmatter, renderMarkdown } from '../scripts/markdown.mjs';
+import { renderHomePage } from '../src/templates/home.mjs';
 import translations from '../src/data/translations.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -76,8 +77,9 @@ test('initial HTML contains full primary content without JS and avoids CDN Tailw
     assert.ok(indexHtml.includes('dotme'));
     assert.ok(indexHtml.includes('Antifraud System'));
     assert.ok(!indexHtml.includes('billing-settlement-reporting'));
-    assert.ok(indexHtml.includes('writing/'));
-    assert.ok(indexHtml.includes('I write about system design and agent engineering. First posts are on the way.'));
+    assert.ok(indexHtml.includes('href="writing/"'));
+    assert.ok(!indexHtml.includes('id="writing"'), 'Home page must hide Writing section when no posts are published');
+    assert.ok(!indexHtml.includes('writingEmptyMessage'), 'Home page must not render Writing empty state');
 
     // Plain-language CTAs (no robotic corporate jargon)
     assert.ok(indexHtml.includes('Email me'));
@@ -207,6 +209,58 @@ test('loadWritingEntries skips drafts and supports both bilingual and EN-only po
         assert.equal(entries[1].pt, null, 'EN-only entry should have null PT mirror');
     } finally {
         fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+});
+
+test('Home page hides Writing when empty, shows up to 3 most recent posts when present, and matches section/nav order', () => {
+    const emptyHtml = renderHomePage({ entries: [], siteUrl: SITE_URL });
+    assert.ok(!emptyHtml.includes('id="writing"'), 'Empty home must omit Writing section');
+    assert.ok(emptyHtml.includes('href="writing/"'), 'Empty home must still link to /writing/ in nav');
+
+    const mockEntries = [4, 3, 2, 1].map((n) => ({
+        slug: `post-${n}`,
+        urlPath: `writing/post-${n}/`,
+        canonicalUrl: `${SITE_URL}/writing/post-${n}/`,
+        date: `2026-12-0${n}`,
+        dateEn: `Dec ${n}, 2026`,
+        datePt: `${n} dez 2026`,
+        kind: 'article',
+        kindLabelEn: 'Article',
+        kindLabelPt: 'Artigo',
+        tags: ['Java'],
+        en: { title: `Post Title ${n}`, summary: `Summary ${n}` },
+        pt: null
+    }));
+
+    const populatedHtml = renderHomePage({ entries: mockEntries, siteUrl: SITE_URL });
+    assert.ok(populatedHtml.includes('id="writing"'), 'Populated home must render Writing section');
+    assert.ok(populatedHtml.includes('Post Title 4'));
+    assert.ok(populatedHtml.includes('Post Title 3'));
+    assert.ok(populatedHtml.includes('Post Title 2'));
+    assert.ok(!populatedHtml.includes('Post Title 1'), 'Home Writing preview must show at most 3 most recent posts');
+    assert.ok(populatedHtml.includes('href="writing/"'), 'Populated home must link to full Writing page');
+
+    // Verify section order: hero < experience < projects < stack < education < writing < contact
+    const sectionOrder = ['id="hero"', 'id="experience"', 'id="projects"', 'id="stack"', 'id="education"', 'id="writing"', 'id="contact"']
+        .map((marker) => populatedHtml.indexOf(marker));
+    for (let i = 0; i < sectionOrder.length; i++) {
+        assert.ok(sectionOrder[i] !== -1, `Section marker index ${i} must exist`);
+        if (i > 0) {
+            assert.ok(sectionOrder[i] > sectionOrder[i - 1], `Section index ${i} must follow section index ${i - 1}`);
+        }
+    }
+
+    // Verify desktop nav order: experience < projects < stack < writing < contact
+    const navMatch = populatedHtml.match(/<nav class="desktop-nav"[\s\S]*?<\/nav>/);
+    assert.ok(navMatch, 'Desktop nav must exist');
+    const navHtml = navMatch[0];
+    const navOrder = ['data-nav-section="experience"', 'data-nav-section="projects"', 'data-nav-section="stack"', 'data-nav-section="writing"', 'data-nav-section="contact"']
+        .map((marker) => navHtml.indexOf(marker));
+    for (let i = 0; i < navOrder.length; i++) {
+        assert.ok(navOrder[i] !== -1, `Nav marker index ${i} must exist`);
+        if (i > 0) {
+            assert.ok(navOrder[i] > navOrder[i - 1], `Nav index ${i} must follow nav index ${i - 1}`);
+        }
     }
 });
 

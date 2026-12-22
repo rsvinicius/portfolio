@@ -111,9 +111,9 @@ export function renderLayout({
                 <nav class="desktop-nav" aria-label="Primary navigation" data-i18n-aria-label="primaryNavAria">
                     <div class="nav-links">
                         <a href="${expHref}" class="nav-link" data-nav-section="experience" data-i18n="navExperience">Experience</a>
-                        <a href="${writingHref}" class="nav-link${writingActiveClass}" data-nav-section="writing"${writingActiveAttr} data-i18n="navWriting">Writing</a>
                         <a href="${projHref}" class="nav-link" data-nav-section="projects" data-i18n="navProjects">Projects</a>
                         <a href="${stackHref}" class="nav-link" data-nav-section="stack" data-i18n="navStack">Stack</a>
+                        <a href="${writingHref}" class="nav-link${writingActiveClass}" data-nav-section="writing"${writingActiveAttr} data-i18n="navWriting">Writing</a>
                         <a href="${contactHref}" class="nav-link" data-nav-section="contact" data-i18n="navContact">Contact</a>
                     </div>
                     <div class="nav-controls">
@@ -139,9 +139,9 @@ export function renderLayout({
 
             <nav id="mobile-menu" class="mobile-menu hidden" aria-label="Mobile navigation" data-i18n-aria-label="mobileNavAria">
                 <a href="${expHref}" class="mobile-nav-link" data-nav-section="experience" data-i18n="navExperience">Experience</a>
-                <a href="${writingHref}" class="mobile-nav-link${writingActiveClass}" data-nav-section="writing"${writingActiveAttr} data-i18n="navWriting">Writing</a>
                 <a href="${projHref}" class="mobile-nav-link" data-nav-section="projects" data-i18n="navProjects">Projects</a>
                 <a href="${stackHref}" class="mobile-nav-link" data-nav-section="stack" data-i18n="navStack">Stack</a>
+                <a href="${writingHref}" class="mobile-nav-link${writingActiveClass}" data-nav-section="writing"${writingActiveAttr} data-i18n="navWriting">Writing</a>
                 <a href="${contactHref}" class="mobile-nav-link" data-nav-section="contact" data-i18n="navContact">Contact</a>
             </nav>
         </div>
