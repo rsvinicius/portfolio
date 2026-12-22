@@ -62,7 +62,7 @@ export function renderWritingIndexPage({ entries, siteUrl }) {
 
     return renderLayout({
         title: 'Writing — Vinícius Rodrigues Silva',
-        description: 'Case studies and technical writing on backend engineering, distributed systems, billing pipelines, and agent engineering.',
+        description: 'Technical notes on system design and agent engineering.',
         canonicalUrl: `${siteUrl}/writing/`,
         siteUrl,
         baseRel: '../',

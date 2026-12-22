@@ -82,7 +82,7 @@ const translations = {
         // 02. Writing (Home preview + Writing Index + Post template)
         writingIndex: '02 · Writing',
         writingTitle: 'Writing',
-        writingHomeLead: 'Case studies and practical notes on backend architecture, distributed reliability, and agent engineering.',
+        writingHomeLead: 'Technical notes on system design and agent engineering.',
         writingAllLink: 'All writing',
         writingReadAction: 'Read',
         writingPageTitle: 'Writing',
@@ -252,7 +252,7 @@ const translations = {
         // 02. Writing (Home preview + Writing Index + Post template)
         writingIndex: '02 · Writing',
         writingTitle: 'Writing',
-        writingHomeLead: 'Estudos de caso e notas práticas sobre arquitetura backend, confiabilidade distribuída e agent engineering.',
+        writingHomeLead: 'Notas técnicas sobre system design e agent engineering.',
         writingAllLink: 'Ver todos os textos',
         writingReadAction: 'Ler',
         writingPageTitle: 'Writing',

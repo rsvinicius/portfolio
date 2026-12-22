@@ -253,7 +253,7 @@ export function renderHomePage({ entries, siteUrl }) {
                         <span class="section-index" data-i18n="writingIndex">02 · Writing</span>
                         <h2 class="section-title" data-i18n="writingTitle">Writing</h2>
                         <p class="section-lead" data-i18n="writingHomeLead">
-                            Case studies and practical notes on backend architecture, distributed reliability, and agent engineering.
+                            Technical notes on system design and agent engineering.
                         </p>
                     </div>
                     <div style="display:flex;align-items:center;gap:1rem;font-family:var(--font-mono);font-size:0.84rem;">
