@@ -23,6 +23,7 @@ const translations = {
         navWriting: 'Writing',
         navProjects: 'Projects',
         navStack: 'Stack',
+        navEducation: 'Education',
         navContact: 'Contact',
 
         // Hero
@@ -193,6 +194,7 @@ const translations = {
         navWriting: 'Writing',
         navProjects: 'Projetos',
         navStack: 'Stack',
+        navEducation: 'Formação',
         navContact: 'Contato',
 
         // Hero

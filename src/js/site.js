@@ -238,7 +238,7 @@ function initializeScrollSpy() {
     const pageType = document.documentElement.getAttribute('data-page');
     if (pageType !== 'home' || typeof IntersectionObserver !== 'function') return;
 
-    const sectionIds = ['experience', 'writing', 'projects', 'stack', 'contact'];
+    const sectionIds = ['experience', 'projects', 'stack', 'education', 'writing', 'contact'];
     const sections = sectionIds
         .map((id) => document.getElementById(id))
         .filter(Boolean);

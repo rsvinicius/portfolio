@@ -39,6 +39,7 @@ export function renderLayout({
     const expHref = pageType === 'home' ? '#experience' : `${baseRel}index.html#experience`;
     const projHref = pageType === 'home' ? '#projects' : `${baseRel}index.html#projects`;
     const stackHref = pageType === 'home' ? '#stack' : `${baseRel}index.html#stack`;
+    const eduHref = pageType === 'home' ? '#education' : `${baseRel}index.html#education`;
     const contactHref = pageType === 'home' ? '#contact' : `${baseRel}index.html#contact`;
     const ogImage = `${siteUrl}/assets/profile-photo.jpg`;
 
@@ -113,6 +114,7 @@ export function renderLayout({
                         <a href="${expHref}" class="nav-link" data-nav-section="experience" data-i18n="navExperience">Experience</a>
                         <a href="${projHref}" class="nav-link" data-nav-section="projects" data-i18n="navProjects">Projects</a>
                         <a href="${stackHref}" class="nav-link" data-nav-section="stack" data-i18n="navStack">Stack</a>
+                        <a href="${eduHref}" class="nav-link" data-nav-section="education" data-i18n="navEducation">Education</a>
                         <a href="${writingHref}" class="nav-link${writingActiveClass}" data-nav-section="writing"${writingActiveAttr} data-i18n="navWriting">Writing</a>
                         <a href="${contactHref}" class="nav-link" data-nav-section="contact" data-i18n="navContact">Contact</a>
                     </div>
@@ -141,6 +143,7 @@ export function renderLayout({
                 <a href="${expHref}" class="mobile-nav-link" data-nav-section="experience" data-i18n="navExperience">Experience</a>
                 <a href="${projHref}" class="mobile-nav-link" data-nav-section="projects" data-i18n="navProjects">Projects</a>
                 <a href="${stackHref}" class="mobile-nav-link" data-nav-section="stack" data-i18n="navStack">Stack</a>
+                <a href="${eduHref}" class="mobile-nav-link" data-nav-section="education" data-i18n="navEducation">Education</a>
                 <a href="${writingHref}" class="mobile-nav-link${writingActiveClass}" data-nav-section="writing"${writingActiveAttr} data-i18n="navWriting">Writing</a>
                 <a href="${contactHref}" class="mobile-nav-link" data-nav-section="contact" data-i18n="navContact">Contact</a>
             </nav>

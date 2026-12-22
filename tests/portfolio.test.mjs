@@ -256,16 +256,35 @@ test('Home page hides Writing when empty, shows up to 3 most recent posts when p
         }
     }
 
-    // Verify desktop nav order: experience < projects < stack < writing < contact
+    // Verify desktop nav order: experience < projects < stack < education < writing < contact
     const navMatch = populatedHtml.match(/<nav class="desktop-nav"[\s\S]*?<\/nav>/);
     assert.ok(navMatch, 'Desktop nav must exist');
     const navHtml = navMatch[0];
-    const navOrder = ['data-nav-section="experience"', 'data-nav-section="projects"', 'data-nav-section="stack"', 'data-nav-section="writing"', 'data-nav-section="contact"']
-        .map((marker) => navHtml.indexOf(marker));
+    const expectedNavOrder = [
+        'data-nav-section="experience"',
+        'data-nav-section="projects"',
+        'data-nav-section="stack"',
+        'data-nav-section="education"',
+        'data-nav-section="writing"',
+        'data-nav-section="contact"'
+    ];
+    const navOrder = expectedNavOrder.map((marker) => navHtml.indexOf(marker));
     for (let i = 0; i < navOrder.length; i++) {
         assert.ok(navOrder[i] !== -1, `Nav marker index ${i} must exist`);
         if (i > 0) {
             assert.ok(navOrder[i] > navOrder[i - 1], `Nav index ${i} must follow nav index ${i - 1}`);
+        }
+    }
+
+    // Verify mobile nav order matches desktop nav order
+    const mobileNavMatch = populatedHtml.match(/<nav id="mobile-menu"[\s\S]*?<\/nav>/);
+    assert.ok(mobileNavMatch, 'Mobile nav must exist');
+    const mobileNavHtml = mobileNavMatch[0];
+    const mobileNavOrder = expectedNavOrder.map((marker) => mobileNavHtml.indexOf(marker));
+    for (let i = 0; i < mobileNavOrder.length; i++) {
+        assert.ok(mobileNavOrder[i] !== -1, `Mobile nav marker index ${i} must exist`);
+        if (i > 0) {
+            assert.ok(mobileNavOrder[i] > mobileNavOrder[i - 1], `Mobile nav index ${i} must follow mobile nav index ${i - 1}`);
         }
     }
 });
