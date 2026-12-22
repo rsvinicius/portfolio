@@ -65,41 +65,70 @@ function renderArchitectureDiagram() {
     `;
 }
 
-function renderWritingPreview(entries) {
+function renderWritingSection(entries) {
     if (!entries.length) {
-        return `<p class="writing-empty" data-i18n="writingEmptyMessage">I write about system design and agent engineering. First posts are on the way.</p>`;
+        return '';
     }
 
-    const previewEntries = entries.slice(0, 4);
+    const previewEntries = entries.slice(0, 3);
     return `
-        <div class="writing-list">
-            ${previewEntries
-                .map((entry) => {
-                    const ptTitle = entry.pt ? entry.pt.title : entry.en.title;
-                    const ptSummary = entry.pt ? entry.pt.summary : entry.en.summary;
-                    const badgeClass = entry.kind === 'case-study' ? 'kind-badge' : 'kind-badge kind-badge--article';
-                    return `
-            <a href="${escapeHtml(entry.urlPath)}" class="writing-row">
-                <div class="writing-meta">
-                    <time datetime="${escapeHtml(entry.date)}" data-en="${escapeHtml(entry.dateEn)}" data-pt="${escapeHtml(entry.datePt)}">${escapeHtml(entry.dateEn)}</time>
-                    <span class="${badgeClass}" data-en="${escapeHtml(entry.kindLabelEn)}" data-pt="${escapeHtml(entry.kindLabelPt)}">${escapeHtml(entry.kindLabelEn)}</span>
+        <!-- 05. Writing -->
+        <section id="writing" class="section">
+            <div class="container">
+                <div class="section-header-row">
+                    <div>
+                        <span class="section-index" data-i18n="writingIndex">05 · Writing</span>
+                        <h2 class="section-title" data-i18n="writingTitle">Writing</h2>
+                        <p class="section-lead" data-i18n="writingHomeLead">
+                            Technical notes on system design and agent engineering.
+                        </p>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:1rem;font-family:var(--font-mono);font-size:0.84rem;">
+                        <a href="writing/" class="inline-link">
+                            <span data-i18n="writingAllLink">All writing</span>
+                            ${ICONS.arrowRight}
+                        </a>
+                        <a href="rss.xml" class="inline-link" aria-label="RSS feed for technical writing" data-i18n-aria-label="footerRssAria">
+                            ${ICONS.rss}
+                            <span>RSS</span>
+                        </a>
+                    </div>
                 </div>
-                <div>
-                    <h3 class="writing-title" data-en="${escapeHtml(entry.en.title)}" data-pt="${escapeHtml(ptTitle)}">${escapeHtml(entry.en.title)}</h3>
-                    <p class="writing-summary" data-en="${escapeHtml(entry.en.summary)}" data-pt="${escapeHtml(ptSummary)}">${escapeHtml(entry.en.summary)}</p>
-                    ${entry.tags.length ? `<div class="writing-tags">${entry.tags.map(escapeHtml).join(' · ')}</div>` : ''}
+
+                <div class="writing-list">
+                    ${previewEntries
+                        .map((entry) => {
+                            const ptTitle = entry.pt ? entry.pt.title : entry.en.title;
+                            const ptSummary = entry.pt ? entry.pt.summary : entry.en.summary;
+                            const badgeClass = entry.kind === 'case-study' ? 'kind-badge' : 'kind-badge kind-badge--article';
+                            return `
+                    <a href="${escapeHtml(entry.urlPath)}" class="writing-row">
+                        <div class="writing-meta">
+                            <time datetime="${escapeHtml(entry.date)}" data-en="${escapeHtml(entry.dateEn)}" data-pt="${escapeHtml(entry.datePt)}">${escapeHtml(entry.dateEn)}</time>
+                            <span class="${badgeClass}" data-en="${escapeHtml(entry.kindLabelEn)}" data-pt="${escapeHtml(entry.kindLabelPt)}">${escapeHtml(entry.kindLabelEn)}</span>
+                        </div>
+                        <div>
+                            <h3 class="writing-title" data-en="${escapeHtml(entry.en.title)}" data-pt="${escapeHtml(ptTitle)}">${escapeHtml(entry.en.title)}</h3>
+                            <p class="writing-summary" data-en="${escapeHtml(entry.en.summary)}" data-pt="${escapeHtml(ptSummary)}">${escapeHtml(entry.en.summary)}</p>
+                            ${entry.tags.length ? `<div class="writing-tags">${entry.tags.map(escapeHtml).join(' · ')}</div>` : ''}
+                        </div>
+                        <span class="writing-cta">
+                            <span data-i18n="writingReadAction">Read</span> ${ICONS.arrowRight}
+                        </span>
+                    </a>`;
+                        })
+                        .join('\n')}
                 </div>
-                <span class="writing-cta">
-                    <span data-i18n="writingReadAction">Read</span> ${ICONS.arrowRight}
-                </span>
-            </a>`;
-                })
-                .join('\n')}
-        </div>
+            </div>
+        </section>
     `;
 }
 
 export function renderHomePage({ entries, siteUrl }) {
+    const contactNumber = entries.length > 0 ? '06' : '05';
+    const contactIndexEn = `${contactNumber} · Contact`;
+    const contactIndexPt = `${contactNumber} · Contato`;
+
     const bodyHtml = `
         <!-- Hero -->
         <section id="hero" class="hero">
@@ -245,39 +274,12 @@ export function renderHomePage({ entries, siteUrl }) {
             </div>
         </section>
 
-        <!-- 02. Writing -->
-        <section id="writing" class="section">
-            <div class="container">
-                <div class="section-header-row">
-                    <div>
-                        <span class="section-index" data-i18n="writingIndex">02 · Writing</span>
-                        <h2 class="section-title" data-i18n="writingTitle">Writing</h2>
-                        <p class="section-lead" data-i18n="writingHomeLead">
-                            Case studies and practical notes on backend architecture, distributed reliability, and agent engineering.
-                        </p>
-                    </div>
-                    <div style="display:flex;align-items:center;gap:1rem;font-family:var(--font-mono);font-size:0.84rem;">
-                        <a href="writing/" class="inline-link">
-                            <span data-i18n="writingAllLink">All writing</span>
-                            ${ICONS.arrowRight}
-                        </a>
-                        <a href="rss.xml" class="inline-link" aria-label="RSS feed for technical writing" data-i18n-aria-label="footerRssAria">
-                            ${ICONS.rss}
-                            <span>RSS</span>
-                        </a>
-                    </div>
-                </div>
-
-                ${renderWritingPreview(entries)}
-            </div>
-        </section>
-
-        <!-- 03. Projects & Open Source -->
+        <!-- 02. Projects & Open Source -->
         <section id="projects" class="section">
             <div class="container">
                 <div class="section-header-row">
                     <div>
-                        <span class="section-index" data-i18n="projectsIndex">03 · Projects &amp; Open Source</span>
+                        <span class="section-index" data-i18n="projectsIndex">02 · Projects &amp; Open Source</span>
                         <h2 class="section-title" data-i18n="projectsTitle">Projects &amp; Open Source</h2>
                         <p class="section-lead" data-i18n="projectsLead">
                             Upstream open-source work, CLI tooling, and focused backend engineering projects.
@@ -379,11 +381,11 @@ export function renderHomePage({ entries, siteUrl }) {
             </div>
         </section>
 
-        <!-- 04. Compact Stack (Zero Pill Cloud, Zero Duplicates) -->
+        <!-- 03. Compact Stack (Zero Pill Cloud, Zero Duplicates) -->
         <section id="stack" class="section">
             <div class="container">
                 <div class="section-header">
-                    <span class="section-index" data-i18n="stackIndex">04 · Stack</span>
+                    <span class="section-index" data-i18n="stackIndex">03 · Stack</span>
                     <h2 class="section-title" data-i18n="stackTitle">Technical Stack</h2>
                     <p class="section-lead" data-i18n="stackLead">Grouped by production role, without repetition.</p>
                 </div>
@@ -421,11 +423,11 @@ export function renderHomePage({ entries, siteUrl }) {
             </div>
         </section>
 
-        <!-- 05. Education (Compact Rows) -->
+        <!-- 04. Education (Compact Rows) -->
         <section id="education" class="section">
             <div class="container">
                 <div class="section-header" style="margin-bottom:1.25rem;">
-                    <span class="section-index" data-i18n="educationIndex">05 · Education</span>
+                    <span class="section-index" data-i18n="educationIndex">04 · Education</span>
                     <h2 class="section-title" data-i18n="educationTitle">Education</h2>
                 </div>
 
@@ -461,12 +463,13 @@ export function renderHomePage({ entries, siteUrl }) {
             </div>
         </section>
 
-        <!-- 06. Contact -->
+        ${renderWritingSection(entries)}
+        <!-- ${contactNumber}. Contact -->
         <section id="contact" class="section" style="border-bottom:none;">
             <div class="container">
                 <div class="contact-panel">
                     <div>
-                        <span class="section-index" data-i18n="contactIndex">06 · Contact</span>
+                        <span class="section-index" data-en="${contactIndexEn}" data-pt="${contactIndexPt}">${contactIndexEn}</span>
                         <h2 class="section-title" style="margin-top:0.35rem;margin-bottom:0.65rem;" data-i18n="contactTitle">Get in touch</h2>
                         <p class="section-lead" data-i18n="contactLead">
                             I'm open to international remote backend engineering roles. Email is the fastest way to reach me.
