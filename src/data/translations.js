@@ -40,7 +40,6 @@ const translations = {
         ctaLinkedin: 'LinkedIn',
         diagramTitle: 'Systems in Production',
         diagramTag: 'Architecture',
-        diagramFootnote: '* AWS S3, Lambda, and SFTP delivery operated by partner teams (cross-team integration).',
         diagramAriaLabel: 'Architecture diagram of backend systems: Trustly billing and reporting pipeline using Quartz, Spring Batch, and streaming files, and Alelo B2C card management core using Java, Kotlin, Redis, ActiveMQ, Oracle, and MongoDB.',
 
         // Hero Proofs (3 distinct dimensions)
@@ -211,7 +210,6 @@ const translations = {
         ctaLinkedin: 'LinkedIn',
         diagramTitle: 'Sistemas em Produção',
         diagramTag: 'Arquitetura',
-        diagramFootnote: '* AWS S3, Lambda e entrega via SFTP operados por outros times (integração entre times).',
         diagramAriaLabel: 'Diagrama de arquitetura de sistemas backend: pipeline de billing e relatórios na Trustly com Quartz, Spring Batch e streaming de arquivos, e core B2C de cartões na Alelo com Java, Kotlin, Redis, ActiveMQ, Oracle e MongoDB.',
 
         // Hero Proofs (3 distinct dimensions)

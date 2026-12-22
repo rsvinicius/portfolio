@@ -27,7 +27,7 @@ function renderArchitectureDiagram() {
                 <polygon points="346,48 353,52 346,56" fill="var(--accent)"/>
 
                 <rect x="354" y="28" width="120" height="48" rx="6" fill="var(--bg)" stroke="var(--border-strong)" stroke-width="1.2" stroke-dasharray="4 3"/>
-                <text x="364" y="48" fill="var(--ink)" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600">S3 · Lambda*</text>
+                <text x="364" y="48" fill="var(--ink)" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600">S3 · Lambda</text>
                 <text x="364" y="64" fill="var(--ink-muted)" font-family="IBM Plex Mono, monospace" font-size="9">PDF / ZIP / CSV</text>
 
                 <!-- Secondary Trustly Services -->
@@ -60,7 +60,6 @@ function renderArchitectureDiagram() {
 
                 <text x="6" y="238" fill="var(--ink-muted)" font-family="IBM Plex Mono, monospace" font-size="9.3">500M+ monthly requests · zero-downtime migrations · Datadog / Dynatrace</text>
             </svg>
-            <p class="diagram-footnote" data-i18n="diagramFootnote">* AWS S3, Lambda, and SFTP delivery operated by partner teams (cross-team integration).</p>
         </aside>
     `;
 }
