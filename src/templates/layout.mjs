@@ -115,10 +115,10 @@ export function renderLayout({
                         <a href="${projHref}" class="nav-link" data-nav-section="projects" data-i18n="navProjects">Projects</a>
                         <a href="${stackHref}" class="nav-link" data-nav-section="stack" data-i18n="navStack">Stack</a>
                         <a href="${eduHref}" class="nav-link" data-nav-section="education" data-i18n="navEducation">Education</a>
-                        <a href="${writingHref}" class="nav-link${writingActiveClass}" data-nav-section="writing"${writingActiveAttr} data-i18n="navWriting">Writing</a>
                         <a href="${contactHref}" class="nav-link" data-nav-section="contact" data-i18n="navContact">Contact</a>
                     </div>
                     <div class="nav-controls">
+                        <a href="${writingHref}" class="nav-link nav-link-external${writingActiveClass}" data-nav-section="writing"${writingActiveAttr} data-i18n="navWriting">Writing</a>
                         <button id="language-toggle" type="button" class="lang-btn" aria-label="Switch language to Portuguese" title="Switch language to Portuguese">PT</button>
                         <button id="theme-toggle" type="button" class="icon-btn" aria-label="Toggle dark and light theme" data-i18n-aria-label="toggleThemeAria">
                             ${ICONS.moon}
@@ -144,8 +144,8 @@ export function renderLayout({
                 <a href="${projHref}" class="mobile-nav-link" data-nav-section="projects" data-i18n="navProjects">Projects</a>
                 <a href="${stackHref}" class="mobile-nav-link" data-nav-section="stack" data-i18n="navStack">Stack</a>
                 <a href="${eduHref}" class="mobile-nav-link" data-nav-section="education" data-i18n="navEducation">Education</a>
-                <a href="${writingHref}" class="mobile-nav-link${writingActiveClass}" data-nav-section="writing"${writingActiveAttr} data-i18n="navWriting">Writing</a>
                 <a href="${contactHref}" class="mobile-nav-link" data-nav-section="contact" data-i18n="navContact">Contact</a>
+                <a href="${writingHref}" class="mobile-nav-link mobile-nav-link-separated${writingActiveClass}" data-nav-section="writing"${writingActiveAttr} data-i18n="navWriting">Writing</a>
             </nav>
         </div>
     </header>

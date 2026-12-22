@@ -289,9 +289,13 @@ img, svg {
 .nav-controls {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-    padding-left: 0.75rem;
+    gap: 0.625rem;
+    padding-left: 1.25rem;
     border-left: 1px solid var(--border);
+}
+
+.nav-controls .nav-link-external {
+    margin-right: 0.25rem;
 }
 
 .icon-btn,
@@ -377,6 +381,12 @@ html.dark .icon-moon {
     color: var(--ink);
     background: var(--bg-subtle);
     font-weight: 600;
+}
+
+.mobile-nav-link-separated {
+    margin-top: 0.25rem;
+    border-top: 1px solid var(--border);
+    padding-top: 0.875rem;
 }
 
 @media (min-width: 768px) {
