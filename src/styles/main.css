@@ -295,7 +295,50 @@ img, svg {
 }
 
 .nav-controls .nav-link-external {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 0.25rem 0.75rem;
     margin-right: 0.25rem;
+    border: 1px solid var(--accent-border);
+    background-color: var(--accent-soft);
+    color: var(--accent);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+}
+
+.nav-controls .nav-link-external:hover {
+    border-color: var(--accent);
+    color: var(--accent-hover);
+    background-color: var(--accent-soft);
+}
+
+.nav-controls .nav-link-external.is-active,
+.nav-controls .nav-link-external[aria-current="page"],
+.nav-controls .nav-link-external[aria-current="location"] {
+    background-color: var(--accent-btn, var(--accent));
+    border-color: var(--accent-btn, var(--accent));
+    color: var(--accent-ink);
+}
+
+.nav-controls .nav-link-external.is-active:hover,
+.nav-controls .nav-link-external[aria-current="page"]:hover,
+.nav-controls .nav-link-external[aria-current="location"]:hover {
+    background-color: var(--accent-btn-hover, var(--accent-hover));
+    border-color: var(--accent-btn-hover, var(--accent-hover));
+    color: var(--accent-ink);
+}
+
+.nav-controls .nav-link-external.is-active::after,
+.nav-controls .nav-link-external[aria-current="page"]::after,
+.nav-controls .nav-link-external[aria-current="location"]::after {
+    content: none;
 }
 
 .icon-btn,
@@ -384,9 +427,32 @@ html.dark .icon-moon {
 }
 
 .mobile-nav-link-separated {
-    margin-top: 0.25rem;
-    border-top: 1px solid var(--border);
-    padding-top: 0.875rem;
+    margin-top: 0.5rem;
+    padding: 0.625rem 0.75rem;
+    min-height: 40px;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent);
+    background-color: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    border-radius: var(--radius-sm);
+    transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+}
+
+.mobile-nav-link-separated:hover {
+    color: var(--accent-hover);
+    border-color: var(--accent);
+    background-color: var(--accent-soft);
+}
+
+.mobile-nav-link-separated.is-active,
+.mobile-nav-link-separated[aria-current="page"],
+.mobile-nav-link-separated[aria-current="location"] {
+    color: var(--accent-ink);
+    background-color: var(--accent-btn, var(--accent));
+    border-color: var(--accent-btn, var(--accent));
 }
 
 @media (min-width: 768px) {
