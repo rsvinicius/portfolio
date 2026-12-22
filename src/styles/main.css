@@ -20,6 +20,8 @@
     --accent-hover: #0B5243;
     --accent-soft: rgba(15, 106, 87, 0.10);
     --accent-border: rgba(15, 106, 87, 0.30);
+    --nav-cta-bg: rgba(15, 106, 87, 0.15);
+    --nav-cta-border: rgba(15, 106, 87, 0.45);
     --accent-ink: #FFFFFF;
 
     --signal: #9A4A0B;
@@ -63,6 +65,8 @@ html.dark {
     --accent-hover: #5EEAD4;
     --accent-soft: rgba(52, 211, 153, 0.11);
     --accent-border: rgba(52, 211, 153, 0.28);
+    --nav-cta-bg: rgba(52, 211, 153, 0.18);
+    --nav-cta-border: rgba(52, 211, 153, 0.45);
     --accent-btn: #0F6A57;
     --accent-btn-hover: #137F68;
     --accent-ink: #FFFFFF;
@@ -301,8 +305,8 @@ img, svg {
     min-height: 36px;
     padding: 0.25rem 0.75rem;
     margin-right: 0.25rem;
-    border: 1px solid var(--accent-border);
-    background-color: var(--accent-soft);
+    border: 1px solid var(--nav-cta-border);
+    background-color: var(--nav-cta-bg);
     color: var(--accent);
     border-radius: var(--radius-sm);
     font-family: var(--font-mono);
@@ -316,7 +320,7 @@ img, svg {
 .nav-controls .nav-link-external:hover {
     border-color: var(--accent);
     color: var(--accent-hover);
-    background-color: var(--accent-soft);
+    background-color: var(--nav-cta-bg);
 }
 
 .nav-controls .nav-link-external.is-active,
@@ -435,8 +439,8 @@ html.dark .icon-moon {
     font-size: 0.85rem;
     font-weight: 600;
     color: var(--accent);
-    background-color: var(--accent-soft);
-    border: 1px solid var(--accent-border);
+    background-color: var(--nav-cta-bg);
+    border: 1px solid var(--nav-cta-border);
     border-radius: var(--radius-sm);
     transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
 }
@@ -444,7 +448,7 @@ html.dark .icon-moon {
 .mobile-nav-link-separated:hover {
     color: var(--accent-hover);
     border-color: var(--accent);
-    background-color: var(--accent-soft);
+    background-color: var(--nav-cta-bg);
 }
 
 .mobile-nav-link-separated.is-active,
