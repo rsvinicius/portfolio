@@ -216,6 +216,9 @@ test('Home page hides Writing when empty, shows up to 3 most recent posts when p
     const emptyHtml = renderHomePage({ entries: [], siteUrl: SITE_URL });
     assert.ok(!emptyHtml.includes('id="writing"'), 'Empty home must omit Writing section');
     assert.ok(emptyHtml.includes('href="writing/"'), 'Empty home must still link to /writing/ in nav');
+    assert.ok(emptyHtml.includes('05 · Contact'), 'Empty home must number Contact as 05');
+    assert.ok(emptyHtml.includes('data-pt="05 · Contato"'), 'Empty home must number Contact as 05 in PT');
+    assert.ok(!emptyHtml.includes('06 · Contact'), 'Empty home must not skip to 06 · Contact');
 
     const mockEntries = [4, 3, 2, 1].map((n) => ({
         slug: `post-${n}`,
@@ -234,6 +237,9 @@ test('Home page hides Writing when empty, shows up to 3 most recent posts when p
 
     const populatedHtml = renderHomePage({ entries: mockEntries, siteUrl: SITE_URL });
     assert.ok(populatedHtml.includes('id="writing"'), 'Populated home must render Writing section');
+    assert.ok(populatedHtml.includes('05 · Writing'), 'Populated home must number Writing as 05');
+    assert.ok(populatedHtml.includes('06 · Contact'), 'Populated home must number Contact as 06');
+    assert.ok(populatedHtml.includes('data-pt="06 · Contato"'), 'Populated home must number Contact as 06 in PT');
     assert.ok(populatedHtml.includes('Post Title 4'));
     assert.ok(populatedHtml.includes('Post Title 3'));
     assert.ok(populatedHtml.includes('Post Title 2'));

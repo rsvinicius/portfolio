@@ -125,6 +125,10 @@ function renderWritingSection(entries) {
 }
 
 export function renderHomePage({ entries, siteUrl }) {
+    const contactNumber = entries.length > 0 ? '06' : '05';
+    const contactIndexEn = `${contactNumber} · Contact`;
+    const contactIndexPt = `${contactNumber} · Contato`;
+
     const bodyHtml = `
         <!-- Hero -->
         <section id="hero" class="hero">
@@ -460,12 +464,12 @@ export function renderHomePage({ entries, siteUrl }) {
         </section>
 
         ${renderWritingSection(entries)}
-        <!-- 06. Contact -->
+        <!-- ${contactNumber}. Contact -->
         <section id="contact" class="section" style="border-bottom:none;">
             <div class="container">
                 <div class="contact-panel">
                     <div>
-                        <span class="section-index" data-i18n="contactIndex">06 · Contact</span>
+                        <span class="section-index" data-en="${contactIndexEn}" data-pt="${contactIndexPt}">${contactIndexEn}</span>
                         <h2 class="section-title" style="margin-top:0.35rem;margin-bottom:0.65rem;" data-i18n="contactTitle">Get in touch</h2>
                         <p class="section-lead" data-i18n="contactLead">
                             I'm open to international remote backend engineering roles. Email is the fastest way to reach me.
