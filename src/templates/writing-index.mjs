@@ -29,7 +29,7 @@ export function renderWritingIndexPage({ entries, siteUrl }) {
                 })
                 .join('\n')}
         </div>`
-        : `<p class="writing-empty" data-i18n="writingEmptyMessage">No posts published yet. New engineering notes will appear here as soon as they are added under content/writing/.</p>`;
+        : `<p class="writing-empty" data-i18n="writingEmptyMessage">I write about system design and agent engineering. First posts are on the way.</p>`;
 
     const bodyHtml = `
         <section class="page-hero">

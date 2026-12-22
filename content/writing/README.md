@@ -2,6 +2,15 @@
 
 All posts and case studies live in `content/writing/` as Markdown files with frontmatter.
 
+## Writing Skills (Required Before Publishing)
+
+Drafts and edits should follow the two repository skills in `.agents/skills/`:
+
+1. [`.agents/skills/vinicius-writing-voice/SKILL.md`](../../.agents/skills/vinicius-writing-voice/SKILL.md) — sets structure, tone, first-person voice, logical connectors, and factual boundaries for English and Portuguese posts.
+2. [`.agents/skills/no-ai-slop/SKILL.md`](../../.agents/skills/no-ai-slop/SKILL.md) — final editing pass to cut filler words, binary contrasts, and AI-writing patterns without adding claims.
+
+Show Vinícius the draft before publishing; approval for one post does not cover the next.
+
 ## How to Publish a New Post
 
 1. Create `content/writing/<slug>.md`:

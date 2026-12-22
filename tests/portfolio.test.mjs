@@ -36,7 +36,6 @@ test('static build produces full site in _site/ without leaking repo/tooling fil
     const requiredFiles = [
         'index.html',
         'writing/index.html',
-        'writing/billing-settlement-reporting/index.html',
         'rss.xml',
         'sitemap.xml',
         '.nojekyll',
@@ -76,7 +75,9 @@ test('initial HTML contains full primary content without JS and avoids CDN Tailw
     assert.ok(indexHtml.includes('MockK'));
     assert.ok(indexHtml.includes('dotme'));
     assert.ok(indexHtml.includes('Antifraud System'));
-    assert.ok(indexHtml.includes('writing/billing-settlement-reporting/'));
+    assert.ok(!indexHtml.includes('billing-settlement-reporting'));
+    assert.ok(indexHtml.includes('writing/'));
+    assert.ok(indexHtml.includes('I write about system design and agent engineering. First posts are on the way.'));
 
     // Plain-language CTAs (no robotic corporate jargon)
     assert.ok(indexHtml.includes('Email me'));
@@ -109,7 +110,7 @@ test('100% dictionary key parity between English and Portuguese', () => {
 
 test('all data-i18n and data-i18n-aria-label references across generated HTML exist in both dictionaries', () => {
     const htmlFiles = collectHtmlFiles(siteDir);
-    assert.ok(htmlFiles.length >= 3, 'Must validate home, writing index, and post HTML files');
+    assert.ok(htmlFiles.length >= 2, 'Must validate home and writing index HTML files');
 
     let totalRefs = 0;
     for (const { absPath, relPath } of htmlFiles) {
@@ -209,19 +210,17 @@ test('loadWritingEntries skips drafts and supports both bilingual and EN-only po
     }
 });
 
-test('Writing post page includes per-post OG, Twitter, canonical, JSON-LD, and bilingual case study', () => {
-    const postHtml = fs.readFileSync(path.join(siteDir, 'writing/billing-settlement-reporting/index.html'), 'utf-8');
-    const postUrl = `${SITE_URL}/writing/billing-settlement-reporting/`;
+test('Writing index renders honest empty state in EN/PT when no posts are published', () => {
+    const writingHtml = fs.readFileSync(path.join(siteDir, 'writing/index.html'), 'utf-8');
+    const writingUrl = `${SITE_URL}/writing/`;
 
-    assert.ok(postHtml.includes(`<link rel="canonical" href="${postUrl}">`));
-    assert.ok(postHtml.includes('<meta property="og:type" content="article">'));
-    assert.ok(postHtml.includes(`<meta property="og:url" content="${postUrl}">`));
-    assert.ok(postHtml.includes('<meta property="article:published_time" content="2026-12-22">'));
-    assert.ok(postHtml.includes('"@type":"Article"'));
-    assert.ok(postHtml.includes('data-lang-block="en"'));
-    assert.ok(postHtml.includes('data-lang-block="pt"'));
-    assert.ok(postHtml.includes('aria-current="page"'), 'Writing nav item must be marked active on post page');
-    assert.ok(postHtml.includes('href="../../css/main.css"'), 'Nested post must use relative ../../ prefix');
+    assert.ok(writingHtml.includes(`<link rel="canonical" href="${writingUrl}">`));
+    assert.ok(writingHtml.includes('aria-current="page"'), 'Writing nav item must be marked active on writing index');
+    assert.ok(writingHtml.includes('href="../css/main.css"'), 'Writing index must use relative ../ prefix');
+    assert.ok(writingHtml.includes('data-i18n="writingEmptyMessage"'));
+    assert.ok(writingHtml.includes(translations.en.writingEmptyMessage));
+    assert.ok(!writingHtml.includes('billing-settlement-reporting'));
+    assert.ok(!fs.existsSync(path.join(siteDir, 'writing/billing-settlement-reporting')));
 });
 
 test('RSS feed and Sitemap XML are valid and use official GitHub Pages URL', () => {
@@ -230,13 +229,13 @@ test('RSS feed and Sitemap XML are valid and use official GitHub Pages URL', () 
 
     assert.ok(rss.includes('<rss version="2.0"'));
     assert.ok(rss.includes(`href="${SITE_URL}/rss.xml"`));
-    assert.ok(rss.includes(`${SITE_URL}/writing/billing-settlement-reporting/`));
+    assert.ok(!rss.includes('billing-settlement-reporting'));
     assert.ok(!rss.includes('viniciussilva.dev'));
 
     assert.ok(sitemap.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'));
     assert.ok(sitemap.includes(`<loc>${SITE_URL}/</loc>`));
     assert.ok(sitemap.includes(`<loc>${SITE_URL}/writing/</loc>`));
-    assert.ok(sitemap.includes(`<loc>${SITE_URL}/writing/billing-settlement-reporting/</loc>`));
+    assert.ok(!sitemap.includes('billing-settlement-reporting'));
     assert.ok(!sitemap.includes('viniciussilva.dev'));
     assert.ok(!fs.existsSync(path.join(projectRoot, 'CNAME')), 'CNAME must not exist');
 });

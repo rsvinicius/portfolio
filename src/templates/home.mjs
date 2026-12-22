@@ -67,7 +67,7 @@ function renderArchitectureDiagram() {
 
 function renderWritingPreview(entries) {
     if (!entries.length) {
-        return `<p class="writing-empty" data-i18n="writingEmptyMessage">No posts published yet. New engineering notes will appear here as soon as they are added under content/writing/.</p>`;
+        return `<p class="writing-empty" data-i18n="writingEmptyMessage">I write about system design and agent engineering. First posts are on the way.</p>`;
     }
 
     const previewEntries = entries.slice(0, 4);
@@ -100,9 +100,6 @@ function renderWritingPreview(entries) {
 }
 
 export function renderHomePage({ entries, siteUrl }) {
-    const firstCase = entries.find((e) => e.slug === 'billing-settlement-reporting') || entries[0] || null;
-    const caseHref = firstCase ? firstCase.urlPath : 'writing/';
-
     const bodyHtml = `
         <!-- Hero -->
         <section id="hero" class="hero">
@@ -205,17 +202,6 @@ export function renderHomePage({ entries, siteUrl }) {
                             <li data-i18n="trustlyBullet3">Built Java services for <strong>Backoffice</strong>, <strong>B2C Consumer Portal</strong>, and <strong>Consumer Gateway</strong> (APIs for external chatbots and partners), integrating low-memory streaming (PDF, ZIP, CSV) with other teams' AWS S3, Lambda, and SFTP delivery.</li>
                             <li data-i18n="trustlyBullet4">Helped new engineers reach their first independent deliveries and shared billing domain context to reduce single-person dependency.</li>
                         </ul>
-
-                        <div class="case-callout">
-                            <div class="case-callout-text">
-                                <span class="case-callout-tag" data-i18n="trustlyCaseTag">Case Study</span>
-                                <span data-i18n="trustlyCaseLabel">Deep dive: Billing ownership &amp; settlement reporting pipeline</span>
-                            </div>
-                            <a href="${escapeHtml(caseHref)}" class="inline-link">
-                                <span data-i18n="trustlyCaseLink">Read case study</span>
-                                ${ICONS.arrowRight}
-                            </a>
-                        </div>
 
                         <p class="exp-stack">
                             <span class="exp-stack-label" data-i18n="trustlyStackLabel">Stack:</span>

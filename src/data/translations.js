@@ -66,9 +66,6 @@ const translations = {
         trustlyBullet2: 'Implemented a billing control protecting <strong>tens of thousands of dollars/month</strong> in contracted revenue and fixed a discount calculation bug eliminating <strong>tens of thousands of dollars/month</strong> in incorrect charges.',
         trustlyBullet3: 'Built Java services for <strong>Backoffice</strong>, <strong>B2C Consumer Portal</strong>, and <strong>Consumer Gateway</strong> (APIs for external chatbots and partners), integrating low-memory streaming (PDF, ZIP, CSV) with other teams\' AWS S3, Lambda, and SFTP delivery.',
         trustlyBullet4: 'Helped new engineers reach their first independent deliveries and shared billing domain context to reduce single-person dependency.',
-        trustlyCaseTag: 'Case Study',
-        trustlyCaseLabel: 'Deep dive: Billing ownership & settlement reporting pipeline',
-        trustlyCaseLink: 'Read case study',
         trustlyStackLabel: 'Stack:',
 
         aleloRole: 'Software Engineer',
@@ -96,7 +93,7 @@ const translations = {
         writingTocTitle: 'On this page',
         writingMinRead: 'min read',
         writingEnglishOnlyNotice: 'This piece is currently available in English.',
-        writingEmptyMessage: 'No posts published yet. New engineering notes will appear here as soon as they are added under content/writing/.',
+        writingEmptyMessage: 'I write about system design and agent engineering. First posts are on the way.',
         writingFooterNote: 'Questions or feedback on this write-up?',
 
         // 03. Projects
@@ -239,9 +236,6 @@ const translations = {
         trustlyBullet2: 'Implementei controle de billing protegendo <strong>dezenas de milhares de dólares/mês</strong> em receita contratada e corrigi um bug de cálculo de desconto eliminando <strong>dezenas de milhares de dólares/mês</strong> em cobranças incorretas.',
         trustlyBullet3: 'Desenvolvi serviços em Java para <strong>Backoffice</strong>, <strong>Consumer Portal B2C</strong> e <strong>Consumer Gateway</strong> (APIs para chatbots externos e parceiros), integrando streaming de baixo consumo de memória (PDF, ZIP, CSV) com AWS S3, Lambda e entrega via SFTP de outros times.',
         trustlyBullet4: 'Apoiei novos engenheiros até suas primeiras entregas independentes e compartilhei contexto de domínio de billing para reduzir dependência de uma única pessoa.',
-        trustlyCaseTag: 'Estudo de Caso',
-        trustlyCaseLabel: 'Detalhamento: Ownership de billing & pipeline de relatórios de settlement',
-        trustlyCaseLink: 'Ler estudo de caso',
         trustlyStackLabel: 'Stack:',
 
         aleloRole: 'Engenheiro de Software',
@@ -269,7 +263,7 @@ const translations = {
         writingTocTitle: 'Nesta página',
         writingMinRead: 'min de leitura',
         writingEnglishOnlyNotice: 'Este texto está disponível em inglês.',
-        writingEmptyMessage: 'Nenhum texto publicado ainda. Novas notas técnicas aparecerão aqui assim que forem adicionadas em content/writing/.',
+        writingEmptyMessage: 'Escrevo sobre system design e agent engineering. Os primeiros posts estão a caminho.',
         writingFooterNote: 'Dúvidas ou comentários sobre este texto?',
 
         // 03. Projects
