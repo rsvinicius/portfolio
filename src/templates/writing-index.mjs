@@ -42,7 +42,7 @@ export function renderWritingIndexPage({ entries, siteUrl }) {
                     <div>
                         <h1 class="article-title" style="margin-bottom:0.55rem;" data-i18n="writingPageTitle">Writing</h1>
                         <p class="article-summary" data-i18n="writingPageLead">
-                            Case studies from production work and technical notes on backend systems, distributed reliability, and agent engineering.
+                            Technical notes on system design and agent engineering.
                         </p>
                     </div>
                     <a href="../rss.xml" class="btn btn-secondary" aria-label="RSS feed for technical writing" data-i18n-aria-label="footerRssAria">
