@@ -1,19 +1,14 @@
 # Writing Content Guide
 
-All posts and case studies live in `content/writing/` as Markdown files with frontmatter.
+Published posts and case studies live in `content/writing/` as Markdown files with frontmatter.
 
-## Writing Skills (Required Before Publishing)
+## Before Publishing
 
-Drafts and edits should follow the two repository skills in `.agents/skills/`:
-
-1. [`.agents/skills/vinicius-writing-voice/SKILL.md`](../../.agents/skills/vinicius-writing-voice/SKILL.md) — sets structure, tone, first-person voice, logical connectors, and factual boundaries for English and Portuguese posts.
-2. [`.agents/skills/no-ai-slop/SKILL.md`](../../.agents/skills/no-ai-slop/SKILL.md) — final editing pass to cut filler words, binary contrasts, and AI-writing patterns without adding claims.
-
-Show Vinícius the draft before publishing; approval for one post does not cover the next.
+Keep drafts and writing skills in the private portfolio repository. Use those skills to write and edit the draft there, then show it to Vinícius for approval. Approval is per post. Only add a post to this repository once it is ready to publish.
 
 ## How to Publish a New Post
 
-1. Create `content/writing/<slug>.md`:
+1. Copy the approved post into `content/writing/<slug>.md` with `draft: false`:
 
 ```markdown
 ---
@@ -41,4 +36,4 @@ npm run serve
 
 4. Commit and push to `main`. GitHub Actions runs tests, builds `_site/` (HTML pages, `/writing/`, `/writing/<slug>/`, `rss.xml`, `sitemap.xml`), and deploys only `_site/` to GitHub Pages.
 
-Set `draft: true` in frontmatter to keep a post out of the published build, RSS feed, and sitemap.
+The build excludes posts marked `draft: true` from the site, RSS feed, and sitemap. Keep unfinished posts in the private repository, not here.

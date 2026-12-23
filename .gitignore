@@ -40,6 +40,10 @@ jspm_packages/
 # Mac files
 .DS_Store
 
+# Local writing skill symlinks
+/.agents/skills
+/.claude/skills
+
 # Build directories
 /dist
 /build
