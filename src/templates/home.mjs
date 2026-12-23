@@ -317,7 +317,7 @@ export function renderHomePage({ entries, siteUrl }) {
                     </div>
                     <div class="stack-row">
                         <dt class="stack-group" data-i18n="stackGroup6">Architecture &amp; Practices</dt>
-                        <dd class="stack-items" data-i18n="stackItems6">Distributed systems, async workflows, safe retries, low-memory file streaming, zero-downtime migrations, OAuth2 / JWT / RBAC</dd>
+                        <dd class="stack-items" data-i18n="stackItems6">${escapeHtml(en.stackItems6)}</dd>
                     </div>
                     <div class="stack-row">
                         <dt class="stack-group" data-i18n="stackGroup7">Human Languages</dt>

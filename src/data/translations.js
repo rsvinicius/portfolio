@@ -127,7 +127,7 @@ const translations = {
         stackGroup5: 'Observability & Quality',
         stackItems5: 'Datadog, Dynatrace, Kibana, MockK, SonarQube, Veracode, Detekt, Spotless',
         stackGroup6: 'Architecture & Practices',
-        stackItems6: 'Distributed systems, async workflows, safe retries, low-memory file streaming, zero-downtime migrations, OAuth2 / JWT / RBAC',
+        stackItems6: 'Distributed systems, async workflows, safe retries, low-memory file streaming, zero-downtime migrations, OAuth2 / JWT / RBAC, AI-assisted development (coding agents, agent skills)',
         stackGroup7: 'Human Languages',
         stackItems7: 'Portuguese (Native), English (Advanced)',
 
@@ -283,7 +283,7 @@ const translations = {
         stackGroup5: 'Observabilidade & Qualidade',
         stackItems5: 'Datadog, Dynatrace, Kibana, MockK, SonarQube, Veracode, Detekt, Spotless',
         stackGroup6: 'Arquitetura & Práticas',
-        stackItems6: 'Sistemas distribuídos, fluxos assíncronos, retries seguros, streaming de baixo consumo de memória, migrações sem downtime, OAuth2 / JWT / RBAC',
+        stackItems6: 'Sistemas distribuídos, fluxos assíncronos, retries seguros, streaming de baixo consumo de memória, migrações sem downtime, OAuth2 / JWT / RBAC, desenvolvimento assistido por IA (agentes de código, skills de agentes)',
         stackGroup7: 'Idiomas',
         stackItems7: 'Português (Nativo), Inglês (Avançado)',
 
