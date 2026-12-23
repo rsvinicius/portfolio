@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { buildSite, loadWritingEntries, SITE_URL } from '../scripts/build.mjs';
 import { parseFrontmatter, renderMarkdown } from '../scripts/markdown.mjs';
 import { renderHomePage } from '../src/templates/home.mjs';
+import { renderWritingIndexPage } from '../src/templates/writing-index.mjs';
 import translations from '../src/data/translations.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -54,7 +55,7 @@ test('static build produces full site in _site/ without leaking repo/tooling fil
         assert.ok(fs.existsSync(path.join(siteDir, rel)), `Expected built file missing: _site/${rel}`);
     }
 
-    const forbiddenTopLevel = ['_bmad', '_bmad-output', '.agents', '.opencode', 'src', 'scripts', 'tests', 'content', 'package.json'];
+    const forbiddenTopLevel = ['_bmad', '_bmad-output', '.agents', '.opencode', 'src', 'scripts', 'tests', 'content', 'docs', 'package.json'];
     for (const forbidden of forbiddenTopLevel) {
         assert.ok(!fs.existsSync(path.join(siteDir, forbidden)), `Deploy artifact _site/ must not contain ${forbidden}`);
     }
@@ -78,7 +79,6 @@ test('initial HTML contains full primary content without JS and avoids CDN Tailw
     assert.ok(indexHtml.includes('Antifraud System'));
     assert.ok(!indexHtml.includes('billing-settlement-reporting'));
     assert.ok(indexHtml.includes('href="writing/"'));
-    assert.ok(!indexHtml.includes('id="writing"'), 'Home page must hide Writing section when no posts are published');
     assert.ok(!indexHtml.includes('writingEmptyMessage'), 'Home page must not render Writing empty state');
 
     // Plain-language CTAs (no robotic corporate jargon)
@@ -215,6 +215,7 @@ test('loadWritingEntries skips drafts and supports both bilingual and EN-only po
 test('Home page hides Writing when empty, shows up to 3 most recent posts when present, and matches section/nav order', () => {
     const emptyHtml = renderHomePage({ entries: [], siteUrl: SITE_URL });
     assert.ok(!emptyHtml.includes('id="writing"'), 'Empty home must omit Writing section');
+    assert.ok(!emptyHtml.includes('writingEmptyMessage'), 'Empty home must omit the Writing empty message');
     assert.ok(emptyHtml.includes('href="writing/"'), 'Empty home must still link to /writing/ in nav');
     assert.ok(emptyHtml.includes('05 · Contact'), 'Empty home must number Contact as 05');
     assert.ok(emptyHtml.includes('data-pt="05 · Contato"'), 'Empty home must number Contact as 05 in PT');
@@ -292,16 +293,42 @@ test('Home page hides Writing when empty, shows up to 3 most recent posts when p
 });
 
 test('Writing index renders honest empty state in EN/PT when no posts are published', () => {
-    const writingHtml = fs.readFileSync(path.join(siteDir, 'writing/index.html'), 'utf-8');
-    const writingUrl = `${SITE_URL}/writing/`;
+    const emptyHtml = renderWritingIndexPage({ entries: [], siteUrl: SITE_URL });
+    assert.ok(emptyHtml.includes('data-i18n="writingEmptyMessage"'));
+    assert.ok(emptyHtml.includes(translations.en.writingEmptyMessage));
+    assert.ok(!emptyHtml.includes('class="writing-list"'));
+});
 
-    assert.ok(writingHtml.includes(`<link rel="canonical" href="${writingUrl}">`));
+test('published approval-gates article appears in both languages, Writing, the home page, RSS, and sitemap', () => {
+    const slug = 'approve-outcomes-not-steps';
+    const articlePath = `writing/${slug}/`;
+    const articleUrl = `${SITE_URL}/${articlePath}`;
+    const homeHtml = fs.readFileSync(path.join(siteDir, 'index.html'), 'utf-8');
+    const writingHtml = fs.readFileSync(path.join(siteDir, 'writing/index.html'), 'utf-8');
+    const articleHtml = fs.readFileSync(path.join(siteDir, articlePath, 'index.html'), 'utf-8');
+    const rss = fs.readFileSync(path.join(siteDir, 'rss.xml'), 'utf-8');
+    const sitemap = fs.readFileSync(path.join(siteDir, 'sitemap.xml'), 'utf-8');
+
+    assert.ok(writingHtml.includes(`<link rel="canonical" href="${SITE_URL}/writing/">`));
     assert.ok(writingHtml.includes('aria-current="page"'), 'Writing nav item must be marked active on writing index');
     assert.ok(writingHtml.includes('href="../css/main.css"'), 'Writing index must use relative ../ prefix');
-    assert.ok(writingHtml.includes('data-i18n="writingEmptyMessage"'));
-    assert.ok(writingHtml.includes(translations.en.writingEmptyMessage));
+    assert.ok(writingHtml.includes(`href="${slug}/"`));
+    assert.ok(!writingHtml.includes('data-i18n="writingEmptyMessage"'));
     assert.ok(!writingHtml.includes('billing-settlement-reporting'));
     assert.ok(!fs.existsSync(path.join(siteDir, 'writing/billing-settlement-reporting')));
+
+    const writingStart = homeHtml.indexOf('id="writing"');
+    const contactStart = homeHtml.indexOf('id="contact"');
+    assert.ok(writingStart >= 0 && writingStart < contactStart, 'Writing must appear before Contact');
+    assert.ok(homeHtml.slice(writingStart, homeHtml.indexOf('</section>', writingStart)).includes(`href="${articlePath}"`));
+
+    assert.ok(articleHtml.includes('<div class="prose" data-lang-block="en">'));
+    assert.ok(articleHtml.includes('<div class="prose" data-lang-block="pt" hidden>'));
+    assert.ok(articleHtml.includes('Approve Outcomes, Not Every Step'));
+    assert.ok(articleHtml.includes('Aprove o resultado, não cada etapa'));
+    assert.ok(!articleHtml.includes('data-en-only-notice'));
+    assert.ok(rss.includes(`<link>${articleUrl}</link>`));
+    assert.ok(sitemap.includes(`<loc>${articleUrl}</loc>`));
 });
 
 test('RSS feed and Sitemap XML are valid and use official GitHub Pages URL', () => {
