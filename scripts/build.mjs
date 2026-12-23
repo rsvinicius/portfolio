@@ -10,7 +10,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 export const projectRoot = path.resolve(__dirname, '..');
 
-export const SITE_URL = 'https://rsvinicius.github.io/portfolio';
+export const SITE_URL = 'https://rsvinicius.com';
 export const AUTHOR_NAME = 'Vinícius Rodrigues Silva';
 export const AUTHOR_EMAIL = 'vrodrigues.code@gmail.com';
 

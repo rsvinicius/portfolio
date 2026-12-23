@@ -14,6 +14,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const projectRoot = path.resolve(__dirname, '..');
 const siteDir = path.join(projectRoot, '_site');
+const publicUrl = 'https://rsvinicius.com';
 
 // Ensure fresh build before running assertions
 buildSite(siteDir);
@@ -55,7 +56,7 @@ test('static build produces full site in _site/ without leaking repo/tooling fil
         assert.ok(fs.existsSync(path.join(siteDir, rel)), `Expected built file missing: _site/${rel}`);
     }
 
-    const forbiddenTopLevel = ['_bmad', '_bmad-output', '.agents', '.opencode', 'src', 'scripts', 'tests', 'content', 'docs', 'package.json'];
+    const forbiddenTopLevel = ['_bmad', '_bmad-output', '.agents', '.opencode', 'src', 'scripts', 'tests', 'content', 'docs', 'package.json', 'CNAME'];
     for (const forbidden of forbiddenTopLevel) {
         assert.ok(!fs.existsSync(path.join(siteDir, forbidden)), `Deploy artifact _site/ must not contain ${forbidden}`);
     }
@@ -331,21 +332,35 @@ test('published approval-gates article appears in both languages, Writing, the h
     assert.ok(sitemap.includes(`<loc>${articleUrl}</loc>`));
 });
 
-test('RSS feed and Sitemap XML are valid and use official GitHub Pages URL', () => {
+test('published HTML uses the custom domain for canonical, social and feed URLs', () => {
+    for (const { absPath, relPath } of collectHtmlFiles(siteDir)) {
+        const html = fs.readFileSync(absPath, 'utf-8');
+        const canonical = `${publicUrl}/${relPath.replace(/index\.html$/, '')}`;
+        const image = `${publicUrl}/assets/profile-photo.jpg`;
+        assert.ok(html.includes(`<link rel="canonical" href="${canonical}">`), relPath);
+        assert.ok(html.includes(`<meta property="og:url" content="${canonical}">`), relPath);
+        assert.ok(html.includes(`<meta property="og:image" content="${image}">`), relPath);
+        assert.ok(html.includes(`<meta name="twitter:image" content="${image}">`), relPath);
+        assert.ok(html.includes(`href="${publicUrl}/rss.xml"`), relPath);
+    }
+});
+
+test('RSS feed and sitemap use the custom domain configured in Pages', () => {
     const rss = fs.readFileSync(path.join(siteDir, 'rss.xml'), 'utf-8');
     const sitemap = fs.readFileSync(path.join(siteDir, 'sitemap.xml'), 'utf-8');
 
     assert.ok(rss.includes('<rss version="2.0"'));
-    assert.ok(rss.includes(`href="${SITE_URL}/rss.xml"`));
+    assert.ok(rss.includes(`href="${publicUrl}/rss.xml"`));
+    assert.ok(rss.includes(`<link>${publicUrl}/writing/</link>`));
     assert.ok(!rss.includes('billing-settlement-reporting'));
     assert.ok(!rss.includes('viniciussilva.dev'));
 
     assert.ok(sitemap.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'));
-    assert.ok(sitemap.includes(`<loc>${SITE_URL}/</loc>`));
-    assert.ok(sitemap.includes(`<loc>${SITE_URL}/writing/</loc>`));
+    assert.ok(sitemap.includes(`<loc>${publicUrl}/</loc>`));
+    assert.ok(sitemap.includes(`<loc>${publicUrl}/writing/</loc>`));
     assert.ok(!sitemap.includes('billing-settlement-reporting'));
     assert.ok(!sitemap.includes('viniciussilva.dev'));
-    assert.ok(!fs.existsSync(path.join(projectRoot, 'CNAME')), 'CNAME must not exist');
+    assert.ok(!fs.existsSync(path.join(projectRoot, 'CNAME')), 'The Actions deploy configures the domain in Pages, not in a CNAME file');
 });
 
 // ---------------------------------------------------------------------------
