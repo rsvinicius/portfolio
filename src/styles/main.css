@@ -1587,6 +1587,12 @@ html.dark .icon-moon {
     gap: 1rem;
 }
 
+.article-footer-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
 /* ==========================================================================
    Footer & Back-to-Top (Zero Content Overlap on Mobile & Desktop)
    ========================================================================== */
