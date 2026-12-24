@@ -64,7 +64,7 @@ const translations = {
         aleloBullet1: 'Built <strong>REST APIs and microservices</strong> for card management in Meu Alelo using Java, Kotlin, and Spring Boot. Used Redis caching, circuit breakers, and connection pooling to keep services available during payday peaks.',
         aleloBullet2: 'Moved synchronous work into asynchronous workflows with <strong>ActiveMQ</strong> and <strong>Spring Batch</strong> to cut latency spikes during peak retail and payday traffic.',
         aleloBullet3: 'Contributed to zero-downtime schema changes in Oracle and MongoDB and monitored service health with Datadog, Dynatrace, and Kibana.',
-        aleloBullet4: 'Implemented OAuth2, JWT, and RBAC on services deployed to OpenShift via Azure DevOps. Helped reach <strong>at least 80% code coverage</strong> with automated tests.',
+        aleloBullet4: 'Implemented OAuth2, JWT, and RBAC on services deployed to OpenShift via Azure DevOps.',
 
         // 02. Writing (Home preview + Writing Index + Post template)
         writingIndex: '05 · Writing',
@@ -220,7 +220,7 @@ const translations = {
         aleloBullet1: 'Desenvolvi <strong>APIs REST e microsserviços</strong> de gestão de cartões para o Meu Alelo em Java, Kotlin e Spring Boot. Usei cache em Redis, circuit breakers e pooling de conexões para manter os serviços disponíveis nos dias em que os salários eram pagos.',
         aleloBullet2: 'Passei tarefas síncronas para fluxos assíncronos com <strong>ActiveMQ</strong> e <strong>Spring Batch</strong> para reduzir picos de latência nos horários de maior movimento no comércio e nos dias em que os salários eram pagos.',
         aleloBullet3: 'Contribuí para mudanças de schema sem downtime em Oracle e MongoDB e monitorei os serviços com Datadog, Dynatrace e Kibana.',
-        aleloBullet4: 'Implementei OAuth2, JWT e RBAC em serviços implantados no OpenShift via Azure DevOps. Contribuí para alcançar <strong>pelo menos 80% de cobertura de código</strong> com testes automatizados.',
+        aleloBullet4: 'Implementei OAuth2, JWT e RBAC em serviços implantados no OpenShift via Azure DevOps.',
 
         // 02. Writing (Home preview + Writing Index + Post template)
         writingIndex: '05 · Writing',
