@@ -62,6 +62,7 @@ export function loadWritingEntries(contentDir = path.join(projectRoot, 'content/
         const kind = data.kind || 'article';
         const kindLabel = KIND_LABELS[kind] || { en: 'Article', pt: 'Artigo' };
         const renderedEn = renderMarkdown(body);
+        const enTags = Array.isArray(data.tags) ? data.tags : [];
 
         // Optional Portuguese mirror file: <slug>.pt.md
         const ptFilePath = path.join(contentDir, `${slugFromFile}.pt.md`);
@@ -69,13 +70,14 @@ export function loadWritingEntries(contentDir = path.join(projectRoot, 'content/
         if (fs.existsSync(ptFilePath)) {
             const rawPt = fs.readFileSync(ptFilePath, 'utf-8');
             const parsedPt = parseFrontmatter(rawPt);
-            const renderedPt = renderMarkdown(parsedPt.body);
+            const renderedPt = renderMarkdown(parsedPt.body, { reservedIds: renderedEn.headingIds });
             ptVersion = {
                 title: parsedPt.data.title || data.title_pt || data.title || slug,
                 summary: parsedPt.data.summary || data.summary_pt || data.summary || '',
                 html: renderedPt.html,
                 headings: renderedPt.headings,
-                readingTime: renderedPt.readingTime
+                readingTime: renderedPt.readingTime,
+                tags: Array.isArray(parsedPt.data.tags) ? parsedPt.data.tags : enTags
             };
         }
 
@@ -93,14 +95,14 @@ export function loadWritingEntries(contentDir = path.join(projectRoot, 'content/
             kind,
             kindLabelEn: kindLabel.en,
             kindLabelPt: kindLabel.pt,
-            tags: Array.isArray(data.tags) ? data.tags : [],
             featured: Boolean(data.featured),
             en: {
                 title: data.title || slug,
                 summary: data.summary || '',
                 html: renderedEn.html,
                 headings: renderedEn.headings,
-                readingTime: renderedEn.readingTime
+                readingTime: renderedEn.readingTime,
+                tags: enTags
             },
             pt: ptVersion
         });
@@ -119,7 +121,7 @@ function buildRssXml(entries) {
     const lastBuildDate = entries.length > 0 ? entries[0].rfc2822Date : toRfc2822('2026-12-22');
     const itemsXml = entries
         .map((entry) => {
-            const categories = [entry.kindLabelEn, ...entry.tags]
+            const categories = [entry.kindLabelEn, ...entry.en.tags]
                 .map((tag) => `      <category>${escapeHtml(tag)}</category>`)
                 .join('\n');
             return `    <item>
@@ -197,7 +199,7 @@ export function buildSite(outDir = path.join(projectRoot, '_site')) {
     // Load published Markdown writing entries
     const entries = loadWritingEntries();
 
-    // Copy static assets (CV PDFs, USP certificate, favicon, profile-photo)
+    // Copy static assets (CV PDFs, USP certificate and images)
     const assetsSrc = path.join(projectRoot, 'assets');
     const assetsDest = path.join(outDir, 'assets');
     if (fs.existsSync(assetsSrc)) {

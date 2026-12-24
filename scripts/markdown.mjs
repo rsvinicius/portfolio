@@ -130,19 +130,22 @@ export function estimateReadingTime(markdownBody) {
     return Math.max(1, Math.ceil(words / 220));
 }
 
-export function renderMarkdown(markdownBody) {
+export function renderMarkdown(markdownBody, { reservedIds = [] } = {}) {
     const lines = markdownBody.replace(/\r\n/g, '\n').split('\n');
     const html = [];
     const headings = [];
-    const usedIds = new Map();
+    const headingIds = [];
+    const usedIds = new Set(reservedIds);
 
     let i = 0;
 
     function nextHeadingId(text) {
         const base = slugify(text) || 'section';
-        const count = usedIds.get(base) || 0;
-        usedIds.set(base, count + 1);
-        return count === 0 ? base : `${base}-${count + 1}`;
+        let id = base;
+        for (let n = 2; usedIds.has(id); n++) id = `${base}-${n}`;
+        usedIds.add(id);
+        headingIds.push(id);
+        return id;
     }
 
     while (i < lines.length) {
@@ -284,6 +287,7 @@ export function renderMarkdown(markdownBody) {
     return {
         html: html.join('\n'),
         headings,
+        headingIds,
         readingTime: estimateReadingTime(markdownBody)
     };
 }

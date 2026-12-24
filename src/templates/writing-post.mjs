@@ -1,5 +1,6 @@
 import { escapeHtml } from '../../scripts/markdown.mjs';
 import { renderLayout, ICONS, DEFAULT_MAILTO } from './layout.mjs';
+import { renderWritingMeta, renderWritingTags } from './writing-meta.mjs';
 
 function renderTocList(headings) {
     return `<ul class="toc-list">
@@ -16,19 +17,23 @@ export function renderWritingPostPage({ entry, siteUrl }) {
     const hasPt = Boolean(entry.pt);
     const ptTitle = hasPt ? entry.pt.title : entry.en.title;
     const ptSummary = hasPt ? entry.pt.summary : entry.en.summary;
-    const ptReadTime = hasPt ? entry.pt.readingTime : entry.en.readingTime;
-    const badgeClass = entry.kind === 'case-study' ? 'kind-badge' : 'kind-badge kind-badge--article';
 
     const showToc = entry.en.headings.length >= 2;
-    const tocHtml = showToc
-        ? `
-            <aside class="toc-box" aria-label="Table of contents">
-                <p class="toc-title" data-i18n="writingTocTitle">On this page</p>
-                <div data-lang-block="en">${renderTocList(entry.en.headings)}</div>
-                ${hasPt ? `<div data-lang-block="pt" hidden>${renderTocList(entry.pt.headings)}</div>` : ''}
-            </aside>
-        `
-        : '';
+    const tocLists = showToc ? `
+        <div data-lang-block="en">${renderTocList(entry.en.headings)}</div>
+        ${hasPt ? `<div data-lang-block="pt" hidden>${renderTocList(entry.pt.headings)}</div>` : ''}` : '';
+    const mobileToc = showToc ? `
+        <aside class="toc-box toc-box--mobile" aria-labelledby="toc-mobile-title">
+            <details>
+                <summary id="toc-mobile-title" class="toc-title" data-i18n="writingTocTitle">On this page</summary>
+                ${tocLists}
+            </details>
+        </aside>` : '';
+    const desktopToc = showToc ? `
+        <aside class="toc-box toc-box--desktop" aria-labelledby="toc-desktop-title">
+            <p id="toc-desktop-title" class="toc-title" data-i18n="writingTocTitle">On this page</p>
+            ${tocLists}
+        </aside>` : '';
 
     const langNoticeHtml = hasPt
         ? ''
@@ -42,21 +47,17 @@ export function renderWritingPostPage({ entry, siteUrl }) {
                     <span data-i18n="writingBackList">All writing</span>
                 </a>
 
-                <div class="article-header-meta">
-                    <span class="${badgeClass}" data-en="${escapeHtml(entry.kindLabelEn)}" data-pt="${escapeHtml(entry.kindLabelPt)}">${escapeHtml(entry.kindLabelEn)}</span>
-                    <time datetime="${escapeHtml(entry.date)}" data-en="${escapeHtml(entry.dateEn)}" data-pt="${escapeHtml(entry.datePt)}">${escapeHtml(entry.dateEn)}</time>
-                    <span>·</span>
-                    <span data-en="${entry.en.readingTime} min read" data-pt="${ptReadTime} min de leitura">${entry.en.readingTime} min read</span>
-                </div>
+                <div class="article-header-meta">${renderWritingMeta(entry)}</div>
 
                 <h1 class="article-title" data-en="${escapeHtml(entry.en.title)}" data-pt="${escapeHtml(ptTitle)}">${escapeHtml(entry.en.title)}</h1>
                 <p class="article-summary" data-en="${escapeHtml(entry.en.summary)}" data-pt="${escapeHtml(ptSummary)}">${escapeHtml(entry.en.summary)}</p>
-                ${entry.tags.length ? `<div class="writing-tags" style="margin-top:0.9rem;">${entry.tags.map(escapeHtml).join(' · ')}</div>` : ''}
+                ${renderWritingTags(entry)}
             </div>
         </section>
 
         <div class="container">
             <div class="article-layout${showToc ? ' article-layout--with-toc' : ''}">
+                ${mobileToc}
                 <article>
                     ${langNoticeHtml}
                     <div class="prose" data-lang-block="en">
@@ -66,7 +67,7 @@ export function renderWritingPostPage({ entry, siteUrl }) {
 
                     <div class="article-footer">
                         <p class="footer-copy" data-i18n="writingFooterNote">Questions or feedback on this write-up?</p>
-                        <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
+                        <div class="article-footer-actions">
                             <a href="${DEFAULT_MAILTO}" class="btn btn-primary">
                                 ${ICONS.mail}
                                 <span data-i18n="ctaEmail">Email me</span>
@@ -79,7 +80,7 @@ export function renderWritingPostPage({ entry, siteUrl }) {
                     </div>
                 </article>
 
-                ${tocHtml}
+                ${desktopToc}
             </div>
         </div>
     `;
@@ -97,7 +98,7 @@ export function renderWritingPostPage({ entry, siteUrl }) {
             name: 'Vinícius Rodrigues Silva',
             url: `${siteUrl}/`
         },
-        keywords: entry.tags.join(', ')
+        keywords: entry.en.tags.join(', ')
     };
 
     return renderLayout({

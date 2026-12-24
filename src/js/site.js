@@ -172,6 +172,14 @@ function initializeLanguageToggle(translations) {
     document.documentElement.lang = savedLanguage;
     updateLanguage(savedLanguage, translations);
 
+    // The browser may have tried the initial fragment while the PT article was still hidden.
+    if (savedLanguage === 'pt' && window.scrollY === 0 && window.location.hash) {
+        const heading = document.getElementById(window.location.hash.slice(1));
+        if (heading?.closest('.prose[data-lang-block="pt"]')) {
+            heading.scrollIntoView({ behavior: 'instant' });
+        }
+    }
+
     const languageToggle = document.getElementById('language-toggle');
     const mobileLanguageToggle = document.getElementById('mobile-language-toggle');
 
@@ -238,7 +246,7 @@ function initializeScrollSpy() {
     const pageType = document.documentElement.getAttribute('data-page');
     if (pageType !== 'home' || typeof IntersectionObserver !== 'function') return;
 
-    const sectionIds = ['experience', 'projects', 'stack', 'education', 'writing', 'contact'];
+    const sectionIds = ['experience', 'projects', 'stack', 'education', 'contact'];
     const sections = sectionIds
         .map((id) => document.getElementById(id))
         .filter(Boolean);
@@ -304,24 +312,6 @@ function initializeBackToTop() {
     });
 }
 
-function initializeAnchorScroll() {
-    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-        anchor.addEventListener('click', function (e) {
-            const href = this.getAttribute('href');
-            if (href && href !== '#') {
-                const targetElement = document.querySelector(href);
-                if (targetElement) {
-                    e.preventDefault();
-                    targetElement.scrollIntoView({ behavior: getScrollBehavior() });
-                    if (href === '#main-content' && typeof targetElement.focus === 'function') {
-                        targetElement.focus({ preventScroll: true });
-                    }
-                }
-            }
-        });
-    });
-}
-
 window.copyEmailToClipboard = function copyEmailToClipboard() {
     const email = 'vrodrigues.code@gmail.com';
 
@@ -366,7 +356,6 @@ document.addEventListener('DOMContentLoaded', () => {
     initializeMobileMenu();
     initializeScrollSpy();
     initializeBackToTop();
-    initializeAnchorScroll();
 
     import('./translations.js')
         .then((mod) => {

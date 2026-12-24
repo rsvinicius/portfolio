@@ -47,6 +47,7 @@ test('static build produces full site in _site/ without leaking repo/tooling fil
         'js/translations.js',
         'assets/favicon.svg',
         'assets/profile-photo.jpg',
+        'assets/og-image.png',
         'assets/Vinicius_Silva_CV_EN.pdf',
         'assets/Vinicius_Silva_CV_PT.pdf',
         'assets/certificado-conclusao-mba-usp.pdf'
@@ -208,11 +209,11 @@ test('loadWritingEntries skips drafts and supports both bilingual and EN-only po
         );
         fs.writeFileSync(
             path.join(tmpDir, 'bilingual.md'),
-            '---\ntitle: "Bilingual Post"\ndate: "2026-12-21"\nkind: "article"\nsummary: "EN summary"\n---\n## Intro\nHello.'
+            '---\ntitle: "Bilingual Post"\ndate: "2026-12-21"\nkind: "article"\nsummary: "EN summary"\ntags: [Systems]\n---\n## API\nHello.'
         );
         fs.writeFileSync(
             path.join(tmpDir, 'bilingual.pt.md'),
-            '---\ntitle: "Post Bilíngue"\nsummary: "Resumo PT"\n---\n## Introdução\nOlá.'
+            '---\ntitle: "Post Bilíngue"\nsummary: "Resumo PT"\ntags: [Sistemas]\n---\n## API\nOlá.'
         );
 
         const entries = loadWritingEntries(tmpDir);
@@ -220,7 +221,12 @@ test('loadWritingEntries skips drafts and supports both bilingual and EN-only po
         assert.equal(entries[0].slug, 'bilingual', 'Newest entry should sort first');
         assert.ok(entries[0].pt, 'Bilingual entry must include PT mirror');
         assert.equal(entries[0].pt.title, 'Post Bilíngue');
+        assert.deepEqual(entries[0].en.tags, ['Systems']);
+        assert.deepEqual(entries[0].pt.tags, ['Sistemas']);
+        assert.equal(entries[0].en.headings[0].id, 'api');
+        assert.equal(entries[0].pt.headings[0].id, 'api-2');
         assert.equal(entries[1].slug, 'en-only');
+        assert.deepEqual(entries[1].en.tags, ['Java']);
         assert.equal(entries[1].pt, null, 'EN-only entry should have null PT mirror');
     } finally {
         fs.rmSync(tmpDir, { recursive: true, force: true });
@@ -246,8 +252,7 @@ test('Home page hides Writing when empty, shows up to 3 most recent posts when p
         kind: 'article',
         kindLabelEn: 'Article',
         kindLabelPt: 'Artigo',
-        tags: ['Java'],
-        en: { title: `Post Title ${n}`, summary: `Summary ${n}` },
+        en: { title: `Post Title ${n}`, summary: `Summary ${n}`, tags: ['Java'], readingTime: 2 },
         pt: null
     }));
 
@@ -346,17 +351,49 @@ test('published approval-gates article appears in both languages, Writing, the h
     assert.ok(sitemap.includes(`<loc>${articleUrl}</loc>`));
 });
 
+test('home, index and post share bilingual Writing tags and reading time', () => {
+    const [entry] = loadWritingEntries();
+    assert.deepEqual(entry.en.tags, ['Coding Agents', 'Agent Engineering']);
+    assert.deepEqual(entry.pt.tags, ['Agentes de Código', 'Engenharia de Agentes']);
+    for (const page of ['index.html', 'writing/index.html', `${entry.urlPath}index.html`]) {
+        const html = fs.readFileSync(path.join(siteDir, page), 'utf-8');
+        assert.ok(html.includes('data-en="Coding Agents · Agent Engineering" data-pt="Agentes de Código · Engenharia de Agentes"'), page);
+        assert.ok(html.includes(`data-en="${entry.en.readingTime} min read" data-pt="${entry.pt.readingTime} min de leitura"`), page);
+    }
+});
+
+test('the post has native fragment links for both TOCs and both languages', () => {
+    const [entry] = loadWritingEntries();
+    const html = fs.readFileSync(path.join(siteDir, entry.urlPath, 'index.html'), 'utf-8');
+    assert.match(html, /<aside class="toc-box toc-box--mobile" aria-labelledby="toc-mobile-title">\s*<details>[\s\S]+?<\/details>\s*<\/aside>\s*<article>/);
+    assert.match(html, /<\/article>\s*<aside class="toc-box toc-box--desktop" aria-labelledby="toc-desktop-title">/);
+    assert.equal(translations.pt.writingTocTitle, 'Nesta página');
+    for (const { id } of [...entry.en.headings, ...entry.pt.headings]) {
+        assert.equal(html.split(`href="#${id}"`).length - 1, 2, id);
+        assert.equal(html.split(`id="${id}"`).length - 1, 1, id);
+    }
+});
+
 test('published HTML uses the custom domain for canonical, social and feed URLs', () => {
     for (const { absPath, relPath } of collectHtmlFiles(siteDir)) {
         const html = fs.readFileSync(absPath, 'utf-8');
         const canonical = `${publicUrl}/${relPath.replace(/index\.html$/, '')}`;
-        const image = `${publicUrl}/assets/profile-photo.jpg`;
+        const image = `${publicUrl}/assets/og-image.png`;
         assert.ok(html.includes(`<link rel="canonical" href="${canonical}">`), relPath);
         assert.ok(html.includes(`<meta property="og:url" content="${canonical}">`), relPath);
         assert.ok(html.includes(`<meta property="og:image" content="${image}">`), relPath);
+        assert.ok(html.includes('<meta property="og:image:width" content="1200">'), relPath);
+        assert.ok(html.includes('<meta property="og:image:height" content="630">'), relPath);
         assert.ok(html.includes(`<meta name="twitter:image" content="${image}">`), relPath);
+        assert.ok(html.includes('<meta name="twitter:card" content="summary_large_image">'), relPath);
         assert.ok(html.includes(`href="${publicUrl}/rss.xml"`), relPath);
     }
+});
+
+test('the social PNG has the dimensions declared in the metadata', () => {
+    const png = fs.readFileSync(path.join(siteDir, 'assets/og-image.png'));
+    assert.equal(png.toString('ascii', 12, 16), 'IHDR');
+    assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630]);
 });
 
 test('RSS feed and sitemap use the custom domain configured in Pages', () => {
