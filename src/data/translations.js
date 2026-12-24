@@ -217,8 +217,8 @@ const translations = {
         aleloSector: 'Core B2C de Gestão de Cartão · Meu Alelo',
         aleloPeriod: 'Mai 2021 – Jan 2026 · 4 anos 9 meses',
         aleloProgression: 'Engenheiro de Software (Mar 2025 – Jan 2026) · Engenheiro Júnior (Nov 2022 – Mar 2025) · Estagiário (Mai 2021 – Nov 2022)',
-        aleloBullet1: 'Desenvolvi <strong>APIs REST e microsserviços</strong> de gestão de cartões para o Meu Alelo em Java, Kotlin e Spring Boot. Usei cache em Redis, circuit breakers e pooling de conexões para manter os serviços disponíveis nos dias em que os salários eram pagos.',
-        aleloBullet2: 'Passei tarefas síncronas para fluxos assíncronos com <strong>ActiveMQ</strong> e <strong>Spring Batch</strong> para reduzir picos de latência nos horários de maior movimento no comércio e nos dias em que os salários eram pagos.',
+        aleloBullet1: 'Desenvolvi <strong>APIs REST e microsserviços</strong> de gestão de cartões para o Meu Alelo em Java, Kotlin e Spring Boot. Usei cache em Redis, circuit breakers e pooling de conexões para manter os serviços disponíveis nos dias de pico.',
+        aleloBullet2: 'Passei tarefas síncronas para fluxos assíncronos com <strong>ActiveMQ</strong> e <strong>Spring Batch</strong> para reduzir picos de latência nos horários de maior movimento no comércio e nos dias de pico.',
         aleloBullet3: 'Contribuí para mudanças de schema sem downtime em Oracle e MongoDB e monitorei os serviços com Datadog, Dynatrace e Kibana.',
         aleloBullet4: 'Implementei OAuth2, JWT e RBAC em serviços implantados no OpenShift via Azure DevOps.',
 
