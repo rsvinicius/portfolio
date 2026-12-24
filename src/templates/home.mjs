@@ -297,7 +297,7 @@ export function renderHomePage({ entries, siteUrl }) {
                 <dl class="stack-table">
                     <div class="stack-row">
                         <dt class="stack-group" data-i18n="stackGroup1">Languages</dt>
-                        <dd class="stack-items" data-i18n="stackItems1">Java, Kotlin, SQL, Bash</dd>
+                        <dd class="stack-items" data-i18n="stackItems1">${escapeHtml(en.stackItems1)}</dd>
                     </div>
                     <div class="stack-row">
                         <dt class="stack-group" data-i18n="stackGroup2">Frameworks &amp; Scheduling</dt>
