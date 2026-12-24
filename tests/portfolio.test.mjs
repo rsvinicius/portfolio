@@ -47,6 +47,7 @@ test('static build produces full site in _site/ without leaking repo/tooling fil
         'js/translations.js',
         'assets/favicon.svg',
         'assets/profile-photo.jpg',
+        'assets/og-image.png',
         'assets/Vinicius_Silva_CV_EN.pdf',
         'assets/Vinicius_Silva_CV_PT.pdf',
         'assets/certificado-conclusao-mba-usp.pdf'
@@ -97,8 +98,15 @@ test('home presents scale and billing impact once, then explains the engineering
     const experience = html.match(/<section id="experience"[^>]*>([\s\S]*?)<\/section>/)?.[1];
     assert.ok(strip && experience);
     const metrics = ['10M+ users', '500M+ requests/month', '99.99% availability', 'billing impact in tens of thousands USD/month'];
-    assert.deepEqual([...strip.matchAll(/<li[^>]*>([^<]+)<\/li>/g)].map((match) => match[1]), metrics);
+    const rows = [...strip.matchAll(/<li>\s*<span class="proof-operation">([^<]+)<\/span>\s*<span class="proof-metric"[^>]*>(.*?)<\/span>\s*<\/li>/g)];
+    assert.deepEqual(rows.map((match) => match[2].replace(/<[^>]+>/g, '')), metrics);
+    assert.deepEqual(rows.map((match) => match[1]), ['Alelo', 'Alelo', 'Alelo', 'Trustly']);
     for (const metric of metrics) assert.ok(!experience.includes(metric));
+    const headings = [...experience.matchAll(/<h3 class="exp-heading">([\s\S]+?)<\/h3>/g)].map((match) => match[1]);
+    assert.equal(headings.length, 2);
+    assert.match(headings[0], /Trustly[\s\S]+Backoffice Billing, Reporting/);
+    assert.match(headings[1], /Alelo Brasil[\s\S]+Core B2C Card Management · Meu Alelo/);
+    assert.ok(headings.every((heading) => !heading.includes('Software Engineer')));
     assert.match(experience, /on-demand generation/);
     assert.match(experience, /circuit breakers/);
     assert.match(experience, /at least 80% code coverage/);
@@ -208,11 +216,11 @@ test('loadWritingEntries skips drafts and supports both bilingual and EN-only po
         );
         fs.writeFileSync(
             path.join(tmpDir, 'bilingual.md'),
-            '---\ntitle: "Bilingual Post"\ndate: "2026-12-21"\nkind: "article"\nsummary: "EN summary"\n---\n## Intro\nHello.'
+            '---\ntitle: "Bilingual Post"\ndate: "2026-12-21"\nkind: "article"\nsummary: "EN summary"\ntags: [Systems]\n---\n## API\nHello.'
         );
         fs.writeFileSync(
             path.join(tmpDir, 'bilingual.pt.md'),
-            '---\ntitle: "Post Bilíngue"\nsummary: "Resumo PT"\n---\n## Introdução\nOlá.'
+            '---\ntitle: "Post Bilíngue"\nsummary: "Resumo PT"\ntags: [Sistemas]\n---\n## API\nOlá.'
         );
 
         const entries = loadWritingEntries(tmpDir);
@@ -220,7 +228,12 @@ test('loadWritingEntries skips drafts and supports both bilingual and EN-only po
         assert.equal(entries[0].slug, 'bilingual', 'Newest entry should sort first');
         assert.ok(entries[0].pt, 'Bilingual entry must include PT mirror');
         assert.equal(entries[0].pt.title, 'Post Bilíngue');
+        assert.deepEqual(entries[0].en.tags, ['Systems']);
+        assert.deepEqual(entries[0].pt.tags, ['Sistemas']);
+        assert.equal(entries[0].en.headings[0].id, 'api');
+        assert.equal(entries[0].pt.headings[0].id, 'api-2');
         assert.equal(entries[1].slug, 'en-only');
+        assert.deepEqual(entries[1].en.tags, ['Java']);
         assert.equal(entries[1].pt, null, 'EN-only entry should have null PT mirror');
     } finally {
         fs.rmSync(tmpDir, { recursive: true, force: true });
@@ -232,9 +245,8 @@ test('Home page hides Writing when empty, shows up to 3 most recent posts when p
     assert.ok(!emptyHtml.includes('id="writing"'), 'Empty home must omit Writing section');
     assert.ok(!emptyHtml.includes('writingEmptyMessage'), 'Empty home must omit the Writing empty message');
     assert.ok(emptyHtml.includes('href="writing/"'), 'Empty home must still link to /writing/ in nav');
-    assert.ok(emptyHtml.includes('05 · Contact'), 'Empty home must number Contact as 05');
-    assert.ok(emptyHtml.includes('data-pt="05 · Contato"'), 'Empty home must number Contact as 05 in PT');
-    assert.ok(!emptyHtml.includes('06 · Contact'), 'Empty home must not skip to 06 · Contact');
+    assert.match(emptyHtml, /<section id="contact"[\s\S]+?<h2[^>]+data-i18n="contactTitle">Get in touch<\/h2>/);
+    assert.ok(!/0[1-6] · |class="section-index"/.test(emptyHtml), 'Empty home must not add redundant section indexes');
 
     const mockEntries = [4, 3, 2, 1].map((n) => ({
         slug: `post-${n}`,
@@ -246,16 +258,15 @@ test('Home page hides Writing when empty, shows up to 3 most recent posts when p
         kind: 'article',
         kindLabelEn: 'Article',
         kindLabelPt: 'Artigo',
-        tags: ['Java'],
-        en: { title: `Post Title ${n}`, summary: `Summary ${n}` },
+        en: { title: `Post Title ${n}`, summary: `Summary ${n}`, tags: ['Java'], readingTime: 2 },
         pt: null
     }));
 
     const populatedHtml = renderHomePage({ entries: mockEntries, siteUrl: SITE_URL });
     assert.ok(populatedHtml.includes('id="writing"'), 'Populated home must render Writing section');
-    assert.ok(populatedHtml.includes('05 · Writing'), 'Populated home must number Writing as 05');
-    assert.ok(populatedHtml.includes('06 · Contact'), 'Populated home must number Contact as 06');
-    assert.ok(populatedHtml.includes('data-pt="06 · Contato"'), 'Populated home must number Contact as 06 in PT');
+    assert.match(populatedHtml, /<section id="writing"[\s\S]+?<h2[^>]+data-i18n="writingTitle">Writing<\/h2>/);
+    assert.match(populatedHtml, /<section id="contact"[\s\S]+?<h2[^>]+data-i18n="contactTitle">Get in touch<\/h2>/);
+    assert.ok(!/0[1-6] · |class="section-index"/.test(populatedHtml), 'Populated home must not add redundant section indexes');
     assert.ok(populatedHtml.includes('Post Title 4'));
     assert.ok(populatedHtml.includes('Post Title 3'));
     assert.ok(populatedHtml.includes('Post Title 2'));
@@ -346,17 +357,49 @@ test('published approval-gates article appears in both languages, Writing, the h
     assert.ok(sitemap.includes(`<loc>${articleUrl}</loc>`));
 });
 
+test('home, index and post share bilingual Writing tags and reading time', () => {
+    const [entry] = loadWritingEntries();
+    assert.deepEqual(entry.en.tags, ['Coding Agents', 'Agent Engineering']);
+    assert.deepEqual(entry.pt.tags, ['Agentes de Código', 'Engenharia de Agentes']);
+    for (const page of ['index.html', 'writing/index.html', `${entry.urlPath}index.html`]) {
+        const html = fs.readFileSync(path.join(siteDir, page), 'utf-8');
+        assert.ok(html.includes('data-en="Coding Agents · Agent Engineering" data-pt="Agentes de Código · Engenharia de Agentes"'), page);
+        assert.ok(html.includes(`data-en="${entry.en.readingTime} min read" data-pt="${entry.pt.readingTime} min de leitura"`), page);
+    }
+});
+
+test('the post has native fragment links for both TOCs and both languages', () => {
+    const [entry] = loadWritingEntries();
+    const html = fs.readFileSync(path.join(siteDir, entry.urlPath, 'index.html'), 'utf-8');
+    assert.match(html, /<aside class="toc-box toc-box--mobile" aria-labelledby="toc-mobile-title">\s*<details>[\s\S]+?<\/details>\s*<\/aside>\s*<article>/);
+    assert.match(html, /<\/article>\s*<aside class="toc-box toc-box--desktop" aria-labelledby="toc-desktop-title">/);
+    assert.equal(translations.pt.writingTocTitle, 'Nesta página');
+    for (const { id } of [...entry.en.headings, ...entry.pt.headings]) {
+        assert.equal(html.split(`href="#${id}"`).length - 1, 2, id);
+        assert.equal(html.split(`id="${id}"`).length - 1, 1, id);
+    }
+});
+
 test('published HTML uses the custom domain for canonical, social and feed URLs', () => {
     for (const { absPath, relPath } of collectHtmlFiles(siteDir)) {
         const html = fs.readFileSync(absPath, 'utf-8');
         const canonical = `${publicUrl}/${relPath.replace(/index\.html$/, '')}`;
-        const image = `${publicUrl}/assets/profile-photo.jpg`;
+        const image = `${publicUrl}/assets/og-image.png`;
         assert.ok(html.includes(`<link rel="canonical" href="${canonical}">`), relPath);
         assert.ok(html.includes(`<meta property="og:url" content="${canonical}">`), relPath);
         assert.ok(html.includes(`<meta property="og:image" content="${image}">`), relPath);
+        assert.ok(html.includes('<meta property="og:image:width" content="1200">'), relPath);
+        assert.ok(html.includes('<meta property="og:image:height" content="630">'), relPath);
         assert.ok(html.includes(`<meta name="twitter:image" content="${image}">`), relPath);
+        assert.ok(html.includes('<meta name="twitter:card" content="summary_large_image">'), relPath);
         assert.ok(html.includes(`href="${publicUrl}/rss.xml"`), relPath);
     }
+});
+
+test('the social PNG has the dimensions declared in the metadata', () => {
+    const png = fs.readFileSync(path.join(siteDir, 'assets/og-image.png'));
+    assert.equal(png.toString('ascii', 12, 16), 'IHDR');
+    assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630]);
 });
 
 test('RSS feed and sitemap use the custom domain configured in Pages', () => {
@@ -580,7 +623,7 @@ test('runtime localization switches EN <-> PT cleanly, updates bilingual posts, 
     assert.equal(h.store.language, 'pt');
     assert.equal(h.byId['hero-cta'].textContent, 'Enviar e-mail');
     assert.equal(h.byId['hero-role'].textContent, 'Engenheiro Backend · Java, Kotlin e Spring Boot');
-    assert.equal(h.byId['proof-availability'].textContent, '99,99% de disponibilidade');
+    assert.equal(h.byId['proof-availability'].innerHTML, '<strong>99,99%</strong> de disponibilidade');
     assert.equal(h.byId['nav-exp'].textContent, 'Experiência');
     assert.ok(h.byId['trustly-b1'].innerHTML.includes('<strong>billing em Java</strong>'));
     assert.equal(h.byId['post-title'].textContent, 'Ownership de Billing');

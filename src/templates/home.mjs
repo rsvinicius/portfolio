@@ -1,8 +1,16 @@
 import { escapeHtml } from '../../scripts/markdown.mjs';
 import { renderLayout, ICONS, DEFAULT_MAILTO } from './layout.mjs';
+import { renderWritingMeta, renderWritingTags } from './writing-meta.mjs';
 import translations from '../data/translations.js';
 
 const { en } = translations;
+
+const proofMetrics = [
+    ['Alelo', 'proofUsers'],
+    ['Alelo', 'proofRequests'],
+    ['Alelo', 'proofAvailability'],
+    ['Trustly', 'proofBilling']
+];
 
 function renderWritingSection(entries) {
     if (!entries.length) {
@@ -16,13 +24,12 @@ function renderWritingSection(entries) {
             <div class="container">
                 <div class="section-header-row">
                     <div>
-                        <span class="section-index" data-i18n="writingIndex">05 · Writing</span>
                         <h2 class="section-title" data-i18n="writingTitle">Writing</h2>
                         <p class="section-lead" data-i18n="writingHomeLead">
                             ${escapeHtml(en.writingHomeLead)}
                         </p>
                     </div>
-                    <div style="display:flex;align-items:center;gap:1rem;font-family:var(--font-mono);font-size:0.84rem;">
+                    <div class="section-links">
                         <a href="writing/" class="inline-link">
                             <span data-i18n="writingAllLink">All writing</span>
                             ${ICONS.arrowRight}
@@ -39,17 +46,13 @@ function renderWritingSection(entries) {
                         .map((entry) => {
                             const ptTitle = entry.pt ? entry.pt.title : entry.en.title;
                             const ptSummary = entry.pt ? entry.pt.summary : entry.en.summary;
-                            const badgeClass = entry.kind === 'case-study' ? 'kind-badge' : 'kind-badge kind-badge--article';
                             return `
                     <a href="${escapeHtml(entry.urlPath)}" class="writing-row">
-                        <div class="writing-meta">
-                            <time datetime="${escapeHtml(entry.date)}" data-en="${escapeHtml(entry.dateEn)}" data-pt="${escapeHtml(entry.datePt)}">${escapeHtml(entry.dateEn)}</time>
-                            <span class="${badgeClass}" data-en="${escapeHtml(entry.kindLabelEn)}" data-pt="${escapeHtml(entry.kindLabelPt)}">${escapeHtml(entry.kindLabelEn)}</span>
-                        </div>
+                        <div class="writing-meta">${renderWritingMeta(entry)}</div>
                         <div>
                             <h3 class="writing-title" data-en="${escapeHtml(entry.en.title)}" data-pt="${escapeHtml(ptTitle)}">${escapeHtml(entry.en.title)}</h3>
                             <p class="writing-summary" data-en="${escapeHtml(entry.en.summary)}" data-pt="${escapeHtml(ptSummary)}">${escapeHtml(entry.en.summary)}</p>
-                            ${entry.tags.length ? `<div class="writing-tags">${entry.tags.map(escapeHtml).join(' · ')}</div>` : ''}
+                            ${renderWritingTags(entry)}
                         </div>
                         <span class="writing-cta">
                             <span data-i18n="writingReadAction">Read</span> ${ICONS.arrowRight}
@@ -64,14 +67,10 @@ function renderWritingSection(entries) {
 }
 
 export function renderHomePage({ entries, siteUrl }) {
-    const contactNumber = entries.length > 0 ? '06' : '05';
-    const contactIndexEn = `${contactNumber} · Contact`;
-    const contactIndexPt = `${contactNumber} · Contato`;
-
     const bodyHtml = `
         <!-- Hero -->
         <section id="hero" class="hero">
-            <div class="container">
+            <div class="container hero-content">
                 <div class="availability-line" role="status" aria-label="Availability status: Open to international remote roles" data-i18n-aria-label="availabilityBeaconAria">
                     <span class="beacon-dot" aria-hidden="true"></span>
                     <span data-i18n="availabilityBeacon">Open to international remote roles</span>
@@ -80,19 +79,6 @@ export function renderHomePage({ entries, siteUrl }) {
                 <h1 class="hero-name">Vinícius Rodrigues Silva</h1>
                 <p class="hero-role" data-i18n="heroRole">${escapeHtml(en.heroRole)}</p>
                 <p class="hero-pitch" data-i18n="heroPitch">${escapeHtml(en.heroPitch)}</p>
-
-                <ul class="proof-strip" role="list">
-                    <li data-i18n="proofUsers">${escapeHtml(en.proofUsers)}</li>
-                    <li data-i18n="proofRequests">${escapeHtml(en.proofRequests)}</li>
-                    <li data-i18n="proofAvailability">${escapeHtml(en.proofAvailability)}</li>
-                    <li data-i18n="proofBilling">${escapeHtml(en.proofBilling)}</li>
-                </ul>
-
-                <div class="hero-facts">
-                    <span class="hero-fact">${ICONS.mapPin}<span data-i18n="heroLocation">Rio Verde, Brazil</span></span>
-                    <span class="hero-fact">${ICONS.clock}<span data-i18n="heroTimezone">UTC-3 (US &amp; EU overlap)</span></span>
-                    <span class="hero-fact">${ICONS.briefcase}<span data-i18n="heroYears">5+ years in backend (since May 2021)</span></span>
-                </div>
 
                 <div class="hero-actions">
                     <a href="${DEFAULT_MAILTO}" class="btn btn-primary">
@@ -103,14 +89,30 @@ export function renderHomePage({ entries, siteUrl }) {
                         ${ICONS.download}
                         <span data-i18n="ctaDownloadCv">Download CV (PDF)</span>
                     </a>
-                    <a href="https://github.com/rsvinicius" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
-                        ${ICONS.github}
-                        <span data-i18n="ctaViewGithub">View GitHub</span>
-                    </a>
-                    <a href="https://www.linkedin.com/in/rs-vinicius/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
-                        ${ICONS.linkedin}
-                        <span data-i18n="ctaLinkedin">LinkedIn</span>
-                    </a>
+                    <div class="hero-socials">
+                        <a href="https://github.com/rsvinicius" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+                            ${ICONS.github}
+                            <span data-i18n="ctaViewGithub">View GitHub</span>
+                        </a>
+                        <a href="https://www.linkedin.com/in/rs-vinicius/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+                            ${ICONS.linkedin}
+                            <span data-i18n="ctaLinkedin">LinkedIn</span>
+                        </a>
+                    </div>
+                </div>
+
+                <ul class="proof-strip" role="list">
+                    ${proofMetrics.map(([operation, key]) => `
+                    <li>
+                        <span class="proof-operation">${operation}</span>
+                        <span class="proof-metric" data-i18n="${key}">${en[key]}</span>
+                    </li>`).join('')}
+                </ul>
+
+                <div class="hero-facts">
+                    <span class="hero-fact">${ICONS.mapPin}<span data-i18n="heroLocation">Rio Verde, Brazil</span></span>
+                    <span class="hero-fact">${ICONS.clock}<span data-i18n="heroTimezone">UTC-3 (US &amp; EU overlap)</span></span>
+                    <span class="hero-fact">${ICONS.briefcase}<span data-i18n="heroYears">5+ years in backend (since May 2021)</span></span>
                 </div>
             </div>
         </section>
@@ -119,7 +121,6 @@ export function renderHomePage({ entries, siteUrl }) {
         <section id="experience" class="section">
             <div class="container">
                 <div class="section-header">
-                    <span class="section-index" data-i18n="experienceIndex">01 · Experience</span>
                     <h2 class="section-title" data-i18n="experienceTitle">Experience</h2>
                 </div>
 
@@ -128,14 +129,13 @@ export function renderHomePage({ entries, siteUrl }) {
                     <article class="experience-card">
                         <div class="exp-head">
                             <div>
-                                <h3 class="exp-role" data-i18n="trustlyRole">Software Engineer</h3>
-                                <div class="exp-meta">
+                                <h3 class="exp-heading">
                                     <a href="https://www.trustly.com/" target="_blank" rel="noopener noreferrer" class="exp-company inline-link" aria-label="Trustly (opens in new tab)">
                                         <span data-i18n="trustlyCompany">Trustly</span>${ICONS.external}
                                     </a>
-                                    <span>·</span>
-                                    <span data-i18n="trustlySector">Backoffice Billing, Reporting &amp; B2C Platforms</span>
-                                </div>
+                                    <span class="exp-sector" data-i18n="trustlySector">Backoffice Billing, Reporting &amp; B2C Platforms</span>
+                                </h3>
+                                <p class="exp-role" data-i18n="trustlyRole">Software Engineer</p>
                             </div>
                             <span class="exp-period" data-i18n="trustlyPeriod">Jan 2026 – Present</span>
                         </div>
@@ -152,14 +152,13 @@ export function renderHomePage({ entries, siteUrl }) {
                     <article class="experience-card">
                         <div class="exp-head">
                             <div>
-                                <h3 class="exp-role" data-i18n="aleloRole">Software Engineer</h3>
-                                <div class="exp-meta">
+                                <h3 class="exp-heading">
                                     <a href="https://www.alelo.com.br/" target="_blank" rel="noopener noreferrer" class="exp-company inline-link" aria-label="Alelo Brasil (opens in new tab)">
                                         <span data-i18n="aleloCompany">Alelo Brasil</span>${ICONS.external}
                                     </a>
-                                    <span>·</span>
-                                    <span data-i18n="aleloSector">Core B2C Card Management · Meu Alelo</span>
-                                </div>
+                                    <span class="exp-sector" data-i18n="aleloSector">Core B2C Card Management · Meu Alelo</span>
+                                </h3>
+                                <p class="exp-role" data-i18n="aleloRole">Software Engineer</p>
                             </div>
                             <span class="exp-period" data-i18n="aleloPeriod">May 2021 – Jan 2026 · 4 yrs 9 mos</span>
                         </div>
@@ -184,13 +183,12 @@ export function renderHomePage({ entries, siteUrl }) {
             <div class="container">
                 <div class="section-header-row">
                     <div>
-                        <span class="section-index" data-i18n="projectsIndex">02 · Projects &amp; Open Source</span>
                         <h2 class="section-title" data-i18n="projectsTitle">Projects &amp; Open Source</h2>
                         <p class="section-lead" data-i18n="projectsLead">
                             Upstream open-source work, CLI tooling, and focused backend engineering projects.
                         </p>
                     </div>
-                    <a href="https://github.com/rsvinicius?tab=repositories" target="_blank" rel="noopener noreferrer" class="inline-link" style="font-family:var(--font-mono);font-size:0.84rem;">
+                    <a href="https://github.com/rsvinicius?tab=repositories" target="_blank" rel="noopener noreferrer" class="inline-link section-links">
                         <span data-i18n="projectsAllGithub">View all repositories on GitHub</span>
                         ${ICONS.external}
                     </a>
@@ -202,14 +200,13 @@ export function renderHomePage({ entries, siteUrl }) {
                         <div>
                             <div class="project-eyebrow">
                                 <span class="project-role" data-i18n="mockkBadge">Open-Source Contribution</span>
-                                <span>·</span>
                                 <span class="project-cat" data-i18n="mockkCategory">Kotlin Testing Library</span>
                             </div>
                             <h3 class="project-title" data-i18n="mockkTitle">MockK</h3>
                             <p class="project-desc" data-i18n="mockkDesc">
                                 Contributed a merged fix to Kotlin's primary mocking library, resolving a state leak in verification mechanisms to guarantee hermetic test isolation.
                             </p>
-                            <div class="project-links" style="border-top:none;padding-top:0.25rem;">
+                            <div class="project-links">
                                 <a href="https://github.com/mockk/mockk" target="_blank" rel="noopener noreferrer" class="inline-link">
                                     ${ICONS.github}
                                     <span data-i18n="mockkRepoLink">View repository</span>
@@ -225,61 +222,59 @@ export function renderHomePage({ entries, siteUrl }) {
                         <div class="project-featured-panel">
                             <dl class="oss-kv">
                                 <dt data-i18n="mockkKvReleaseLabel">Release</dt>
-                                <dd data-i18n="mockkKvReleaseVal">v1.14.0</dd>
+                                <dd class="project-version" data-i18n="mockkKvReleaseVal">v1.14.0</dd>
                                 <dt data-i18n="mockkKvScopeLabel">Fix scope</dt>
                                 <dd data-i18n="mockkKvScopeVal">Verification state leak</dd>
                                 <dt data-i18n="mockkKvOutcomeLabel">Outcome</dt>
                                 <dd data-i18n="mockkKvOutcomeVal">Hermetic test isolation</dd>
                                 <dt>Stack</dt>
-                                <dd>Kotlin · Mocking · Unit Testing</dd>
+                                <dd>Kotlin · Mocking · Unit&nbsp;Testing</dd>
                             </dl>
                         </div>
                     </article>
 
                     <!-- Secondary Projects -->
                     <div class="projects-secondary">
-                        <article class="project-card">
+                        <article class="project-row">
                             <div>
+                                <h3 class="project-title" data-i18n="dotmeTitle">dotme</h3>
                                 <div class="project-eyebrow">
                                     <span class="project-role" data-i18n="dotmeBadge">Creator &amp; Maintainer</span>
-                                    <span>·</span>
                                     <span class="project-cat" data-i18n="dotmeCategory">Developer CLI</span>
                                 </div>
-                                <h3 class="project-title" data-i18n="dotmeTitle">dotme</h3>
+                            </div>
+                            <div>
                                 <p class="project-desc" data-i18n="dotmeDesc">
                                     Declarative dotfiles CLI with atomic symlink reconciliation, pattern filtering, and syntax validation.
                                 </p>
                                 <p class="project-tech">Shell / POSIX · Git · Linux · Symlinks</p>
                             </div>
-                            <div class="project-links">
-                                <a href="https://github.com/rsvinicius/dotme" target="_blank" rel="noopener noreferrer" class="inline-link">
-                                    ${ICONS.github}
-                                    <span data-i18n="dotmeRepoLink">View repository</span>
-                                    ${ICONS.external}
-                                </a>
-                            </div>
+                            <a href="https://github.com/rsvinicius/dotme" target="_blank" rel="noopener noreferrer" class="inline-link project-row-link">
+                                ${ICONS.github}
+                                <span data-i18n="dotmeRepoLink">View repository</span>
+                                ${ICONS.external}
+                            </a>
                         </article>
 
-                        <article class="project-card">
+                        <article class="project-row">
                             <div>
+                                <h3 class="project-title" data-i18n="antifraudTitle">Antifraud System</h3>
                                 <div class="project-eyebrow">
                                     <span class="project-role" data-i18n="antifraudBadge">Personal Project</span>
-                                    <span>·</span>
                                     <span class="project-cat" data-i18n="antifraudCategory">Backend Security</span>
                                 </div>
-                                <h3 class="project-title" data-i18n="antifraudTitle">Antifraud System</h3>
+                            </div>
+                            <div>
                                 <p class="project-desc" data-i18n="antifraudDesc">
                                     Spring Boot REST API for transaction risk validation with a 4-tier RBAC model, IP/card blocklists, and heuristic rules with dynamic limit feedback.
                                 </p>
-                                <p class="project-tech">Java · Spring Boot · Spring Security · REST API</p>
+                                <p class="project-tech">Java · Spring&nbsp;Boot · Spring&nbsp;Security · REST&nbsp;API</p>
                             </div>
-                            <div class="project-links">
-                                <a href="https://github.com/rsvinicius/antifraud-system" target="_blank" rel="noopener noreferrer" class="inline-link">
-                                    ${ICONS.github}
-                                    <span data-i18n="antifraudRepoLink">View repository</span>
-                                    ${ICONS.external}
-                                </a>
-                            </div>
+                            <a href="https://github.com/rsvinicius/antifraud-system" target="_blank" rel="noopener noreferrer" class="inline-link project-row-link">
+                                ${ICONS.github}
+                                <span data-i18n="antifraudRepoLink">View repository</span>
+                                ${ICONS.external}
+                            </a>
                         </article>
                     </div>
                 </div>
@@ -290,7 +285,6 @@ export function renderHomePage({ entries, siteUrl }) {
         <section id="stack" class="section">
             <div class="container">
                 <div class="section-header">
-                    <span class="section-index" data-i18n="stackIndex">03 · Stack</span>
                     <h2 class="section-title" data-i18n="stackTitle">Technical Stack</h2>
                 </div>
 
@@ -330,8 +324,7 @@ export function renderHomePage({ entries, siteUrl }) {
         <!-- 04. Education (Compact Rows) -->
         <section id="education" class="section">
             <div class="container">
-                <div class="section-header" style="margin-bottom:1.25rem;">
-                    <span class="section-index" data-i18n="educationIndex">04 · Education</span>
+                <div class="section-header section-header--compact">
                     <h2 class="section-title" data-i18n="educationTitle">Education</h2>
                 </div>
 
@@ -339,7 +332,7 @@ export function renderHomePage({ entries, siteUrl }) {
                     <div class="education-row">
                         <div class="education-main">
                             <span class="education-degree" data-i18n="eduMbaDegree">MBA in Software Engineering</span>
-                            <span class="education-school">· <a href="https://www.esalq.usp.br/" target="_blank" rel="noopener noreferrer" class="inline-link" data-i18n="eduMbaSchool">University of São Paulo (USP / Esalq)</a></span>
+                            <span class="education-school"><a href="https://www.esalq.usp.br/" target="_blank" rel="noopener noreferrer" class="inline-link" data-i18n="eduMbaSchool">University of São Paulo (USP / Esalq)</a></span>
                         </div>
                         <div class="education-meta">
                             <span data-i18n="eduMbaPeriod">2024 – 2026</span>
@@ -353,7 +346,7 @@ export function renderHomePage({ entries, siteUrl }) {
                     <div class="education-row">
                         <div class="education-main">
                             <span class="education-degree" data-i18n="eduBsDegree">B.S. in Electrical Engineering</span>
-                            <span class="education-school">· <a href="https://www.unesp.br/" target="_blank" rel="noopener noreferrer" class="inline-link" data-i18n="eduBsSchool">São Paulo State University (UNESP)</a></span>
+                            <span class="education-school"><a href="https://www.unesp.br/" target="_blank" rel="noopener noreferrer" class="inline-link" data-i18n="eduBsSchool">São Paulo State University (UNESP)</a></span>
                         </div>
                         <div class="education-meta">
                             <span data-i18n="eduBsPeriod">2016 – 2023</span>
@@ -368,13 +361,12 @@ export function renderHomePage({ entries, siteUrl }) {
         </section>
 
         ${renderWritingSection(entries)}
-        <!-- ${contactNumber}. Contact -->
-        <section id="contact" class="section" style="border-bottom:none;">
+        <!-- Contact -->
+        <section id="contact" class="section section--last">
             <div class="container">
-                <div class="contact-panel">
+                <div class="contact-layout">
                     <div>
-                        <span class="section-index" data-en="${contactIndexEn}" data-pt="${contactIndexPt}">${contactIndexEn}</span>
-                        <h2 class="section-title" style="margin-top:0.35rem;margin-bottom:0.65rem;" data-i18n="contactTitle">Get in touch</h2>
+                        <h2 class="section-title contact-title" data-i18n="contactTitle">Get in touch</h2>
                         <p class="section-lead" data-i18n="contactLead">
                             I'm open to international remote backend engineering roles. Email is the fastest way to reach me.
                         </p>
@@ -399,7 +391,7 @@ export function renderHomePage({ entries, siteUrl }) {
                         </div>
                     </div>
 
-                    <div class="contact-links-grid">
+                    <div class="contact-links">
                         <a href="https://github.com/rsvinicius" target="_blank" rel="noopener noreferrer" class="contact-link-item">
                             <span class="contact-link-left">${ICONS.github}<span data-i18n="ctaViewGithub">View GitHub</span></span>
                             <span class="contact-link-handle">github.com/rsvinicius</span>

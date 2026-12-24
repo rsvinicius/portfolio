@@ -1,5 +1,6 @@
 import { escapeHtml } from '../../scripts/markdown.mjs';
 import { renderLayout, ICONS } from './layout.mjs';
+import { renderWritingMeta, renderWritingTags } from './writing-meta.mjs';
 
 export function renderWritingIndexPage({ entries, siteUrl }) {
     const listHtml = entries.length
@@ -8,19 +9,13 @@ export function renderWritingIndexPage({ entries, siteUrl }) {
                 .map((entry) => {
                     const ptTitle = entry.pt ? entry.pt.title : entry.en.title;
                     const ptSummary = entry.pt ? entry.pt.summary : entry.en.summary;
-                    const ptReadTime = entry.pt ? entry.pt.readingTime : entry.en.readingTime;
-                    const badgeClass = entry.kind === 'case-study' ? 'kind-badge' : 'kind-badge kind-badge--article';
                     return `
             <a href="${escapeHtml(entry.slug)}/" class="writing-row">
-                <div class="writing-meta">
-                    <time datetime="${escapeHtml(entry.date)}" data-en="${escapeHtml(entry.dateEn)}" data-pt="${escapeHtml(entry.datePt)}">${escapeHtml(entry.dateEn)}</time>
-                    <span class="${badgeClass}" data-en="${escapeHtml(entry.kindLabelEn)}" data-pt="${escapeHtml(entry.kindLabelPt)}">${escapeHtml(entry.kindLabelEn)}</span>
-                    <span data-en="${entry.en.readingTime} min read" data-pt="${ptReadTime} min de leitura">${entry.en.readingTime} min read</span>
-                </div>
+                <div class="writing-meta">${renderWritingMeta(entry)}</div>
                 <div>
                     <h2 class="writing-title" data-en="${escapeHtml(entry.en.title)}" data-pt="${escapeHtml(ptTitle)}">${escapeHtml(entry.en.title)}</h2>
                     <p class="writing-summary" data-en="${escapeHtml(entry.en.summary)}" data-pt="${escapeHtml(ptSummary)}">${escapeHtml(entry.en.summary)}</p>
-                    ${entry.tags.length ? `<div class="writing-tags">${entry.tags.map(escapeHtml).join(' · ')}</div>` : ''}
+                    ${renderWritingTags(entry)}
                 </div>
                 <span class="writing-cta">
                     <span data-i18n="writingReadAction">Read</span> ${ICONS.arrowRight}
@@ -38,9 +33,9 @@ export function renderWritingIndexPage({ entries, siteUrl }) {
                     ${ICONS.arrowLeft}
                     <span data-i18n="writingBackHome">Back to portfolio</span>
                 </a>
-                <div class="section-header-row" style="margin-bottom:0;">
+                <div class="section-header-row page-hero-row">
                     <div>
-                        <h1 class="article-title" style="margin-bottom:0.55rem;" data-i18n="writingPageTitle">Writing</h1>
+                        <h1 class="article-title" data-i18n="writingPageTitle">Writing</h1>
                         <p class="article-summary" data-i18n="writingPageLead">
                             Technical notes on system design and agent engineering.
                         </p>
@@ -53,7 +48,7 @@ export function renderWritingIndexPage({ entries, siteUrl }) {
             </div>
         </section>
 
-        <section class="section" style="border-bottom:none;">
+        <section class="section section--last">
             <div class="container">
                 ${listHtml}
             </div>

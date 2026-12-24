@@ -38,13 +38,12 @@ const translations = {
         ctaDownloadCv: 'Download CV (PDF)',
         ctaViewGithub: 'View GitHub',
         ctaLinkedin: 'LinkedIn',
-        proofUsers: '10M+ users',
-        proofRequests: '500M+ requests/month',
-        proofAvailability: '99.99% availability',
-        proofBilling: 'billing impact in tens of thousands USD/month',
+        proofUsers: '<strong>10M+</strong> users',
+        proofRequests: '<strong>500M+</strong> requests/month',
+        proofAvailability: '<strong>99.99%</strong> availability',
+        proofBilling: 'billing impact in <strong>tens of thousands USD/month</strong>',
 
         // 01. Experience
-        experienceIndex: '01 · Experience',
         experienceTitle: 'Experience',
 
         trustlyRole: 'Software Engineer',
@@ -67,7 +66,6 @@ const translations = {
         aleloBullet4: 'Implemented OAuth2, JWT, and RBAC on services deployed to OpenShift via Azure DevOps. Helped reach <strong>at least 80% code coverage</strong> with automated tests.',
 
         // 02. Writing (Home preview + Writing Index + Post template)
-        writingIndex: '05 · Writing',
         writingTitle: 'Writing',
         writingHomeLead: 'I use AI coding agents daily and write about how I review their work before approving changes.',
         writingAllLink: 'All writing',
@@ -84,7 +82,6 @@ const translations = {
         writingFooterNote: 'Questions or feedback on this write-up?',
 
         // 03. Projects
-        projectsIndex: '02 · Projects & Open Source',
         projectsTitle: 'Projects & Open Source',
         projectsLead: 'Upstream open-source work, CLI tooling, and focused backend engineering projects.',
         mockkBadge: 'Open-Source Contribution',
@@ -114,7 +111,6 @@ const translations = {
         projectsAllGithub: 'View all repositories on GitHub',
 
         // 04. Stack
-        stackIndex: '03 · Stack',
         stackTitle: 'Technical Stack',
         stackGroup1: 'Languages',
         stackItems1: 'Java, Kotlin, Bash',
@@ -132,7 +128,6 @@ const translations = {
         stackItems7: 'Portuguese (Native), English (Advanced)',
 
         // 05. Education (Compact)
-        educationIndex: '04 · Education',
         educationTitle: 'Education',
         eduMbaDegree: 'MBA in Software Engineering',
         eduMbaSchool: 'University of São Paulo (USP / Esalq)',
@@ -144,7 +139,6 @@ const translations = {
         eduBsVerify: 'Verify diploma',
 
         // 06. Contact
-        contactIndex: '06 · Contact',
         contactTitle: 'Get in touch',
         contactLead: 'I\'m open to international remote backend engineering roles. Email is the fastest way to reach me.',
         copyEmail: 'Copy email',
@@ -194,13 +188,12 @@ const translations = {
         ctaDownloadCv: 'Baixar CV (PDF)',
         ctaViewGithub: 'Ver GitHub',
         ctaLinkedin: 'LinkedIn',
-        proofUsers: '10M+ usuários',
-        proofRequests: '500M+ requisições/mês',
-        proofAvailability: '99,99% de disponibilidade',
-        proofBilling: 'impacto em billing de dezenas de milhares de US$/mês',
+        proofUsers: '<strong>10M+</strong> usuários',
+        proofRequests: '<strong>500M+</strong> requisições/mês',
+        proofAvailability: '<strong>99,99%</strong> de disponibilidade',
+        proofBilling: 'impacto em billing de <strong>dezenas de milhares de&nbsp;US$/mês</strong>',
 
         // 01. Experience
-        experienceIndex: '01 · Experiência',
         experienceTitle: 'Experiência',
 
         trustlyRole: 'Engenheiro de Software',
@@ -223,7 +216,6 @@ const translations = {
         aleloBullet4: 'Implementei OAuth2, JWT e RBAC em serviços implantados no OpenShift via Azure DevOps. Contribuí para alcançar <strong>pelo menos 80% de cobertura de código</strong> com testes automatizados.',
 
         // 02. Writing (Home preview + Writing Index + Post template)
-        writingIndex: '05 · Writing',
         writingTitle: 'Writing',
         writingHomeLead: 'Uso agentes de IA no dia a dia de desenvolvimento e escrevo sobre como reviso o resultado antes de aprovar mudanças.',
         writingAllLink: 'Ver todos os textos',
@@ -240,7 +232,6 @@ const translations = {
         writingFooterNote: 'Dúvidas ou comentários sobre este texto?',
 
         // 03. Projects
-        projectsIndex: '02 · Projetos & Open Source',
         projectsTitle: 'Projetos & Open Source',
         projectsLead: 'Contribuição open source, ferramentas CLI e projetos backend focados.',
         mockkBadge: 'Contribuição Open Source',
@@ -270,7 +261,6 @@ const translations = {
         projectsAllGithub: 'Ver todos os repositórios no GitHub',
 
         // 04. Stack
-        stackIndex: '03 · Stack',
         stackTitle: 'Stack Técnica',
         stackGroup1: 'Linguagens',
         stackItems1: 'Java, Kotlin, Bash',
@@ -288,7 +278,6 @@ const translations = {
         stackItems7: 'Português (Nativo), Inglês (Avançado)',
 
         // 05. Education (Compact)
-        educationIndex: '04 · Formação',
         educationTitle: 'Formação',
         eduMbaDegree: 'MBA em Engenharia de Software',
         eduMbaSchool: 'Universidade de São Paulo (USP / Esalq)',
@@ -300,7 +289,6 @@ const translations = {
         eduBsVerify: 'Verificar diploma',
 
         // 06. Contact
-        contactIndex: '06 · Contato',
         contactTitle: 'Vamos conversar',
         contactLead: 'Estou aberto a vagas remotas internacionais em engenharia backend. E-mail é a forma mais rápida de falar comigo.',
         copyEmail: 'Copiar e-mail',

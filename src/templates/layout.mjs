@@ -41,7 +41,8 @@ export function renderLayout({
     const stackHref = pageType === 'home' ? '#stack' : `${baseRel}index.html#stack`;
     const eduHref = pageType === 'home' ? '#education' : `${baseRel}index.html#education`;
     const contactHref = pageType === 'home' ? '#contact' : `${baseRel}index.html#contact`;
-    const ogImage = `${siteUrl}/assets/profile-photo.jpg`;
+    const ogImage = `${siteUrl}/assets/og-image.png`;
+    const ogImageAlt = 'Vinícius Rodrigues Silva – Backend Engineer';
 
     const writingActiveAttr = isWriting ? ' aria-current="page"' : '';
     const writingActiveClass = isWriting ? ' is-active' : '';
@@ -71,13 +72,17 @@ export function renderLayout({
     <meta property="og:description" content="${escapeHtml(description)}">
     <meta property="og:type" content="${escapeHtml(ogType)}">
     <meta property="og:url" content="${escapeHtml(canonicalUrl)}">
-    <meta property="og:image" content="${escapeHtml(ogImage)}">${articleMeta}
+    <meta property="og:image" content="${escapeHtml(ogImage)}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="${escapeHtml(ogImageAlt)}">${articleMeta}
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="${escapeHtml(title)}">
     <meta name="twitter:description" content="${escapeHtml(description)}">
     <meta name="twitter:image" content="${escapeHtml(ogImage)}">
+    <meta name="twitter:image:alt" content="${escapeHtml(ogImageAlt)}">
 
     <!-- Fonts: IBM Plex Sans & IBM Plex Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -118,7 +123,7 @@ export function renderLayout({
                         <a href="${contactHref}" class="nav-link" data-nav-section="contact" data-i18n="navContact">Contact</a>
                     </div>
                     <div class="nav-controls">
-                        <a href="${writingHref}" class="nav-link nav-link-external${writingActiveClass}" data-nav-section="writing"${writingActiveAttr} data-i18n="navWriting">Writing</a>
+                        <a href="${writingHref}" class="nav-link nav-writing-link${writingActiveClass}" data-nav-section="writing"${writingActiveAttr} data-i18n="navWriting">Writing</a>
                         <button id="language-toggle" type="button" class="lang-btn" aria-label="Switch language to Portuguese" title="Switch language to Portuguese">PT</button>
                         <button id="theme-toggle" type="button" class="icon-btn" aria-label="Toggle dark and light theme" data-i18n-aria-label="toggleThemeAria">
                             ${ICONS.moon}
@@ -145,7 +150,7 @@ export function renderLayout({
                 <a href="${stackHref}" class="mobile-nav-link" data-nav-section="stack" data-i18n="navStack">Stack</a>
                 <a href="${eduHref}" class="mobile-nav-link" data-nav-section="education" data-i18n="navEducation">Education</a>
                 <a href="${contactHref}" class="mobile-nav-link" data-nav-section="contact" data-i18n="navContact">Contact</a>
-                <a href="${writingHref}" class="mobile-nav-link mobile-nav-link-separated${writingActiveClass}" data-nav-section="writing"${writingActiveAttr} data-i18n="navWriting">Writing</a>
+                <a href="${writingHref}" class="mobile-nav-link${writingActiveClass}" data-nav-section="writing"${writingActiveAttr} data-i18n="navWriting">Writing</a>
             </nav>
         </div>
     </header>
