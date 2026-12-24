@@ -547,20 +547,6 @@ html.dark .icon-moon {
     }
 }
 
-.hero-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 2.25rem;
-    align-items: center;
-}
-
-@media (min-width: 960px) {
-    .hero-grid {
-        grid-template-columns: minmax(0, 1.24fr) minmax(0, 0.92fr);
-        gap: 2.5rem;
-    }
-}
-
 .availability-line {
     display: inline-flex;
     align-items: center;
@@ -613,8 +599,41 @@ html.dark .icon-moon {
     font-size: 1.05rem;
     line-height: 1.65;
     color: var(--ink-secondary);
-    max-width: 58ch;
+    max-width: 80ch;
     margin-bottom: 1.25rem;
+}
+
+.proof-strip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem 1rem;
+    list-style: none;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.85rem 1rem;
+    color: var(--ink);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+@media (min-width: 840px) {
+    .proof-strip {
+        display: flex;
+        align-items: baseline;
+        gap: 0.8rem;
+    }
+
+    .proof-strip li + li::before {
+        content: '';
+        display: inline-block;
+        width: 0.25rem;
+        height: 0.25rem;
+        margin-inline-end: 0.8rem;
+        vertical-align: 0.2em;
+        border-radius: 50%;
+        background: var(--accent);
+    }
 }
 
 .hero-facts {
@@ -625,10 +644,7 @@ html.dark .icon-moon {
     font-family: var(--font-mono);
     font-size: 0.82rem;
     color: var(--ink-muted);
-    margin-bottom: 1.5rem;
-    padding-block: 0.7rem;
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
+    margin-block: 1rem 1.15rem;
 }
 
 .hero-fact {
@@ -647,97 +663,6 @@ html.dark .icon-moon {
     flex-wrap: wrap;
     align-items: center;
     gap: 0.55rem;
-}
-
-/* Architectural System Diagram Panel */
-.hero-visual {
-    background-color: var(--bg-elevated);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    padding: 1.15rem;
-    box-shadow: var(--shadow-sm);
-}
-
-.diagram-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    margin-bottom: 0.85rem;
-    padding-bottom: 0.65rem;
-    border-bottom: 1px solid var(--border);
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--ink-muted);
-}
-
-.diagram-tag {
-    color: var(--accent);
-    font-weight: 600;
-}
-
-.arch-svg {
-    width: 100%;
-    height: auto;
-    color: var(--ink);
-}
-
-.diagram-footnote {
-    margin-top: 0.7rem;
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    color: var(--ink-muted);
-}
-
-/* Distinct 3-Column Proof Strip */
-.proof-grid {
-    margin-top: 2.25rem;
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1rem;
-}
-
-@media (min-width: 768px) {
-    .proof-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 1.25rem;
-    }
-}
-
-.proof-card {
-    background-color: var(--bg-elevated);
-    border: 1px solid var(--border);
-    border-top: 2px solid var(--accent);
-    border-radius: var(--radius-md);
-    padding: 1.15rem 1.25rem;
-    box-shadow: var(--shadow-sm);
-}
-
-.proof-label {
-    font-family: var(--font-mono);
-    font-size: 0.74rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--accent);
-    margin-bottom: 0.35rem;
-}
-
-.proof-metric {
-    font-family: var(--font-mono);
-    font-size: 1.15rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    color: var(--ink);
-    margin-bottom: 0.4rem;
-}
-
-.proof-desc {
-    font-size: 0.89rem;
-    line-height: 1.55;
-    color: var(--ink-secondary);
 }
 
 /* ==========================================================================
@@ -866,7 +791,6 @@ html.dark .icon-moon {
     border: 1px solid var(--border);
     padding: 0.25rem 0.65rem;
     border-radius: var(--radius-sm);
-    white-space: nowrap;
 }
 
 .exp-progression {
@@ -887,7 +811,6 @@ html.dark .icon-moon {
     display: flex;
     flex-direction: column;
     gap: 0.7rem;
-    margin-bottom: 1.15rem;
 }
 
 .exp-bullets li {
@@ -940,21 +863,6 @@ html.dark .icon-moon {
     letter-spacing: 0.05em;
     color: var(--accent);
     margin-right: 0.5rem;
-}
-
-.exp-stack {
-    font-family: var(--font-mono);
-    font-size: 0.79rem;
-    color: var(--ink-muted);
-    padding-top: 0.85rem;
-    border-top: 1px solid var(--border);
-    line-height: 1.6;
-}
-
-.exp-stack-label {
-    color: var(--ink);
-    font-weight: 600;
-    margin-right: 0.35rem;
 }
 
 /* ==========================================================================
@@ -1288,7 +1196,7 @@ html.dark .icon-moon {
     padding: 1.75rem;
     box-shadow: var(--shadow-sm);
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem;
     align-items: center;
 }
@@ -1318,6 +1226,7 @@ html.dark .icon-moon {
     font-family: var(--font-mono);
     font-size: 0.82rem;
     color: var(--ink-muted);
+    overflow-wrap: anywhere;
 }
 
 .copy-btn {

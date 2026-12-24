@@ -91,6 +91,20 @@ test('initial HTML contains full primary content without JS and avoids CDN Tailw
     assert.ok(!indexHtml.includes('ATS CV'));
 });
 
+test('home presents scale and billing impact once, then explains the engineering work', () => {
+    const html = fs.readFileSync(path.join(siteDir, 'index.html'), 'utf-8');
+    const strip = html.match(/<ul class="proof-strip"[^>]*>([\s\S]*?)<\/ul>/)?.[1];
+    const experience = html.match(/<section id="experience"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+    assert.ok(strip && experience);
+    const metrics = ['10M+ users', '500M+ requests/month', '99.99% availability', 'billing impact in tens of thousands USD/month'];
+    assert.deepEqual([...strip.matchAll(/<li[^>]*>([^<]+)<\/li>/g)].map((match) => match[1]), metrics);
+    for (const metric of metrics) assert.ok(!experience.includes(metric));
+    assert.match(experience, /on-demand generation/);
+    assert.match(experience, /circuit breakers/);
+    assert.match(experience, /at least 80% code coverage/);
+    assert.doesNotMatch(html, /hero-visual|proof-card/);
+});
+
 // ---------------------------------------------------------------------------
 // 2. Dictionary Parity & Complete HTML data-i18n Coverage
 // ---------------------------------------------------------------------------
@@ -382,6 +396,7 @@ test('positioning guardrails hold across all built HTML, Markdown, and translati
     assert.ok(!/100B/i.test(allTexts), 'Must not reference 100B scale');
     assert.ok(!/\bsandbox\b/i.test(allTexts), 'Must not reference non-existent sandbox');
     assert.ok(!/\bpayments?\b|\bpagamentos?\b|pay-by-bank/i.test(allTexts), 'Must not use payments framing');
+    assert.doesNotMatch(allTexts, /\bKafka\b|\bKubernetes\b|event-driven|intermediate[–-]advanced|intermediário[–-]avançado/i);
     assert.ok(!/\bRAG\b|\bMCP\b|Retrieval-Augmented|Model Context Protocol/i.test(allTexts), 'Must not highlight RAG/MCP');
     assert.ok(!/github\.com\/mockk\/mockk\/pull\//i.test(allTexts), 'Must not invent a MockK PR link');
     assert.ok(!/viniciussilva\.dev/i.test(allTexts), 'Must not reference viniciussilva.dev');
@@ -501,6 +516,8 @@ function createRuntimeHarness({ initialStorage = {}, baseRel = '', reducedMotion
     add('mobile-language-toggle', 'button', {}, 'PT');
     add('nav-exp', 'a', { 'data-i18n': 'navExperience' }, 'Experience');
     add('hero-cta', 'span', { 'data-i18n': 'ctaEmail' }, 'Email me');
+    add('hero-role', 'p', { 'data-i18n': 'heroRole' });
+    add('proof-availability', 'li', { 'data-i18n': 'proofAvailability' });
     add('trustly-b1', 'li', { 'data-i18n': 'trustlyBullet1' }, '');
     add('post-title', 'h1', { 'data-en': 'Billing Ownership', 'data-pt': 'Ownership de Billing' }, 'Billing Ownership');
     add('en-body', 'div', { 'data-lang-block': 'en' }, 'EN body');
@@ -562,6 +579,8 @@ test('runtime localization switches EN <-> PT cleanly, updates bilingual posts, 
     assert.equal(h.doc.documentElement.lang, 'pt');
     assert.equal(h.store.language, 'pt');
     assert.equal(h.byId['hero-cta'].textContent, 'Enviar e-mail');
+    assert.equal(h.byId['hero-role'].textContent, 'Engenheiro Backend · Java, Kotlin e Spring Boot');
+    assert.equal(h.byId['proof-availability'].textContent, '99,99% de disponibilidade');
     assert.equal(h.byId['nav-exp'].textContent, 'Experiência');
     assert.ok(h.byId['trustly-b1'].innerHTML.includes('<strong>billing em Java</strong>'));
     assert.equal(h.byId['post-title'].textContent, 'Ownership de Billing');
