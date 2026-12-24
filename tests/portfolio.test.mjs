@@ -98,8 +98,15 @@ test('home presents scale and billing impact once, then explains the engineering
     const experience = html.match(/<section id="experience"[^>]*>([\s\S]*?)<\/section>/)?.[1];
     assert.ok(strip && experience);
     const metrics = ['10M+ users', '500M+ requests/month', '99.99% availability', 'billing impact in tens of thousands USD/month'];
-    assert.deepEqual([...strip.matchAll(/<li[^>]*>([^<]+)<\/li>/g)].map((match) => match[1]), metrics);
+    const rows = [...strip.matchAll(/<li>\s*<span class="proof-operation">([^<]+)<\/span>\s*<span class="proof-metric"[^>]*>(.*?)<\/span>\s*<\/li>/g)];
+    assert.deepEqual(rows.map((match) => match[2].replace(/<[^>]+>/g, '')), metrics);
+    assert.deepEqual(rows.map((match) => match[1]), ['Alelo', 'Alelo', 'Alelo', 'Trustly']);
     for (const metric of metrics) assert.ok(!experience.includes(metric));
+    const headings = [...experience.matchAll(/<h3 class="exp-heading">([\s\S]+?)<\/h3>/g)].map((match) => match[1]);
+    assert.equal(headings.length, 2);
+    assert.match(headings[0], /Trustly[\s\S]+Backoffice Billing, Reporting/);
+    assert.match(headings[1], /Alelo Brasil[\s\S]+Core B2C Card Management · Meu Alelo/);
+    assert.ok(headings.every((heading) => !heading.includes('Software Engineer')));
     assert.match(experience, /on-demand generation/);
     assert.match(experience, /circuit breakers/);
     assert.match(experience, /at least 80% code coverage/);
@@ -238,9 +245,8 @@ test('Home page hides Writing when empty, shows up to 3 most recent posts when p
     assert.ok(!emptyHtml.includes('id="writing"'), 'Empty home must omit Writing section');
     assert.ok(!emptyHtml.includes('writingEmptyMessage'), 'Empty home must omit the Writing empty message');
     assert.ok(emptyHtml.includes('href="writing/"'), 'Empty home must still link to /writing/ in nav');
-    assert.ok(emptyHtml.includes('05 · Contact'), 'Empty home must number Contact as 05');
-    assert.ok(emptyHtml.includes('data-pt="05 · Contato"'), 'Empty home must number Contact as 05 in PT');
-    assert.ok(!emptyHtml.includes('06 · Contact'), 'Empty home must not skip to 06 · Contact');
+    assert.match(emptyHtml, /<section id="contact"[\s\S]+?<h2[^>]+data-i18n="contactTitle">Get in touch<\/h2>/);
+    assert.ok(!/0[1-6] · |class="section-index"/.test(emptyHtml), 'Empty home must not add redundant section indexes');
 
     const mockEntries = [4, 3, 2, 1].map((n) => ({
         slug: `post-${n}`,
@@ -258,9 +264,9 @@ test('Home page hides Writing when empty, shows up to 3 most recent posts when p
 
     const populatedHtml = renderHomePage({ entries: mockEntries, siteUrl: SITE_URL });
     assert.ok(populatedHtml.includes('id="writing"'), 'Populated home must render Writing section');
-    assert.ok(populatedHtml.includes('05 · Writing'), 'Populated home must number Writing as 05');
-    assert.ok(populatedHtml.includes('06 · Contact'), 'Populated home must number Contact as 06');
-    assert.ok(populatedHtml.includes('data-pt="06 · Contato"'), 'Populated home must number Contact as 06 in PT');
+    assert.match(populatedHtml, /<section id="writing"[\s\S]+?<h2[^>]+data-i18n="writingTitle">Writing<\/h2>/);
+    assert.match(populatedHtml, /<section id="contact"[\s\S]+?<h2[^>]+data-i18n="contactTitle">Get in touch<\/h2>/);
+    assert.ok(!/0[1-6] · |class="section-index"/.test(populatedHtml), 'Populated home must not add redundant section indexes');
     assert.ok(populatedHtml.includes('Post Title 4'));
     assert.ok(populatedHtml.includes('Post Title 3'));
     assert.ok(populatedHtml.includes('Post Title 2'));
@@ -617,7 +623,7 @@ test('runtime localization switches EN <-> PT cleanly, updates bilingual posts, 
     assert.equal(h.store.language, 'pt');
     assert.equal(h.byId['hero-cta'].textContent, 'Enviar e-mail');
     assert.equal(h.byId['hero-role'].textContent, 'Engenheiro Backend · Java, Kotlin e Spring Boot');
-    assert.equal(h.byId['proof-availability'].textContent, '99,99% de disponibilidade');
+    assert.equal(h.byId['proof-availability'].innerHTML, '<strong>99,99%</strong> de disponibilidade');
     assert.equal(h.byId['nav-exp'].textContent, 'Experiência');
     assert.ok(h.byId['trustly-b1'].innerHTML.includes('<strong>billing em Java</strong>'));
     assert.equal(h.byId['post-title'].textContent, 'Ownership de Billing');

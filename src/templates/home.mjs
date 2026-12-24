@@ -5,6 +5,13 @@ import translations from '../data/translations.js';
 
 const { en } = translations;
 
+const proofMetrics = [
+    ['Alelo', 'proofUsers'],
+    ['Alelo', 'proofRequests'],
+    ['Alelo', 'proofAvailability'],
+    ['Trustly', 'proofBilling']
+];
+
 function renderWritingSection(entries) {
     if (!entries.length) {
         return '';
@@ -17,7 +24,6 @@ function renderWritingSection(entries) {
             <div class="container">
                 <div class="section-header-row">
                     <div>
-                        <span class="section-index" data-i18n="writingIndex">05 · Writing</span>
                         <h2 class="section-title" data-i18n="writingTitle">Writing</h2>
                         <p class="section-lead" data-i18n="writingHomeLead">
                             ${escapeHtml(en.writingHomeLead)}
@@ -61,10 +67,6 @@ function renderWritingSection(entries) {
 }
 
 export function renderHomePage({ entries, siteUrl }) {
-    const contactNumber = entries.length > 0 ? '06' : '05';
-    const contactIndexEn = `${contactNumber} · Contact`;
-    const contactIndexPt = `${contactNumber} · Contato`;
-
     const bodyHtml = `
         <!-- Hero -->
         <section id="hero" class="hero">
@@ -100,10 +102,11 @@ export function renderHomePage({ entries, siteUrl }) {
                 </div>
 
                 <ul class="proof-strip" role="list">
-                    <li data-i18n="proofUsers">${escapeHtml(en.proofUsers)}</li>
-                    <li data-i18n="proofRequests">${escapeHtml(en.proofRequests)}</li>
-                    <li data-i18n="proofAvailability">${escapeHtml(en.proofAvailability)}</li>
-                    <li data-i18n="proofBilling">${escapeHtml(en.proofBilling)}</li>
+                    ${proofMetrics.map(([operation, key]) => `
+                    <li>
+                        <span class="proof-operation">${operation}</span>
+                        <span class="proof-metric" data-i18n="${key}">${en[key]}</span>
+                    </li>`).join('')}
                 </ul>
 
                 <div class="hero-facts">
@@ -118,7 +121,6 @@ export function renderHomePage({ entries, siteUrl }) {
         <section id="experience" class="section">
             <div class="container">
                 <div class="section-header">
-                    <span class="section-index" data-i18n="experienceIndex">01 · Experience</span>
                     <h2 class="section-title" data-i18n="experienceTitle">Experience</h2>
                 </div>
 
@@ -127,14 +129,13 @@ export function renderHomePage({ entries, siteUrl }) {
                     <article class="experience-card">
                         <div class="exp-head">
                             <div>
-                                <h3 class="exp-role" data-i18n="trustlyRole">Software Engineer</h3>
-                                <div class="exp-meta">
+                                <h3 class="exp-heading">
                                     <a href="https://www.trustly.com/" target="_blank" rel="noopener noreferrer" class="exp-company inline-link" aria-label="Trustly (opens in new tab)">
                                         <span data-i18n="trustlyCompany">Trustly</span>${ICONS.external}
                                     </a>
-                                    <span>·</span>
-                                    <span data-i18n="trustlySector">Backoffice Billing, Reporting &amp; B2C Platforms</span>
-                                </div>
+                                    <span class="exp-sector" data-i18n="trustlySector">Backoffice Billing, Reporting &amp; B2C Platforms</span>
+                                </h3>
+                                <p class="exp-role" data-i18n="trustlyRole">Software Engineer</p>
                             </div>
                             <span class="exp-period" data-i18n="trustlyPeriod">Jan 2026 – Present</span>
                         </div>
@@ -151,14 +152,13 @@ export function renderHomePage({ entries, siteUrl }) {
                     <article class="experience-card">
                         <div class="exp-head">
                             <div>
-                                <h3 class="exp-role" data-i18n="aleloRole">Software Engineer</h3>
-                                <div class="exp-meta">
+                                <h3 class="exp-heading">
                                     <a href="https://www.alelo.com.br/" target="_blank" rel="noopener noreferrer" class="exp-company inline-link" aria-label="Alelo Brasil (opens in new tab)">
                                         <span data-i18n="aleloCompany">Alelo Brasil</span>${ICONS.external}
                                     </a>
-                                    <span>·</span>
-                                    <span data-i18n="aleloSector">Core B2C Card Management · Meu Alelo</span>
-                                </div>
+                                    <span class="exp-sector" data-i18n="aleloSector">Core B2C Card Management · Meu Alelo</span>
+                                </h3>
+                                <p class="exp-role" data-i18n="aleloRole">Software Engineer</p>
                             </div>
                             <span class="exp-period" data-i18n="aleloPeriod">May 2021 – Jan 2026 · 4 yrs 9 mos</span>
                         </div>
@@ -183,7 +183,6 @@ export function renderHomePage({ entries, siteUrl }) {
             <div class="container">
                 <div class="section-header-row">
                     <div>
-                        <span class="section-index" data-i18n="projectsIndex">02 · Projects &amp; Open Source</span>
                         <h2 class="section-title" data-i18n="projectsTitle">Projects &amp; Open Source</h2>
                         <p class="section-lead" data-i18n="projectsLead">
                             Upstream open-source work, CLI tooling, and focused backend engineering projects.
@@ -201,14 +200,13 @@ export function renderHomePage({ entries, siteUrl }) {
                         <div>
                             <div class="project-eyebrow">
                                 <span class="project-role" data-i18n="mockkBadge">Open-Source Contribution</span>
-                                <span>·</span>
                                 <span class="project-cat" data-i18n="mockkCategory">Kotlin Testing Library</span>
                             </div>
                             <h3 class="project-title" data-i18n="mockkTitle">MockK</h3>
                             <p class="project-desc" data-i18n="mockkDesc">
                                 Contributed a merged fix to Kotlin's primary mocking library, resolving a state leak in verification mechanisms to guarantee hermetic test isolation.
                             </p>
-                            <div class="project-links project-links--featured">
+                            <div class="project-links">
                                 <a href="https://github.com/mockk/mockk" target="_blank" rel="noopener noreferrer" class="inline-link">
                                     ${ICONS.github}
                                     <span data-i18n="mockkRepoLink">View repository</span>
@@ -224,61 +222,59 @@ export function renderHomePage({ entries, siteUrl }) {
                         <div class="project-featured-panel">
                             <dl class="oss-kv">
                                 <dt data-i18n="mockkKvReleaseLabel">Release</dt>
-                                <dd data-i18n="mockkKvReleaseVal">v1.14.0</dd>
+                                <dd class="project-version" data-i18n="mockkKvReleaseVal">v1.14.0</dd>
                                 <dt data-i18n="mockkKvScopeLabel">Fix scope</dt>
                                 <dd data-i18n="mockkKvScopeVal">Verification state leak</dd>
                                 <dt data-i18n="mockkKvOutcomeLabel">Outcome</dt>
                                 <dd data-i18n="mockkKvOutcomeVal">Hermetic test isolation</dd>
                                 <dt>Stack</dt>
-                                <dd>Kotlin · Mocking · Unit Testing</dd>
+                                <dd>Kotlin · Mocking · Unit&nbsp;Testing</dd>
                             </dl>
                         </div>
                     </article>
 
                     <!-- Secondary Projects -->
                     <div class="projects-secondary">
-                        <article class="project-card">
+                        <article class="project-row">
                             <div>
+                                <h3 class="project-title" data-i18n="dotmeTitle">dotme</h3>
                                 <div class="project-eyebrow">
                                     <span class="project-role" data-i18n="dotmeBadge">Creator &amp; Maintainer</span>
-                                    <span>·</span>
                                     <span class="project-cat" data-i18n="dotmeCategory">Developer CLI</span>
                                 </div>
-                                <h3 class="project-title" data-i18n="dotmeTitle">dotme</h3>
+                            </div>
+                            <div>
                                 <p class="project-desc" data-i18n="dotmeDesc">
                                     Declarative dotfiles CLI with atomic symlink reconciliation, pattern filtering, and syntax validation.
                                 </p>
                                 <p class="project-tech">Shell / POSIX · Git · Linux · Symlinks</p>
                             </div>
-                            <div class="project-links">
-                                <a href="https://github.com/rsvinicius/dotme" target="_blank" rel="noopener noreferrer" class="inline-link">
-                                    ${ICONS.github}
-                                    <span data-i18n="dotmeRepoLink">View repository</span>
-                                    ${ICONS.external}
-                                </a>
-                            </div>
+                            <a href="https://github.com/rsvinicius/dotme" target="_blank" rel="noopener noreferrer" class="inline-link project-row-link">
+                                ${ICONS.github}
+                                <span data-i18n="dotmeRepoLink">View repository</span>
+                                ${ICONS.external}
+                            </a>
                         </article>
 
-                        <article class="project-card">
+                        <article class="project-row">
                             <div>
+                                <h3 class="project-title" data-i18n="antifraudTitle">Antifraud System</h3>
                                 <div class="project-eyebrow">
                                     <span class="project-role" data-i18n="antifraudBadge">Personal Project</span>
-                                    <span>·</span>
                                     <span class="project-cat" data-i18n="antifraudCategory">Backend Security</span>
                                 </div>
-                                <h3 class="project-title" data-i18n="antifraudTitle">Antifraud System</h3>
+                            </div>
+                            <div>
                                 <p class="project-desc" data-i18n="antifraudDesc">
                                     Spring Boot REST API for transaction risk validation with a 4-tier RBAC model, IP/card blocklists, and heuristic rules with dynamic limit feedback.
                                 </p>
-                                <p class="project-tech">Java · Spring Boot · Spring Security · REST API</p>
+                                <p class="project-tech">Java · Spring&nbsp;Boot · Spring&nbsp;Security · REST&nbsp;API</p>
                             </div>
-                            <div class="project-links">
-                                <a href="https://github.com/rsvinicius/antifraud-system" target="_blank" rel="noopener noreferrer" class="inline-link">
-                                    ${ICONS.github}
-                                    <span data-i18n="antifraudRepoLink">View repository</span>
-                                    ${ICONS.external}
-                                </a>
-                            </div>
+                            <a href="https://github.com/rsvinicius/antifraud-system" target="_blank" rel="noopener noreferrer" class="inline-link project-row-link">
+                                ${ICONS.github}
+                                <span data-i18n="antifraudRepoLink">View repository</span>
+                                ${ICONS.external}
+                            </a>
                         </article>
                     </div>
                 </div>
@@ -289,7 +285,6 @@ export function renderHomePage({ entries, siteUrl }) {
         <section id="stack" class="section">
             <div class="container">
                 <div class="section-header">
-                    <span class="section-index" data-i18n="stackIndex">03 · Stack</span>
                     <h2 class="section-title" data-i18n="stackTitle">Technical Stack</h2>
                 </div>
 
@@ -330,7 +325,6 @@ export function renderHomePage({ entries, siteUrl }) {
         <section id="education" class="section">
             <div class="container">
                 <div class="section-header section-header--compact">
-                    <span class="section-index" data-i18n="educationIndex">04 · Education</span>
                     <h2 class="section-title" data-i18n="educationTitle">Education</h2>
                 </div>
 
@@ -367,12 +361,11 @@ export function renderHomePage({ entries, siteUrl }) {
         </section>
 
         ${renderWritingSection(entries)}
-        <!-- ${contactNumber}. Contact -->
+        <!-- Contact -->
         <section id="contact" class="section section--last">
             <div class="container">
-                <div class="contact-panel">
+                <div class="contact-layout">
                     <div>
-                        <span class="section-index" data-en="${contactIndexEn}" data-pt="${contactIndexPt}">${contactIndexEn}</span>
                         <h2 class="section-title contact-title" data-i18n="contactTitle">Get in touch</h2>
                         <p class="section-lead" data-i18n="contactLead">
                             I'm open to international remote backend engineering roles. Email is the fastest way to reach me.
@@ -398,7 +391,7 @@ export function renderHomePage({ entries, siteUrl }) {
                         </div>
                     </div>
 
-                    <div class="contact-links-grid">
+                    <div class="contact-links">
                         <a href="https://github.com/rsvinicius" target="_blank" rel="noopener noreferrer" class="contact-link-item">
                             <span class="contact-link-left">${ICONS.github}<span data-i18n="ctaViewGithub">View GitHub</span></span>
                             <span class="contact-link-handle">github.com/rsvinicius</span>
