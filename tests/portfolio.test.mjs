@@ -109,7 +109,7 @@ test('home presents scale and billing impact once, then explains the engineering
     assert.ok(headings.every((heading) => !heading.includes('Software Engineer')));
     assert.match(experience, /on-demand generation/);
     assert.match(experience, /circuit breakers/);
-    assert.match(experience, /at least 80% code coverage/);
+    assert.doesNotMatch([html, ...Object.values(translations.en), ...Object.values(translations.pt)].join('\n'), /\b(?:code|test) coverage\b|\bcobertura de (?:código|testes)\b/i);
     assert.doesNotMatch(html, /hero-visual|proof-card/);
 });
 

@@ -50,7 +50,7 @@ const translations = {
         trustlyCompany: 'Trustly',
         trustlySector: 'Backoffice Billing, Reporting & B2C Platforms',
         trustlyPeriod: 'Jan 2026 – Present',
-        trustlyBullet1: 'Took technical ownership of <strong>Java billing</strong> and extended the settlement and reconciliation reporting pipeline. Shipped safe retries and on-demand generation with Spring Batch and Quartz so new merchants could adopt a new settlement model.',
+        trustlyBullet1: 'Worked on <strong>Java billing</strong> and extended the settlement and reconciliation reporting pipeline. Shipped safe retries and on-demand generation with Spring Batch and Quartz so new merchants could adopt a new settlement model.',
         trustlyBullet2: 'Protected contracted revenue with a billing control and corrected a discount calculation that produced incorrect merchant charges.',
         trustlyBullet3: 'Built Java services for <strong>Backoffice</strong>, <strong>Consumer Portal</strong>, and <strong>Consumer Gateway</strong> (REST API for external chatbots and partners). Used streaming to generate and deliver PDF, ZIP, and CSV files with low memory use.',
         trustlyBullet4: 'Mentored new engineers and shared billing knowledge with the team.',
@@ -63,7 +63,7 @@ const translations = {
         aleloBullet1: 'Built <strong>REST APIs and microservices</strong> for card management in Meu Alelo using Java, Kotlin, and Spring Boot. Used Redis caching, circuit breakers, and connection pooling to keep services available during payday peaks.',
         aleloBullet2: 'Moved synchronous work into asynchronous workflows with <strong>ActiveMQ</strong> and <strong>Spring Batch</strong> to cut latency spikes during peak retail and payday traffic.',
         aleloBullet3: 'Contributed to zero-downtime schema changes in Oracle and MongoDB and monitored service health with Datadog, Dynatrace, and Kibana.',
-        aleloBullet4: 'Implemented OAuth2, JWT, and RBAC on services deployed to OpenShift via Azure DevOps. Helped reach <strong>at least 80% code coverage</strong> with automated tests.',
+        aleloBullet4: 'Implemented OAuth2, JWT, and RBAC on services deployed to OpenShift via Azure DevOps.',
 
         // 02. Writing (Home preview + Writing Index + Post template)
         writingTitle: 'Writing',
@@ -200,7 +200,7 @@ const translations = {
         trustlyCompany: 'Trustly',
         trustlySector: 'Billing Backoffice, Relatórios & Plataformas B2C',
         trustlyPeriod: 'Jan 2026 – Presente',
-        trustlyBullet1: 'Assumi a responsabilidade técnica pelo <strong>billing em Java</strong> e ampliei o pipeline de relatórios de settlement e conciliação. Entreguei retries seguros e geração sob demanda com Spring Batch e Quartz para que novos merchants pudessem adotar um novo modelo de settlement.',
+        trustlyBullet1: 'Trabalhei com <strong>billing em Java</strong> e ampliei o pipeline de relatórios de settlement e conciliação. Entreguei retries seguros e geração sob demanda com Spring Batch e Quartz para que novos merchants pudessem adotar um novo modelo de settlement.',
         trustlyBullet2: 'Protegi receita contratada com um controle de billing e corrigi um cálculo de descontos que gerava cobranças incorretas para merchants.',
         trustlyBullet3: 'Desenvolvi serviços em Java para <strong>Backoffice</strong>, <strong>Consumer Portal</strong> e <strong>Consumer Gateway</strong> (API REST para chatbots externos e parceiros). Usei streaming para gerar e entregar PDFs, ZIPs e CSVs com baixo consumo de memória.',
         trustlyBullet4: 'Orientei novos engenheiros e compartilhei conhecimento de billing com o time.',
@@ -210,10 +210,10 @@ const translations = {
         aleloSector: 'Core B2C de Gestão de Cartão · Meu Alelo',
         aleloPeriod: 'Mai 2021 – Jan 2026 · 4 anos 9 meses',
         aleloProgression: 'Engenheiro de Software (Mar 2025 – Jan 2026) · Engenheiro Júnior (Nov 2022 – Mar 2025) · Estagiário (Mai 2021 – Nov 2022)',
-        aleloBullet1: 'Desenvolvi <strong>APIs REST e microsserviços</strong> de gestão de cartões para o Meu Alelo em Java, Kotlin e Spring Boot. Usei cache em Redis, circuit breakers e pooling de conexões para manter os serviços disponíveis nos picos de folha.',
-        aleloBullet2: 'Passei tarefas síncronas para fluxos assíncronos com <strong>ActiveMQ</strong> e <strong>Spring Batch</strong> para reduzir picos de latência nos horários de maior movimento no comércio e no fechamento de folha.',
+        aleloBullet1: 'Desenvolvi <strong>APIs REST e microsserviços</strong> de gestão de cartões para o Meu Alelo em Java, Kotlin e Spring Boot. Usei cache em Redis, circuit breakers e pooling de conexões para manter os serviços disponíveis nos dias de pico.',
+        aleloBullet2: 'Passei tarefas síncronas para fluxos assíncronos com <strong>ActiveMQ</strong> e <strong>Spring Batch</strong> para reduzir picos de latência nos horários de maior movimento no comércio e nos dias de pico.',
         aleloBullet3: 'Contribuí para mudanças de schema sem downtime em Oracle e MongoDB e monitorei os serviços com Datadog, Dynatrace e Kibana.',
-        aleloBullet4: 'Implementei OAuth2, JWT e RBAC em serviços implantados no OpenShift via Azure DevOps. Contribuí para alcançar <strong>pelo menos 80% de cobertura de código</strong> com testes automatizados.',
+        aleloBullet4: 'Implementei OAuth2, JWT e RBAC em serviços implantados no OpenShift via Azure DevOps.',
 
         // 02. Writing (Home preview + Writing Index + Post template)
         writingTitle: 'Writing',
