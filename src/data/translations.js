@@ -31,12 +31,16 @@ const translations = {
         heroRole: 'Backend Engineer · Java, Kotlin & Spring Boot',
         heroPitch: 'I build distributed backend services for high-scale consumer platforms, with REST APIs, async workflows, and billing controls that keep data correct in financial systems.',
         heroLocation: 'Rio Verde, Brazil',
+        heroLocationLabel: 'Location',
         heroTimezone: 'UTC-3 (US & EU overlap)',
+        heroTimezoneLabel: 'Time zone',
         heroYears: '5+ years in backend (since May 2021)',
+        heroProfilesLabel: 'Profiles',
         ctaEmail: 'Email me',
         ctaDownloadCv: 'Download CV (PDF)',
         ctaViewGithub: 'View GitHub',
         ctaLinkedin: 'LinkedIn',
+        proofStripAria: 'Production scale',
         proofUsers: '<strong>10M+</strong> users',
         proofRequests: '<strong>500M+</strong> requests/month',
         proofAvailability: '<strong>99.99%</strong> availability',
@@ -44,6 +48,9 @@ const translations = {
 
         // 01. Experience
         experienceTitle: 'Experience',
+        experienceRange: '2021 – Present',
+        expStatusPresent: 'Present',
+        expStatusAlelo: '2021 – 2026',
 
         trustlyRole: 'Software Engineer',
         trustlyCompany: 'Trustly',
@@ -188,12 +195,16 @@ const translations = {
         heroRole: 'Engenheiro Backend · Java, Kotlin e Spring Boot',
         heroPitch: 'Construo serviços backend distribuídos para plataformas B2C de grande escala, com APIs REST, fluxos assíncronos e controles de billing que mantêm os dados corretos em sistemas financeiros.',
         heroLocation: 'Rio Verde, Brasil',
+        heroLocationLabel: 'Localização',
         heroTimezone: 'UTC-3 (sobreposição US/EU)',
+        heroTimezoneLabel: 'Fuso horário',
         heroYears: '5+ anos em backend (desde mai/2021)',
+        heroProfilesLabel: 'Perfis',
         ctaEmail: 'Enviar e-mail',
         ctaDownloadCv: 'Baixar CV (PDF)',
         ctaViewGithub: 'Ver GitHub',
         ctaLinkedin: 'LinkedIn',
+        proofStripAria: 'Escala em produção',
         proofUsers: '<strong>10M+</strong> usuários',
         proofRequests: '<strong>500M+</strong> requisições/mês',
         proofAvailability: '<strong>99,99%</strong> de disponibilidade',
@@ -201,6 +212,9 @@ const translations = {
 
         // 01. Experience
         experienceTitle: 'Experiência',
+        experienceRange: '2021 – Presente',
+        expStatusPresent: 'Presente',
+        expStatusAlelo: '2021 – 2026',
 
         trustlyRole: 'Engenheiro de Software',
         trustlyCompany: 'Trustly',
