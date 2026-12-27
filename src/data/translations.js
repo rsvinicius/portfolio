@@ -5,7 +5,7 @@ const translations = {
         homeLinkAria: 'Vinícius Rodrigues Silva — Home',
         primaryNavAria: 'Primary navigation',
         mobileNavAria: 'Mobile navigation',
-        toggleThemeAria: 'Toggle dark and light theme',
+        toggleThemeAria: 'Dark theme',
         openMobileMenuAria: 'Open navigation menu',
         closeMobileMenuAria: 'Close navigation menu',
         backToTopAria: 'Back to top',
@@ -15,8 +15,8 @@ const translations = {
         footerRssAria: 'RSS feed for technical writing',
         switchToEnglish: 'EN',
         switchToPortuguese: 'PT',
-        switchToEnglishAria: 'Switch language to English',
-        switchToPortugueseAria: 'Switch language to Portuguese',
+        switchToEnglishAria: 'EN — Switch language to English',
+        switchToPortugueseAria: 'PT — Switch language to Portuguese',
 
         // Navigation Items
         navExperience: 'Experience',
@@ -28,7 +28,6 @@ const translations = {
 
         // Hero
         availabilityBeacon: 'Open to international remote roles',
-        availabilityBeaconAria: 'Availability status: Open to international remote roles',
         heroRole: 'Backend Engineer · Java, Kotlin & Spring Boot',
         heroPitch: 'I build distributed backend services for high-scale consumer platforms, with REST APIs, async workflows, and billing controls that keep data correct in financial systems.',
         heroLocation: 'Rio Verde, Brazil',
@@ -48,6 +47,7 @@ const translations = {
 
         trustlyRole: 'Software Engineer',
         trustlyCompany: 'Trustly',
+        trustlyCompanyAria: 'Trustly (opens in new tab)',
         trustlySector: 'Backoffice Billing, Reporting & B2C Platforms',
         trustlyPeriod: 'Jan 2026 – Present',
         trustlyBullet1: 'Worked on <strong>Java billing</strong> and extended the settlement and reconciliation reporting pipeline. Shipped safe retries and on-demand generation with Spring Batch and Quartz so new merchants could adopt a new settlement model.',
@@ -57,6 +57,7 @@ const translations = {
 
         aleloRole: 'Software Engineer',
         aleloCompany: 'Alelo Brasil',
+        aleloCompanyAria: 'Alelo Brasil (opens in new tab)',
         aleloSector: 'Core B2C Card Management · Meu Alelo',
         aleloPeriod: 'May 2021 – Jan 2026 · 4 yrs 9 mos',
         aleloProgression: 'Software Engineer (Mar 2025 – Jan 2026) · Junior Software Engineer (Nov 2022 – Mar 2025) · Intern (May 2021 – Nov 2022)',
@@ -80,6 +81,9 @@ const translations = {
         writingEnglishOnlyNotice: 'This piece is currently available in English.',
         writingEmptyMessage: 'I write about system design and agent engineering. First posts are on the way.',
         writingFooterNote: 'Questions or feedback on this write-up?',
+        tableRegionAria: 'Data table',
+        tableScrollHint: 'Scroll sideways to see all columns',
+        codeBlockRegionAria: 'Code block',
 
         // 03. Projects
         projectsTitle: 'Projects & Open Source',
@@ -95,6 +99,7 @@ const translations = {
         mockkKvOutcomeLabel: 'Outcome',
         mockkKvOutcomeVal: 'Hermetic test isolation',
         mockkRepoLink: 'View repository',
+        mockkRepoAria: 'View repository for MockK (opens in new tab)',
         mockkReleaseLink: 'v1.14.0 release notes',
 
         dotmeBadge: 'Creator & Maintainer',
@@ -102,12 +107,14 @@ const translations = {
         dotmeTitle: 'dotme',
         dotmeDesc: 'Declarative dotfiles CLI with atomic symlink reconciliation, pattern filtering, and syntax validation.',
         dotmeRepoLink: 'View repository',
+        dotmeRepoAria: 'View repository for dotme (opens in new tab)',
 
         antifraudBadge: 'Personal Project',
         antifraudCategory: 'Backend Security',
         antifraudTitle: 'Antifraud System',
         antifraudDesc: 'Spring Boot REST API for transaction risk validation with a 4-tier RBAC model, IP/card blocklists, and heuristic rules with dynamic limit feedback.',
         antifraudRepoLink: 'View repository',
+        antifraudRepoAria: 'View repository for Antifraud System (opens in new tab)',
         projectsAllGithub: 'View all repositories on GitHub',
 
         // 04. Stack
@@ -155,7 +162,7 @@ const translations = {
         homeLinkAria: 'Vinícius Rodrigues Silva — Início',
         primaryNavAria: 'Navegação principal',
         mobileNavAria: 'Navegação móvel',
-        toggleThemeAria: 'Alternar tema escuro e claro',
+        toggleThemeAria: 'Tema escuro',
         openMobileMenuAria: 'Abrir menu de navegação',
         closeMobileMenuAria: 'Fechar menu de navegação',
         backToTopAria: 'Voltar ao topo',
@@ -165,8 +172,8 @@ const translations = {
         footerRssAria: 'Feed RSS de textos técnicos',
         switchToEnglish: 'EN',
         switchToPortuguese: 'PT',
-        switchToEnglishAria: 'Mudar idioma para inglês',
-        switchToPortugueseAria: 'Mudar idioma para português',
+        switchToEnglishAria: 'EN — Mudar idioma para inglês',
+        switchToPortugueseAria: 'PT — Mudar idioma para português',
 
         // Navigation Items
         navExperience: 'Experiência',
@@ -178,7 +185,6 @@ const translations = {
 
         // Hero
         availabilityBeacon: 'Disponível para vagas remotas internacionais',
-        availabilityBeaconAria: 'Status de disponibilidade: Disponível para vagas remotas internacionais',
         heroRole: 'Engenheiro Backend · Java, Kotlin e Spring Boot',
         heroPitch: 'Construo serviços backend distribuídos para plataformas B2C de grande escala, com APIs REST, fluxos assíncronos e controles de billing que mantêm os dados corretos em sistemas financeiros.',
         heroLocation: 'Rio Verde, Brasil',
@@ -198,6 +204,7 @@ const translations = {
 
         trustlyRole: 'Engenheiro de Software',
         trustlyCompany: 'Trustly',
+        trustlyCompanyAria: 'Trustly (abre em nova aba)',
         trustlySector: 'Billing Backoffice, Relatórios & Plataformas B2C',
         trustlyPeriod: 'Jan 2026 – Presente',
         trustlyBullet1: 'Trabalhei com <strong>billing em Java</strong> e ampliei o pipeline de relatórios de settlement e conciliação. Entreguei retries seguros e geração sob demanda com Spring Batch e Quartz para que novos merchants pudessem adotar um novo modelo de settlement.',
@@ -207,6 +214,7 @@ const translations = {
 
         aleloRole: 'Engenheiro de Software',
         aleloCompany: 'Alelo Brasil',
+        aleloCompanyAria: 'Alelo Brasil (abre em nova aba)',
         aleloSector: 'Core B2C de Gestão de Cartão · Meu Alelo',
         aleloPeriod: 'Mai 2021 – Jan 2026 · 4 anos 9 meses',
         aleloProgression: 'Engenheiro de Software (Mar 2025 – Jan 2026) · Engenheiro Júnior (Nov 2022 – Mar 2025) · Estagiário (Mai 2021 – Nov 2022)',
@@ -230,6 +238,9 @@ const translations = {
         writingEnglishOnlyNotice: 'Este texto está disponível em inglês.',
         writingEmptyMessage: 'Escrevo sobre system design e agent engineering. Os primeiros posts estão a caminho.',
         writingFooterNote: 'Dúvidas ou comentários sobre este texto?',
+        tableRegionAria: 'Tabela de dados',
+        tableScrollHint: 'Role para o lado para ver todas as colunas',
+        codeBlockRegionAria: 'Bloco de código',
 
         // 03. Projects
         projectsTitle: 'Projetos & Open Source',
@@ -245,6 +256,7 @@ const translations = {
         mockkKvOutcomeLabel: 'Resultado',
         mockkKvOutcomeVal: 'Isolamento hermético de testes',
         mockkRepoLink: 'Ver repositório',
+        mockkRepoAria: 'Ver repositório de MockK (abre em nova aba)',
         mockkReleaseLink: 'Notas da v1.14.0',
 
         dotmeBadge: 'Criador & Mantenedor',
@@ -252,12 +264,14 @@ const translations = {
         dotmeTitle: 'dotme',
         dotmeDesc: 'CLI declarativa para gestão de dotfiles com reconciliação atômica de symlinks, filtragem por padrões e validação de sintaxe.',
         dotmeRepoLink: 'Ver repositório',
+        dotmeRepoAria: 'Ver repositório de dotme (abre em nova aba)',
 
         antifraudBadge: 'Projeto Pessoal',
         antifraudCategory: 'Segurança Backend',
         antifraudTitle: 'Sistema Antifraude',
         antifraudDesc: 'API REST em Spring Boot para validação de risco transacional com RBAC em 4 níveis, listas de bloqueio de IP/cartão e regras heurísticas com ajuste dinâmico de limites.',
         antifraudRepoLink: 'Ver repositório',
+        antifraudRepoAria: 'Ver repositório de Sistema Antifraude (abre em nova aba)',
         projectsAllGithub: 'Ver todos os repositórios no GitHub',
 
         // 04. Stack
