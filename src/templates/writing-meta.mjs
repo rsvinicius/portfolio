@@ -5,12 +5,14 @@ function renderBilingualText(tag, en, pt, className = '') {
 }
 
 export function renderWritingMeta(entry) {
-    const badgeClass = entry.kind === 'case-study' ? 'kind-badge' : 'kind-badge kind-badge--article';
+    const badgeClass = entry.kind === 'case-study'
+        ? 'state-tag'
+        : 'state-tag state-tag--signal';
     const readTime = entry.pt?.readingTime ?? entry.en.readingTime;
 
     return `
         ${renderBilingualText('span', entry.kindLabelEn, entry.kindLabelPt, badgeClass)}
-        <time datetime="${escapeHtml(entry.date)}" data-en="${escapeHtml(entry.dateEn)}" data-pt="${escapeHtml(entry.datePt)}">${escapeHtml(entry.dateEn)}</time>
+        <time class="mono-meta" datetime="${escapeHtml(entry.date)}" data-en="${escapeHtml(entry.dateEn)}" data-pt="${escapeHtml(entry.datePt)}">${escapeHtml(entry.dateEn)}</time>
         ${renderBilingualText('span', `${entry.en.readingTime} min read`, `${readTime} min de leitura`, 'reading-time')}`;
 }
 

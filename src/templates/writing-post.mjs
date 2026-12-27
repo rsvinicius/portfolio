@@ -40,47 +40,47 @@ export function renderWritingPostPage({ entry, siteUrl }) {
         : `<p class="lang-notice" data-en-only-notice hidden data-i18n="writingEnglishOnlyNotice">This piece is currently available in English.</p>`;
 
     const bodyHtml = `
-        <section class="page-hero">
-            <div class="container">
+        <section class="sheet">
+            <div class="sheet-bar">
                 <a href="../" class="back-nav">
                     ${ICONS.arrowLeft}
                     <span data-i18n="writingBackList">All writing</span>
                 </a>
-
                 <div class="article-header-meta">${renderWritingMeta(entry)}</div>
-
+            </div>
+            <div class="page-sheet-body">
                 <h1 class="article-title" data-en="${escapeHtml(entry.en.title)}" data-pt="${escapeHtml(ptTitle)}">${escapeHtml(entry.en.title)}</h1>
                 <p class="article-summary" data-en="${escapeHtml(entry.en.summary)}" data-pt="${escapeHtml(ptSummary)}">${escapeHtml(entry.en.summary)}</p>
                 ${renderWritingTags(entry)}
             </div>
         </section>
 
-        <div class="container">
-            <div class="article-layout${showToc ? ' article-layout--with-toc' : ''}">
-                ${mobileToc}
-                ${desktopToc}
-                <article${entry.headingMap ? ` data-heading-map="${escapeHtml(JSON.stringify(entry.headingMap))}"` : ''}>
+        <div class="article-layout${showToc ? ' article-layout--with-toc' : ''}">
+            ${mobileToc}
+            ${desktopToc}
+            <article class="sheet article-sheet"${entry.headingMap ? ` data-heading-map="${escapeHtml(JSON.stringify(entry.headingMap))}"` : ''}>
+                <div class="article-sheet-body">
                     ${langNoticeHtml}
                     <div class="prose" data-lang-block="en">
                         ${entry.en.html}
                     </div>
                     ${hasPt ? `<div class="prose" data-lang-block="pt" hidden>\n${entry.pt.html}\n</div>` : ''}
+                </div>
 
-                    <div class="article-footer">
-                        <p class="footer-copy" data-i18n="writingFooterNote">Questions or feedback on this write-up?</p>
-                        <div class="article-footer-actions">
-                            <a href="${DEFAULT_MAILTO}" class="btn btn-primary">
-                                ${ICONS.mail}
-                                <span data-i18n="ctaEmail">Email me</span>
-                            </a>
-                            <a href="../" class="btn btn-secondary">
-                                ${ICONS.arrowLeft}
-                                <span data-i18n="writingBackList">All writing</span>
-                            </a>
-                        </div>
+                <div class="article-footer">
+                    <p class="footer-copy" data-i18n="writingFooterNote">Questions or feedback on this write-up?</p>
+                    <div class="article-footer-actions">
+                        <a href="${DEFAULT_MAILTO}" class="btn btn-primary">
+                            ${ICONS.mail}
+                            <span data-i18n="ctaEmail">Email me</span>
+                        </a>
+                        <a href="../" class="btn btn-secondary">
+                            ${ICONS.arrowLeft}
+                            <span data-i18n="writingBackList">All writing</span>
+                        </a>
                     </div>
-                </article>
-            </div>
+                </div>
+            </article>
         </div>
     `;
 

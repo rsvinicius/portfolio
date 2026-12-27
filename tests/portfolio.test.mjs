@@ -92,21 +92,26 @@ test('initial HTML contains full primary content without JS and avoids CDN Tailw
     assert.ok(!indexHtml.includes('ATS CV'));
 });
 
-test('home presents scale and billing impact once, then explains the engineering work', () => {
+test('home presents scale and billing impact once in grouped Trustly-first strip, then explains the engineering work', () => {
     const html = fs.readFileSync(path.join(siteDir, 'index.html'), 'utf-8');
-    const strip = html.match(/<ul class="proof-strip"[^>]*>([\s\S]*?)<\/ul>/)?.[1];
+    const strip = html.match(/<div class="proof-strip"[^>]*>([\s\S]*?)<\/div>\s*<\/section>/)?.[1];
     const experience = html.match(/<section id="experience"[^>]*>([\s\S]*?)<\/section>/)?.[1];
     assert.ok(strip && experience);
-    const metrics = ['10M+ users', '500M+ requests/month', '99.99% availability', 'billing impact in tens of thousands USD/month'];
-    const rows = [...strip.matchAll(/<li>\s*<span class="proof-operation">([^<]+)<\/span>\s*<span class="proof-metric"[^>]*>(.*?)<\/span>\s*<\/li>/g)];
-    assert.deepEqual(rows.map((match) => match[2].replace(/<[^>]+>/g, '')), metrics);
-    assert.deepEqual(rows.map((match) => match[1]), ['Alelo', 'Alelo', 'Alelo', 'Trustly']);
+    const metrics = ['billing impact in tens of thousands USD/month', '10M+ users', '500M+ requests/month', '99.99% availability'];
+    const orgs = [...strip.matchAll(/<dt class="proof-org">([^<]+)<\/dt>/g)].map((m) => m[1]);
+    assert.deepEqual(orgs, ['Trustly', 'Alelo'], 'Trustly must appear first and Alelo must not be repeated');
+    const trustlyText = strip.match(/<dd class="proof-single"[^>]*>(.*?)<\/dd>/)?.[1].replace(/<[^>]+>/g, '');
+    const aleloItems = [...strip.matchAll(/<li data-i18n="proof(?:Users|Requests|Availability)">(.*?)<\/li>/g)].map((m) => m[1].replace(/<[^>]+>/g, ''));
+    assert.equal(trustlyText, 'billing impact in tens of thousands USD/month');
+    assert.deepEqual(aleloItems, ['10M+ users', '500M+ requests/month', '99.99% availability']);
     for (const metric of metrics) assert.ok(!experience.includes(metric));
     const headings = [...experience.matchAll(/<h3 class="exp-heading">([\s\S]+?)<\/h3>/g)].map((match) => match[1]);
     assert.equal(headings.length, 2);
-    assert.match(headings[0], /Trustly[\s\S]+Backoffice Billing, Reporting/);
-    assert.match(headings[1], /Alelo Brasil[\s\S]+Core B2C Card Management · Meu Alelo/);
+    assert.match(headings[0], /Trustly/);
+    assert.match(headings[1], /Alelo Brasil/);
     assert.ok(headings.every((heading) => !heading.includes('Software Engineer')));
+    assert.match(experience, /Backoffice Billing, Reporting/);
+    assert.match(experience, /Core B2C Card Management · Meu Alelo/);
     assert.match(experience, /on-demand generation/);
     assert.match(experience, /circuit breakers/);
     assert.doesNotMatch([html, ...Object.values(translations.en), ...Object.values(translations.pt)].join('\n'), /\b(?:code|test) coverage\b|\bcobertura de (?:código|testes)\b/i);
@@ -372,7 +377,7 @@ test('home, index and post share bilingual Writing tags and reading time', () =>
 test('the post has native fragment links for both TOCs and both languages', () => {
     const [entry] = loadWritingEntries();
     const html = fs.readFileSync(path.join(siteDir, entry.urlPath, 'index.html'), 'utf-8');
-    assert.match(html, /<aside class="toc-box toc-box--mobile" aria-labelledby="toc-mobile-title">\s*<details>[\s\S]+?<\/details>\s*<\/aside>\s*<aside class="toc-box toc-box--desktop" aria-labelledby="toc-desktop-title">[\s\S]+?<\/aside>\s*<article data-heading-map="/);
+    assert.match(html, /<aside class="toc-box toc-box--mobile" aria-labelledby="toc-mobile-title">\s*<details>[\s\S]+?<\/details>\s*<\/aside>\s*<aside class="toc-box toc-box--desktop" aria-labelledby="toc-desktop-title">[\s\S]+?<\/aside>\s*<article class="sheet article-sheet" data-heading-map="/);
     assert.equal(translations.pt.writingTocTitle, 'Nesta página');
     for (const { id } of [...entry.en.headings, ...entry.pt.headings]) {
         assert.equal(html.split(`href="#${id}"`).length - 1, 2, id);
@@ -520,6 +525,13 @@ test('accessibility landmarks, skip link, reduced-motion CSS, and active nav sta
     assert.ok(indexHtml.includes('data-i18n-aria-label="dotmeRepoAria"'));
     assert.ok(indexHtml.includes('data-i18n-aria-label="antifraudRepoAria"'));
     assert.ok(indexHtml.includes('data-title-pt="Vinícius Rodrigues Silva – Engenheiro Backend · Java, Kotlin e Spring Boot"'));
+
+    // Variant 3 register invariants (no serif, no backdrop-filter, pure sans/mono, unified pad)
+    assert.ok(!indexHtml.includes('IBM+Plex+Serif'), 'Must not load IBM Plex Serif');
+    assert.ok(!css.includes('backdrop-filter'), 'Must not use backdrop-filter glassmorphism');
+    assert.ok(css.includes('--sheet-pad-x:'), 'Must unify lateral sheet padding');
+    assert.ok(indexHtml.includes('meta name="theme-color" content="#0E1211"'));
+    assert.ok(indexHtml.includes('data-i18n-aria-label="proofStripAria"'));
 });
 
 class MockNode {

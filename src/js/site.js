@@ -55,7 +55,7 @@ function updateThemeMeta() {
     const isDark = document.documentElement.classList.contains('dark');
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-        metaTheme.setAttribute('content', isDark ? '#111210' : '#F6F5F1');
+        metaTheme.setAttribute('content', isDark ? '#0E1211' : '#F2F4F2');
     }
     syncThemeButtons();
 }

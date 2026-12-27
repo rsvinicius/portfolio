@@ -12,13 +12,14 @@ export function renderWritingIndexPage({ entries, siteUrl }) {
                     return `
             <a href="${escapeHtml(entry.slug)}/" class="writing-row">
                 <div class="writing-meta">${renderWritingMeta(entry)}</div>
-                <div>
+                <div class="writing-body">
                     <h2 class="writing-title" data-en="${escapeHtml(entry.en.title)}" data-pt="${escapeHtml(ptTitle)}">${escapeHtml(entry.en.title)}</h2>
                     <p class="writing-summary" data-en="${escapeHtml(entry.en.summary)}" data-pt="${escapeHtml(ptSummary)}">${escapeHtml(entry.en.summary)}</p>
                     ${renderWritingTags(entry)}
                 </div>
-                <span class="writing-cta">
-                    <span data-i18n="writingReadAction">Read</span> ${ICONS.arrowRight}
+                <span class="reg-link writing-cta">
+                    <span data-i18n="writingReadAction">Read</span>
+                    ${ICONS.arrowRight}
                 </span>
             </a>`;
                 })
@@ -27,31 +28,27 @@ export function renderWritingIndexPage({ entries, siteUrl }) {
         : `<p class="writing-empty" data-i18n="writingEmptyMessage">I write about system design and agent engineering. First posts are on the way.</p>`;
 
     const bodyHtml = `
-        <section class="page-hero">
-            <div class="container">
+        <section class="sheet">
+            <div class="sheet-bar">
                 <a href="../" class="back-nav">
                     ${ICONS.arrowLeft}
                     <span data-i18n="writingBackHome">Back to portfolio</span>
                 </a>
-                <div class="section-header-row page-hero-row">
-                    <div>
-                        <h1 class="article-title" data-i18n="writingPageTitle">Writing</h1>
-                        <p class="article-summary" data-i18n="writingPageLead">
-                            Technical notes on system design and agent engineering.
-                        </p>
-                    </div>
-                    <a href="../rss.xml" class="btn btn-secondary" aria-label="RSS feed for technical writing" data-i18n-aria-label="footerRssAria">
-                        ${ICONS.rss}
-                        <span data-i18n="writingRssLabel">RSS feed</span>
-                    </a>
-                </div>
+                <a href="../rss.xml" class="reg-link" aria-label="RSS feed for technical writing" data-i18n-aria-label="footerRssAria">
+                    ${ICONS.rss}
+                    <span data-i18n="writingRssLabel">RSS feed</span>
+                </a>
+            </div>
+            <div class="page-sheet-body">
+                <h1 class="page-title" data-i18n="writingPageTitle">Writing</h1>
+                <p class="page-lead" data-i18n="writingPageLead">
+                    Technical notes on system design and agent engineering.
+                </p>
             </div>
         </section>
 
-        <section class="section section--last">
-            <div class="container">
-                ${listHtml}
-            </div>
+        <section class="sheet" aria-label="Writing" data-i18n-aria-label="writingTitle">
+            ${listHtml}
         </section>
     `;
 
