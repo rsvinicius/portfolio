@@ -172,7 +172,7 @@ export function renderMarkdown(markdownBody, { reservedIds = [] } = {}) {
                 : '';
             const langClass = lang ? ` class="language-${escapeHtml(slugify(lang))}"` : '';
             html.push(
-                `<div class="code-block">${langLabel}<pre><code${langClass}>${escapeHtml(codeLines.join('\n'))}</code></pre></div>`
+                `<div class="code-block">${langLabel}<pre tabindex="0" role="region" aria-label="Code block" data-i18n-aria-label="codeBlockRegionAria"><code${langClass}>${escapeHtml(codeLines.join('\n'))}</code></pre></div>`
             );
             continue;
         }
@@ -240,7 +240,7 @@ export function renderMarkdown(markdownBody, { reservedIds = [] } = {}) {
             const tbody = `<tbody>${bodyRows
                 .map((row) => `<tr>${row.map((c) => `<td>${renderInline(c)}</td>`).join('')}</tr>`)
                 .join('')}</tbody>`;
-            html.push(`<div class="table-wrap"><table>${thead}${tbody}</table></div>`);
+            html.push(`<div class="table-scroll"><p class="table-scroll-hint" data-i18n="tableScrollHint" hidden>Scroll sideways to see all columns</p><div class="table-wrap" tabindex="0" role="region" aria-label="Data table" data-i18n-aria-label="tableRegionAria"><table>${thead}${tbody}</table></div></div>`);
             continue;
         }
 
