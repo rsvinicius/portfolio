@@ -3,7 +3,7 @@ import { renderLayout, ICONS, DEFAULT_MAILTO } from './layout.mjs';
 import { renderWritingMeta, renderWritingTags } from './writing-meta.mjs';
 import translations from '../data/translations.js';
 
-const { en } = translations;
+const { en, pt } = translations;
 
 const proofMetrics = [
     ['Alelo', 'proofUsers'],
@@ -71,7 +71,7 @@ export function renderHomePage({ entries, siteUrl }) {
         <!-- Hero -->
         <section id="hero" class="hero">
             <div class="container hero-content">
-                <div class="availability-line" role="status" aria-label="Availability status: Open to international remote roles" data-i18n-aria-label="availabilityBeaconAria">
+                <div class="availability-line">
                     <span class="beacon-dot" aria-hidden="true"></span>
                     <span data-i18n="availabilityBeacon">Open to international remote roles</span>
                 </div>
@@ -130,7 +130,7 @@ export function renderHomePage({ entries, siteUrl }) {
                         <div class="exp-head">
                             <div>
                                 <h3 class="exp-heading">
-                                    <a href="https://www.trustly.com/" target="_blank" rel="noopener noreferrer" class="exp-company inline-link" aria-label="Trustly (opens in new tab)">
+                                    <a href="https://www.trustly.com/" target="_blank" rel="noopener noreferrer" class="exp-company inline-link" aria-label="Trustly (opens in new tab)" data-i18n-aria-label="trustlyCompanyAria">
                                         <span data-i18n="trustlyCompany">Trustly</span>${ICONS.external}
                                     </a>
                                     <span class="exp-sector" data-i18n="trustlySector">Backoffice Billing, Reporting &amp; B2C Platforms</span>
@@ -153,7 +153,7 @@ export function renderHomePage({ entries, siteUrl }) {
                         <div class="exp-head">
                             <div>
                                 <h3 class="exp-heading">
-                                    <a href="https://www.alelo.com.br/" target="_blank" rel="noopener noreferrer" class="exp-company inline-link" aria-label="Alelo Brasil (opens in new tab)">
+                                    <a href="https://www.alelo.com.br/" target="_blank" rel="noopener noreferrer" class="exp-company inline-link" aria-label="Alelo Brasil (opens in new tab)" data-i18n-aria-label="aleloCompanyAria">
                                         <span data-i18n="aleloCompany">Alelo Brasil</span>${ICONS.external}
                                     </a>
                                     <span class="exp-sector" data-i18n="aleloSector">Core B2C Card Management · Meu Alelo</span>
@@ -207,7 +207,7 @@ export function renderHomePage({ entries, siteUrl }) {
                                 Contributed a merged fix to Kotlin's primary mocking library, resolving a state leak in verification mechanisms to guarantee hermetic test isolation.
                             </p>
                             <div class="project-links">
-                                <a href="https://github.com/mockk/mockk" target="_blank" rel="noopener noreferrer" class="inline-link">
+                                <a href="https://github.com/mockk/mockk" target="_blank" rel="noopener noreferrer" class="inline-link" aria-label="View repository for MockK (opens in new tab)" data-i18n-aria-label="mockkRepoAria">
                                     ${ICONS.github}
                                     <span data-i18n="mockkRepoLink">View repository</span>
                                     ${ICONS.external}
@@ -249,7 +249,7 @@ export function renderHomePage({ entries, siteUrl }) {
                                 </p>
                                 <p class="project-tech">Shell / POSIX · Git · Linux · Symlinks</p>
                             </div>
-                            <a href="https://github.com/rsvinicius/dotme" target="_blank" rel="noopener noreferrer" class="inline-link project-row-link">
+                            <a href="https://github.com/rsvinicius/dotme" target="_blank" rel="noopener noreferrer" class="inline-link project-row-link" aria-label="View repository for dotme (opens in new tab)" data-i18n-aria-label="dotmeRepoAria">
                                 ${ICONS.github}
                                 <span data-i18n="dotmeRepoLink">View repository</span>
                                 ${ICONS.external}
@@ -270,7 +270,7 @@ export function renderHomePage({ entries, siteUrl }) {
                                 </p>
                                 <p class="project-tech">Java · Spring&nbsp;Boot · Spring&nbsp;Security · REST&nbsp;API</p>
                             </div>
-                            <a href="https://github.com/rsvinicius/antifraud-system" target="_blank" rel="noopener noreferrer" class="inline-link project-row-link">
+                            <a href="https://github.com/rsvinicius/antifraud-system" target="_blank" rel="noopener noreferrer" class="inline-link project-row-link" aria-label="View repository for Antifraud System (opens in new tab)" data-i18n-aria-label="antifraudRepoAria">
                                 ${ICONS.github}
                                 <span data-i18n="antifraudRepoLink">View repository</span>
                                 ${ICONS.external}
@@ -386,8 +386,8 @@ export function renderHomePage({ entries, siteUrl }) {
                             <span>vrodrigues.code@gmail.com</span>
                             <button id="copy-email-btn" type="button" class="copy-btn" onclick="copyEmailToClipboard()" data-i18n="copyEmail">Copy email</button>
                         </div>
-                        <div class="copy-feedback-slot" aria-live="polite">
-                            <span id="copy-feedback" class="copy-feedback" data-i18n="emailCopied">Copied to clipboard</span>
+                        <div class="copy-feedback-slot" role="status" aria-live="polite" aria-atomic="true">
+                            <span id="copy-feedback" class="copy-feedback"></span>
                         </div>
                     </div>
 
@@ -431,6 +431,7 @@ export function renderHomePage({ entries, siteUrl }) {
 
     return renderLayout({
         title: `Vinícius Rodrigues Silva – ${en.heroRole}`,
+        titlePt: `Vinícius Rodrigues Silva – ${pt.heroRole}`,
         description: en.heroPitch,
         canonicalUrl: `${siteUrl}/`,
         siteUrl,

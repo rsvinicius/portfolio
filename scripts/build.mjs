@@ -67,10 +67,23 @@ export function loadWritingEntries(contentDir = path.join(projectRoot, 'content/
         // Optional Portuguese mirror file: <slug>.pt.md
         const ptFilePath = path.join(contentDir, `${slugFromFile}.pt.md`);
         let ptVersion = null;
+        let headingMap = null;
         if (fs.existsSync(ptFilePath)) {
             const rawPt = fs.readFileSync(ptFilePath, 'utf-8');
             const parsedPt = parseFrontmatter(rawPt);
             const renderedPt = renderMarkdown(parsedPt.body, { reservedIds: renderedEn.headingIds });
+            if (
+                renderedEn.headings.length > 0 &&
+                renderedEn.headings.length === renderedPt.headings.length &&
+                renderedEn.headings.every((h, idx) => h.level === renderedPt.headings[idx].level)
+            ) {
+                headingMap = {};
+                renderedEn.headings.forEach((enHeading, idx) => {
+                    const ptHeading = renderedPt.headings[idx];
+                    headingMap[enHeading.id] = ptHeading.id;
+                    headingMap[ptHeading.id] = enHeading.id;
+                });
+            }
             ptVersion = {
                 title: parsedPt.data.title || data.title_pt || data.title || slug,
                 summary: parsedPt.data.summary || data.summary_pt || data.summary || '',
@@ -96,6 +109,7 @@ export function loadWritingEntries(contentDir = path.join(projectRoot, 'content/
             kindLabelEn: kindLabel.en,
             kindLabelPt: kindLabel.pt,
             featured: Boolean(data.featured),
+            headingMap,
             en: {
                 title: data.title || slug,
                 summary: data.summary || '',

@@ -198,8 +198,9 @@ public record Metric(String name, long value) {}
     assert.ok(rendered.html.includes('<code>inlineCode()</code>'));
     assert.ok(rendered.html.includes('target="_blank" rel="noopener noreferrer"'));
     assert.ok(rendered.html.includes('<blockquote><p>Quoted takeaway line.</p></blockquote>'));
-    assert.ok(rendered.html.includes('<code class="language-java">'));
-    assert.ok(rendered.html.includes('<table><thead>'));
+    assert.ok(rendered.html.includes('<pre tabindex="0" role="region" aria-label="Code block" data-i18n-aria-label="codeBlockRegionAria"><code class="language-java">'));
+    assert.ok(rendered.html.includes('<div class="table-scroll"><p class="table-scroll-hint" data-i18n="tableScrollHint" hidden>'));
+    assert.ok(rendered.html.includes('<div class="table-wrap" tabindex="0" role="region" aria-label="Data table" data-i18n-aria-label="tableRegionAria"><table><thead>'));
     assert.ok(rendered.readingTime >= 1);
 });
 
@@ -371,13 +372,15 @@ test('home, index and post share bilingual Writing tags and reading time', () =>
 test('the post has native fragment links for both TOCs and both languages', () => {
     const [entry] = loadWritingEntries();
     const html = fs.readFileSync(path.join(siteDir, entry.urlPath, 'index.html'), 'utf-8');
-    assert.match(html, /<aside class="toc-box toc-box--mobile" aria-labelledby="toc-mobile-title">\s*<details>[\s\S]+?<\/details>\s*<\/aside>\s*<article>/);
-    assert.match(html, /<\/article>\s*<aside class="toc-box toc-box--desktop" aria-labelledby="toc-desktop-title">/);
+    assert.match(html, /<aside class="toc-box toc-box--mobile" aria-labelledby="toc-mobile-title">\s*<details>[\s\S]+?<\/details>\s*<\/aside>\s*<aside class="toc-box toc-box--desktop" aria-labelledby="toc-desktop-title">[\s\S]+?<\/aside>\s*<article data-heading-map="/);
     assert.equal(translations.pt.writingTocTitle, 'Nesta página');
     for (const { id } of [...entry.en.headings, ...entry.pt.headings]) {
         assert.equal(html.split(`href="#${id}"`).length - 1, 2, id);
         assert.equal(html.split(`id="${id}"`).length - 1, 1, id);
     }
+    assert.ok(entry.headingMap, 'Paired bilingual headings must emit bidirectional headingMap');
+    assert.equal(entry.headingMap['where-id-put-the-gates'], 'onde-eu-colocaria-as-aprovacoes');
+    assert.equal(entry.headingMap['onde-eu-colocaria-as-aprovacoes'], 'where-id-put-the-gates');
 });
 
 test('published HTML uses the custom domain for canonical, social and feed URLs', () => {
@@ -500,6 +503,23 @@ test('accessibility landmarks, skip link, reduced-motion CSS, and active nav sta
     assert.ok(writingHtml.includes('aria-current="page"'));
     assert.ok(css.includes('@media (prefers-reduced-motion: reduce)'));
     assert.ok(css.includes('scroll-behavior: auto !important'));
+
+    // UX audit invariants
+    assert.ok(css.includes('font-size: 100%;'));
+    assert.ok(css.includes('scroll-padding-block-start:'));
+    assert.ok(!css.includes('scroll-margin-top:'));
+    assert.ok(css.includes('overscroll-behavior: contain;'));
+    assert.ok(css.includes('--code-block-muted:'));
+    assert.ok(!indexHtml.includes('class="availability-line" role="status"'));
+    assert.ok(indexHtml.includes('<span id="copy-feedback" class="copy-feedback"></span>'));
+    assert.ok(indexHtml.includes('aria-label="PT — Switch language to Portuguese"'));
+    assert.ok(indexHtml.includes('aria-pressed="true"'));
+    assert.ok(indexHtml.includes('data-i18n-aria-label="trustlyCompanyAria"'));
+    assert.ok(indexHtml.includes('data-i18n-aria-label="aleloCompanyAria"'));
+    assert.ok(indexHtml.includes('data-i18n-aria-label="mockkRepoAria"'));
+    assert.ok(indexHtml.includes('data-i18n-aria-label="dotmeRepoAria"'));
+    assert.ok(indexHtml.includes('data-i18n-aria-label="antifraudRepoAria"'));
+    assert.ok(indexHtml.includes('data-title-pt="Vinícius Rodrigues Silva – Engenheiro Backend · Java, Kotlin e Spring Boot"'));
 });
 
 class MockNode {
@@ -541,6 +561,8 @@ function createRuntimeHarness({ initialStorage = {}, baseRel = '', reducedMotion
     const documentElement = new MockNode('html');
     documentElement.lang = 'en';
     documentElement.setAttribute('data-base-rel', baseRel);
+    documentElement.setAttribute('data-title-en', 'Title EN');
+    documentElement.setAttribute('data-title-pt', 'Título PT');
 
     const nodes = [];
     const byId = {};
@@ -557,6 +579,8 @@ function createRuntimeHarness({ initialStorage = {}, baseRel = '', reducedMotion
 
     add('language-toggle', 'button', {}, 'PT');
     add('mobile-language-toggle', 'button', {}, 'PT');
+    add('theme-toggle', 'button', { 'aria-pressed': 'true' }, '');
+    add('mobile-theme-toggle', 'button', { 'aria-pressed': 'true' }, '');
     add('nav-exp', 'a', { 'data-i18n': 'navExperience' }, 'Experience');
     add('hero-cta', 'span', { 'data-i18n': 'ctaEmail' }, 'Email me');
     add('hero-role', 'p', { 'data-i18n': 'heroRole' });
@@ -571,6 +595,7 @@ function createRuntimeHarness({ initialStorage = {}, baseRel = '', reducedMotion
 
     const doc = {
         documentElement,
+        title: 'Title EN',
         getElementById: (id) => byId[id] || null,
         addEventListener: () => {},
         querySelector: () => null,
@@ -620,7 +645,10 @@ test('runtime localization switches EN <-> PT cleanly, updates bilingual posts, 
     assert.ok(performance.now() - start < 50, 'Language switch must complete in <50ms');
 
     assert.equal(h.doc.documentElement.lang, 'pt');
+    assert.equal(h.doc.title, 'Título PT');
     assert.equal(h.store.language, 'pt');
+    assert.equal(h.byId['language-toggle'].getAttribute('aria-label'), 'EN — Mudar idioma para inglês');
+    assert.equal(h.byId['theme-toggle'].getAttribute('aria-label'), 'Tema escuro');
     assert.equal(h.byId['hero-cta'].textContent, 'Enviar e-mail');
     assert.equal(h.byId['hero-role'].textContent, 'Engenheiro Backend · Java, Kotlin e Spring Boot');
     assert.equal(h.byId['proof-availability'].innerHTML, '<strong>99,99%</strong> de disponibilidade');
@@ -636,6 +664,8 @@ test('runtime localization switches EN <-> PT cleanly, updates bilingual posts, 
     // Toggle back to EN via mobile button
     h.byId['mobile-language-toggle'].dispatchEvent('click');
     assert.equal(h.doc.documentElement.lang, 'en');
+    assert.equal(h.doc.title, 'Title EN');
+    assert.equal(h.byId['language-toggle'].getAttribute('aria-label'), 'PT — Switch language to Portuguese');
     assert.equal(h.byId['hero-cta'].textContent, 'Email me');
     assert.equal(h.byId['en-body'].hidden, false);
     assert.equal(h.byId['pt-body'].hidden, true);

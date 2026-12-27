@@ -58,7 +58,8 @@ export function renderWritingPostPage({ entry, siteUrl }) {
         <div class="container">
             <div class="article-layout${showToc ? ' article-layout--with-toc' : ''}">
                 ${mobileToc}
-                <article>
+                ${desktopToc}
+                <article${entry.headingMap ? ` data-heading-map="${escapeHtml(JSON.stringify(entry.headingMap))}"` : ''}>
                     ${langNoticeHtml}
                     <div class="prose" data-lang-block="en">
                         ${entry.en.html}
@@ -79,8 +80,6 @@ export function renderWritingPostPage({ entry, siteUrl }) {
                         </div>
                     </div>
                 </article>
-
-                ${desktopToc}
             </div>
         </div>
     `;
@@ -103,6 +102,7 @@ export function renderWritingPostPage({ entry, siteUrl }) {
 
     return renderLayout({
         title: `${entry.en.title} — Vinícius Rodrigues Silva`,
+        titlePt: `${ptTitle} — Vinícius Rodrigues Silva`,
         description: entry.en.summary,
         canonicalUrl: entry.canonicalUrl,
         siteUrl,

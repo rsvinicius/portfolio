@@ -12,12 +12,52 @@ function getBaseRel() {
     return attr !== null ? attr : '';
 }
 
+function syncThemeButtons() {
+    const isDark = document.documentElement.classList.contains('dark');
+    const pressed = String(isDark);
+    const themeToggle = document.getElementById('theme-toggle');
+    const mobileThemeToggle = document.getElementById('mobile-theme-toggle');
+    const lang = document.documentElement.lang || 'en';
+    const label = (window._activeTranslations && window._activeTranslations[lang] && window._activeTranslations[lang].toggleThemeAria)
+        || (lang === 'pt' ? 'Tema escuro' : 'Dark theme');
+
+    [themeToggle, mobileThemeToggle].forEach((btn) => {
+        if (!btn) return;
+        btn.setAttribute('aria-pressed', pressed);
+        btn.setAttribute('aria-label', label);
+        btn.setAttribute('title', label);
+    });
+}
+
+function suppressTransitionsDuringThemeChange(applyChange) {
+    if (!document.head || typeof document.createElement !== 'function') {
+        applyChange();
+        return;
+    }
+    const style = document.createElement('style');
+    style.appendChild(document.createTextNode('*,*::before,*::after{transition:none !important}'));
+    document.head.appendChild(style);
+    applyChange();
+    if (document.body) {
+        void document.body.offsetHeight;
+    }
+    const remove = () => {
+        if (style.parentNode) style.parentNode.removeChild(style);
+    };
+    if (typeof window.requestAnimationFrame === 'function') {
+        window.requestAnimationFrame(() => window.requestAnimationFrame(remove));
+    } else {
+        remove();
+    }
+}
+
 function updateThemeMeta() {
     const isDark = document.documentElement.classList.contains('dark');
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
         metaTheme.setAttribute('content', isDark ? '#111210' : '#F6F5F1');
     }
+    syncThemeButtons();
 }
 
 function initializeThemeToggle() {
@@ -39,14 +79,16 @@ function initializeThemeToggle() {
     updateThemeMeta();
 
     function toggleTheme() {
-        document.documentElement.classList.toggle('dark');
-        const nextTheme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
-        try {
-            localStorage.setItem('theme', nextTheme);
-        } catch (e) {
-            // Ignore storage restrictions
-        }
-        updateThemeMeta();
+        suppressTransitionsDuringThemeChange(() => {
+            document.documentElement.classList.toggle('dark');
+            const nextTheme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+            try {
+                localStorage.setItem('theme', nextTheme);
+            } catch (e) {
+                // Ignore storage restrictions
+            }
+            updateThemeMeta();
+        });
     }
 
     if (themeToggle) themeToggle.addEventListener('click', toggleTheme);
@@ -57,13 +99,13 @@ function updateToggleText(element, lang, translations) {
     if (!element || !translations) return;
     if (lang === 'en') {
         const label = (translations.en && translations.en.switchToPortuguese) || 'PT';
-        const ariaLabel = (translations.en && translations.en.switchToPortugueseAria) || 'Switch language to Portuguese';
+        const ariaLabel = (translations.en && translations.en.switchToPortugueseAria) || 'PT — Switch language to Portuguese';
         element.textContent = label;
         element.setAttribute('aria-label', ariaLabel);
         element.setAttribute('title', ariaLabel);
     } else {
         const label = (translations.pt && translations.pt.switchToEnglish) || 'EN';
-        const ariaLabel = (translations.pt && translations.pt.switchToEnglishAria) || 'Mudar idioma para inglês';
+        const ariaLabel = (translations.pt && translations.pt.switchToEnglishAria) || 'EN — Mudar idioma para inglês';
         element.textContent = label;
         element.setAttribute('aria-label', ariaLabel);
         element.setAttribute('title', ariaLabel);
@@ -124,10 +166,115 @@ function updateBilingualContentBlocks(lang) {
     }
 }
 
+function getHeadingMap() {
+    const article = typeof document.querySelector === 'function'
+        ? document.querySelector('article[data-heading-map]')
+        : null;
+    if (!article) return null;
+    try {
+        return JSON.parse(article.getAttribute('data-heading-map') || '');
+    } catch (e) {
+        return null;
+    }
+}
+
+function syncArticleFragment(lang, { scrollToTarget = false } = {}) {
+    if (!window.location || !window.location.hash || typeof document.getElementById !== 'function') return;
+    const rawId = window.location.hash.slice(1);
+    if (!rawId) return;
+
+    const currentEl = document.getElementById(rawId);
+    const hiddenBlock = currentEl && typeof currentEl.closest === 'function'
+        ? currentEl.closest('.prose[hidden]')
+        : null;
+    if (!hiddenBlock) return;
+
+    const map = getHeadingMap();
+    const mappedId = map && map[rawId];
+    const mappedEl = mappedId ? document.getElementById(mappedId) : null;
+    const replaceState = window.history && typeof window.history.replaceState === 'function';
+
+    if (mappedEl && !mappedEl.closest('.prose[hidden]')) {
+        if (replaceState) {
+            window.history.replaceState(null, '', `#${mappedId}`);
+        }
+        if (scrollToTarget && typeof mappedEl.scrollIntoView === 'function') {
+            mappedEl.scrollIntoView({ behavior: 'instant' });
+        }
+    } else if (replaceState) {
+        window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
+    }
+}
+
+function updateDocumentTitle(lang) {
+    const attr = lang === 'pt' ? 'data-title-pt' : 'data-title-en';
+    const nextTitle = document.documentElement.getAttribute(attr);
+    if (nextTitle) {
+        document.title = nextTitle;
+    }
+}
+
+function updateScrollableCueState(container) {
+    if (!container) return;
+    const scroller = container.classList && container.classList.contains('table-wrap')
+        ? container
+        : (typeof container.querySelector === 'function' ? container.querySelector('.table-wrap') : null);
+    const hint = typeof container.querySelector === 'function' ? container.querySelector('.table-scroll-hint') : null;
+    const target = scroller || container;
+    const maxScroll = Math.max(0, target.scrollWidth - target.clientWidth);
+    const isScrollable = maxScroll > 1;
+    const atStart = target.scrollLeft <= 1;
+    const atEnd = target.scrollLeft >= maxScroll - 1;
+
+    container.classList.toggle('is-scrollable', isScrollable);
+    container.classList.toggle('is-scrolled-start', isScrollable && !atStart);
+    container.classList.toggle('is-scrolled-end', !isScrollable || atEnd);
+    if (hint) {
+        hint.hidden = !isScrollable;
+    }
+}
+
+function refreshAllScrollableCues() {
+    if (typeof document.querySelectorAll !== 'function') return;
+    document.querySelectorAll('.prose .table-scroll, .prose .code-block pre').forEach((el) => {
+        updateScrollableCueState(el);
+    });
+}
+
+function initializeScrollableRegions() {
+    if (typeof document.querySelectorAll !== 'function') return;
+    const tableContainers = Array.from(document.querySelectorAll('.prose .table-scroll'));
+    const codePres = Array.from(document.querySelectorAll('.prose .code-block pre'));
+    const observed = [];
+
+    tableContainers.forEach((container) => {
+        const scroller = container.querySelector('.table-wrap');
+        if (scroller) {
+            scroller.addEventListener('scroll', () => updateScrollableCueState(container), { passive: true });
+            observed.push(scroller);
+        }
+        updateScrollableCueState(container);
+    });
+
+    codePres.forEach((pre) => {
+        pre.addEventListener('scroll', () => updateScrollableCueState(pre), { passive: true });
+        updateScrollableCueState(pre);
+        observed.push(pre);
+    });
+
+    if (typeof ResizeObserver === 'function' && observed.length > 0) {
+        const ro = new ResizeObserver(() => refreshAllScrollableCues());
+        observed.forEach((el) => ro.observe(el));
+    } else if (typeof window.addEventListener === 'function') {
+        window.addEventListener('resize', refreshAllScrollableCues, { passive: true });
+    }
+}
+
 function updateLanguage(lang, translations) {
     if (!translations || !translations[lang]) return;
 
     document.documentElement.lang = lang;
+    updateDocumentTitle(lang);
 
     document.querySelectorAll('[data-i18n]').forEach((element) => {
         const key = element.getAttribute('data-i18n');
@@ -151,12 +298,16 @@ function updateLanguage(lang, translations) {
     updateBilingualContentBlocks(lang);
     updateMailtoLinks(lang, translations);
     updateCvLinks(lang);
+    syncThemeButtons();
 
     const languageToggle = document.getElementById('language-toggle');
     const mobileLanguageToggle = document.getElementById('mobile-language-toggle');
 
     if (languageToggle) updateToggleText(languageToggle, lang, translations);
     if (mobileLanguageToggle) updateToggleText(mobileLanguageToggle, lang, translations);
+
+    syncArticleFragment(lang, { scrollToTarget: false });
+    refreshAllScrollableCues();
 }
 
 function initializeLanguageToggle(translations) {
@@ -172,11 +323,14 @@ function initializeLanguageToggle(translations) {
     document.documentElement.lang = savedLanguage;
     updateLanguage(savedLanguage, translations);
 
-    // The browser may have tried the initial fragment while the PT article was still hidden.
-    if (savedLanguage === 'pt' && window.scrollY === 0 && window.location.hash) {
-        const heading = document.getElementById(window.location.hash.slice(1));
-        if (heading?.closest('.prose[data-lang-block="pt"]')) {
-            heading.scrollIntoView({ behavior: 'instant' });
+    // Map and scroll the initial fragment if it pointed at the now-hidden language block
+    if (window.location && window.location.hash) {
+        syncArticleFragment(savedLanguage, { scrollToTarget: true });
+        if (savedLanguage === 'pt' && window.scrollY === 0) {
+            const heading = document.getElementById(window.location.hash.slice(1));
+            if (heading && typeof heading.closest === 'function' && heading.closest('.prose[data-lang-block="pt"]')) {
+                heading.scrollIntoView({ behavior: 'instant' });
+            }
         }
     }
 
@@ -318,11 +472,34 @@ window.copyEmailToClipboard = function copyEmailToClipboard() {
     function showFeedback() {
         const feedback = document.getElementById('copy-feedback');
         if (!feedback) return;
-        feedback.classList.add('is-visible');
+        const lang = document.documentElement.lang || 'en';
+        const message = (window._activeTranslations && window._activeTranslations[lang] && window._activeTranslations[lang].emailCopied)
+            || (lang === 'pt' ? 'Copiado para a área de transferência' : 'Copied to clipboard');
+
         if (window._copyTimeout) clearTimeout(window._copyTimeout);
+        if (window._copyClearTimeout) clearTimeout(window._copyClearTimeout);
+
+        // Clear first so screen readers re-announce repeated copies reliably
+        feedback.textContent = '';
+        feedback.classList.remove('is-visible');
+
+        const announce = () => {
+            feedback.textContent = message;
+            feedback.classList.add('is-visible');
+        };
+        if (typeof window.requestAnimationFrame === 'function') {
+            window.requestAnimationFrame(announce);
+        } else {
+            announce();
+        }
+
         window._copyTimeout = setTimeout(() => {
             feedback.classList.remove('is-visible');
             window._copyTimeout = null;
+            window._copyClearTimeout = setTimeout(() => {
+                feedback.textContent = '';
+                window._copyClearTimeout = null;
+            }, 180);
         }, 2200);
     }
 
@@ -356,6 +533,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initializeMobileMenu();
     initializeScrollSpy();
     initializeBackToTop();
+    initializeScrollableRegions();
 
     import('./translations.js')
         .then((mod) => {

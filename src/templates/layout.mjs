@@ -23,6 +23,7 @@ export const DEFAULT_MAILTO =
 
 export function renderLayout({
     title,
+    titlePt = title,
     description,
     canonicalUrl,
     siteUrl,
@@ -56,7 +57,7 @@ export function renderLayout({
         : '';
 
     return `<!DOCTYPE html>
-<html lang="en" class="dark" data-base-rel="${escapeHtml(baseRel)}" data-page="${escapeHtml(pageType)}">
+<html lang="en" class="dark" data-base-rel="${escapeHtml(baseRel)}" data-page="${escapeHtml(pageType)}" data-title-en="${escapeHtml(title)}" data-title-pt="${escapeHtml(titlePt)}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -124,8 +125,8 @@ export function renderLayout({
                     </div>
                     <div class="nav-controls">
                         <a href="${writingHref}" class="nav-link nav-writing-link${writingActiveClass}" data-nav-section="writing"${writingActiveAttr} data-i18n="navWriting">Writing</a>
-                        <button id="language-toggle" type="button" class="lang-btn" aria-label="Switch language to Portuguese" title="Switch language to Portuguese">PT</button>
-                        <button id="theme-toggle" type="button" class="icon-btn" aria-label="Toggle dark and light theme" data-i18n-aria-label="toggleThemeAria">
+                        <button id="language-toggle" type="button" class="lang-btn" aria-label="PT — Switch language to Portuguese" title="PT — Switch language to Portuguese">PT</button>
+                        <button id="theme-toggle" type="button" class="icon-btn" aria-label="Dark theme" title="Dark theme" data-i18n-aria-label="toggleThemeAria" aria-pressed="true">
                             ${ICONS.moon}
                             ${ICONS.sun}
                         </button>
@@ -133,8 +134,8 @@ export function renderLayout({
                 </nav>
 
                 <div class="mobile-controls">
-                    <button id="mobile-language-toggle" type="button" class="lang-btn" aria-label="Switch language to Portuguese" title="Switch language to Portuguese">PT</button>
-                    <button id="mobile-theme-toggle" type="button" class="icon-btn" aria-label="Toggle dark and light theme" data-i18n-aria-label="toggleThemeAria">
+                    <button id="mobile-language-toggle" type="button" class="lang-btn" aria-label="PT — Switch language to Portuguese" title="PT — Switch language to Portuguese">PT</button>
+                    <button id="mobile-theme-toggle" type="button" class="icon-btn" aria-label="Dark theme" title="Dark theme" data-i18n-aria-label="toggleThemeAria" aria-pressed="true">
                         ${ICONS.moon}
                         ${ICONS.sun}
                     </button>
