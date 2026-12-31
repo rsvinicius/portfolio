@@ -49,13 +49,17 @@ test('static build produces full site in _site/ without leaking repo/tooling fil
         'assets/profile-photo.jpg',
         'assets/og-image.png',
         'assets/Vinicius_Silva_CV_EN.pdf',
-        'assets/Vinicius_Silva_CV_PT.pdf',
-        'assets/certificado-conclusao-mba-usp.pdf'
+        'assets/Vinicius_Silva_CV_PT.pdf'
     ];
 
     for (const rel of requiredFiles) {
         assert.ok(fs.existsSync(path.join(siteDir, rel)), `Expected built file missing: _site/${rel}`);
     }
+
+    assert.ok(
+        !fs.existsSync(path.join(siteDir, 'assets/certificado-conclusao-mba-usp.pdf')),
+        'Deploy artifact _site/ must not contain assets/certificado-conclusao-mba-usp.pdf'
+    );
 
     const forbiddenTopLevel = ['_bmad', '_bmad-output', '.agents', '.opencode', 'src', 'scripts', 'tests', 'content', 'docs', 'package.json', 'CNAME'];
     for (const forbidden of forbiddenTopLevel) {
@@ -90,6 +94,23 @@ test('initial HTML contains full primary content without JS and avoids CDN Tailw
     assert.ok(!indexHtml.includes('Initiate Direct Contact'));
     assert.ok(!indexHtml.includes('Inspect Code'));
     assert.ok(!indexHtml.includes('ATS CV'));
+
+    // Education section omits both the completion statement PDF and the USP verification URL
+    assert.ok(!indexHtml.includes('certificado-conclusao-mba-usp.pdf'), 'Home page must not reference MBA completion statement PDF');
+    for (const { absPath, relPath } of collectHtmlFiles(siteDir)) {
+        const html = fs.readFileSync(absPath, 'utf-8');
+        assert.ok(!/uspdigital/i.test(html), `Built HTML must not contain USP verification URL: _site/${relPath}`);
+    }
+    const srcFiles = fs.readdirSync(path.join(projectRoot, 'src'), { recursive: true })
+        .filter((rel) => typeof rel === 'string' && !rel.endsWith('.pdf'))
+        .map((rel) => path.join(projectRoot, 'src', rel))
+        .filter((full) => fs.statSync(full).isFile());
+    for (const filePath of srcFiles) {
+        const content = fs.readFileSync(filePath, 'utf-8');
+        assert.ok(!/uspdigital/i.test(content), `Source file must not contain USP verification URL: ${path.relative(projectRoot, filePath)}`);
+    }
+    assert.equal(translations.en.eduMbaVerify, undefined);
+    assert.equal(translations.pt.eduMbaVerify, undefined);
 });
 
 test('home presents scale and billing impact once in grouped Trustly-first strip, then explains the engineering work', () => {

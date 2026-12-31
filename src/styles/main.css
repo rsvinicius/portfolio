@@ -1129,7 +1129,7 @@ html.dark .icon-moon {
 
 @media (min-width: 780px) {
     .edu-row {
-        grid-template-columns: minmax(0, 1.45fr) minmax(0, 130px) auto;
+        grid-template-columns: minmax(0, 1.45fr) minmax(0, 130px) 10rem;
         align-items: center;
     }
 }
