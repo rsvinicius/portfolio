@@ -95,11 +95,12 @@ test('initial HTML contains full primary content without JS and avoids CDN Tailw
     assert.ok(!indexHtml.includes('Inspect Code'));
     assert.ok(!indexHtml.includes('ATS CV'));
 
-    // Education section omits both the completion statement PDF and the USP verification URL
+    // Education section omits the completion statement PDF and diploma verification URLs
     assert.ok(!indexHtml.includes('certificado-conclusao-mba-usp.pdf'), 'Home page must not reference MBA completion statement PDF');
     for (const { absPath, relPath } of collectHtmlFiles(siteDir)) {
         const html = fs.readFileSync(absPath, 'utf-8');
         assert.ok(!/uspdigital/i.test(html), `Built HTML must not contain USP verification URL: _site/${relPath}`);
+        assert.ok(!/unesp\.br\/diploma/i.test(html), `Built HTML must not contain UNESP verification URL: _site/${relPath}`);
     }
     const srcFiles = fs.readdirSync(path.join(projectRoot, 'src'), { recursive: true })
         .filter((rel) => typeof rel === 'string' && !rel.endsWith('.pdf'))
@@ -108,9 +109,12 @@ test('initial HTML contains full primary content without JS and avoids CDN Tailw
     for (const filePath of srcFiles) {
         const content = fs.readFileSync(filePath, 'utf-8');
         assert.ok(!/uspdigital/i.test(content), `Source file must not contain USP verification URL: ${path.relative(projectRoot, filePath)}`);
+        assert.ok(!/unesp\.br\/diploma/i.test(content), `Source file must not contain UNESP verification URL: ${path.relative(projectRoot, filePath)}`);
     }
     assert.equal(translations.en.eduMbaVerify, undefined);
     assert.equal(translations.pt.eduMbaVerify, undefined);
+    assert.equal(translations.en.eduBsVerify, undefined);
+    assert.equal(translations.pt.eduBsVerify, undefined);
 });
 
 test('home presents scale and billing impact once in grouped Trustly-first strip, then explains the engineering work', () => {

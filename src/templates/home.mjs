@@ -353,10 +353,6 @@ export function renderHomePage({ entries, siteUrl }) {
                         <a href="https://www.unesp.br/" target="_blank" rel="noopener noreferrer" class="reg-link" data-i18n="eduBsSchool">São Paulo State University (UNESP)</a>
                     </div>
                     <span class="edu-period" data-i18n="eduBsPeriod">2016 – 2023</span>
-                    <a href="https://unesp.br/diploma?codigo=56.56.c573f3af75d92322" target="_blank" rel="noopener noreferrer" class="reg-link edu-verify">
-                        <span data-i18n="eduBsVerify">Verify diploma</span>
-                        ${ICONS.external}
-                    </a>
                 </div>
             </div>
         </section>

@@ -149,7 +149,6 @@ const translations = {
         eduBsDegree: 'B.S. in Electrical Engineering',
         eduBsSchool: 'São Paulo State University (UNESP)',
         eduBsPeriod: '2016 – 2023',
-        eduBsVerify: 'Verify diploma',
 
         // 06. Contact
         contactTitle: 'Get in touch',
@@ -312,7 +311,6 @@ const translations = {
         eduBsDegree: 'Bacharelado em Engenharia Elétrica',
         eduBsSchool: 'Universidade Estadual Paulista (UNESP)',
         eduBsPeriod: '2016 – 2023',
-        eduBsVerify: 'Verificar diploma',
 
         // 06. Contact
         contactTitle: 'Vamos conversar',

@@ -1129,7 +1129,7 @@ html.dark .icon-moon {
 
 @media (min-width: 780px) {
     .edu-row {
-        grid-template-columns: minmax(0, 1.45fr) minmax(0, 130px) 10rem;
+        grid-template-columns: minmax(0, 1.45fr) minmax(0, 130px);
         align-items: center;
     }
 }
@@ -1158,10 +1158,6 @@ html.dark .icon-moon {
     font-size: 0.8125rem;
     font-variant-numeric: tabular-nums;
     color: var(--ink-muted);
-}
-
-.edu-verify {
-    justify-self: start;
 }
 
 /* ==========================================================================
