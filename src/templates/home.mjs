@@ -345,10 +345,6 @@ export function renderHomePage({ entries, siteUrl }) {
                         <a href="https://www.esalq.usp.br/" target="_blank" rel="noopener noreferrer" class="reg-link" data-i18n="eduMbaSchool">University of São Paulo (USP / Esalq)</a>
                     </div>
                     <span class="edu-period" data-i18n="eduMbaPeriod">2024 – 2026</span>
-                    <a href="assets/certificado-conclusao-mba-usp.pdf" target="_blank" rel="noopener noreferrer" class="reg-link edu-verify">
-                        <span data-i18n="eduMbaVerify">Completion statement (PDF)</span>
-                        ${ICONS.external}
-                    </a>
                 </div>
 
                 <div class="edu-row">
@@ -357,10 +353,6 @@ export function renderHomePage({ entries, siteUrl }) {
                         <a href="https://www.unesp.br/" target="_blank" rel="noopener noreferrer" class="reg-link" data-i18n="eduBsSchool">São Paulo State University (UNESP)</a>
                     </div>
                     <span class="edu-period" data-i18n="eduBsPeriod">2016 – 2023</span>
-                    <a href="https://unesp.br/diploma?codigo=56.56.c573f3af75d92322" target="_blank" rel="noopener noreferrer" class="reg-link edu-verify">
-                        <span data-i18n="eduBsVerify">Verify diploma</span>
-                        ${ICONS.external}
-                    </a>
                 </div>
             </div>
         </section>

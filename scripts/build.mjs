@@ -213,7 +213,7 @@ export function buildSite(outDir = path.join(projectRoot, '_site')) {
     // Load published Markdown writing entries
     const entries = loadWritingEntries();
 
-    // Copy static assets (CV PDFs, USP certificate and images)
+    // Copy static assets (CV PDFs and images)
     const assetsSrc = path.join(projectRoot, 'assets');
     const assetsDest = path.join(outDir, 'assets');
     if (fs.existsSync(assetsSrc)) {

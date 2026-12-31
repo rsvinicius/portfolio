@@ -146,11 +146,9 @@ const translations = {
         eduMbaDegree: 'MBA in Software Engineering',
         eduMbaSchool: 'University of São Paulo (USP / Esalq)',
         eduMbaPeriod: '2024 – 2026',
-        eduMbaVerify: 'Completion statement (PDF)',
         eduBsDegree: 'B.S. in Electrical Engineering',
         eduBsSchool: 'São Paulo State University (UNESP)',
         eduBsPeriod: '2016 – 2023',
-        eduBsVerify: 'Verify diploma',
 
         // 06. Contact
         contactTitle: 'Get in touch',
@@ -310,11 +308,9 @@ const translations = {
         eduMbaDegree: 'MBA em Engenharia de Software',
         eduMbaSchool: 'Universidade de São Paulo (USP / Esalq)',
         eduMbaPeriod: '2024 – 2026',
-        eduMbaVerify: 'Declaração de conclusão (PDF)',
         eduBsDegree: 'Bacharelado em Engenharia Elétrica',
         eduBsSchool: 'Universidade Estadual Paulista (UNESP)',
         eduBsPeriod: '2016 – 2023',
-        eduBsVerify: 'Verificar diploma',
 
         // 06. Contact
         contactTitle: 'Vamos conversar',
